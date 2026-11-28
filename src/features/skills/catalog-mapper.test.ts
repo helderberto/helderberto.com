@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { toSkillsCatalog } from './catalog-mapper';
 
 const dto: SkillsCatalogDto = {
-  version: '4.19.2',
+  version: '1.2.3',
   repo: 'https://github.com/helderberto/agent-skills',
   skills: [
     {
@@ -27,13 +27,13 @@ const dto: SkillsCatalogDto = {
 };
 
 describe('toSkillsCatalog', () => {
-  it('maps the repo to its url and changelog', () => {
+  it('maps the repo to its url and the changelog of its version', () => {
     const catalog = toSkillsCatalog(dto);
 
-    expect(catalog.version).toBe('4.19.2');
+    expect(catalog.version).toBe('1.2.3');
     expect(catalog.repoUrl).toBe('https://github.com/helderberto/agent-skills');
     expect(catalog.changelogUrl).toBe(
-      'https://github.com/helderberto/agent-skills/blob/main/CHANGELOG.md',
+      'https://github.com/helderberto/agent-skills/releases/tag/v1.2.3',
     );
   });
 

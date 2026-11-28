@@ -24,7 +24,7 @@ describe('getSkillsCatalog', () => {
     expect(getSkillsCatalog()).toEqual({
       version: '1.0.0',
       repoUrl: 'https://example.com/repo',
-      changelogUrl: 'https://example.com/repo/blob/main/CHANGELOG.md',
+      changelogUrl: 'https://example.com/repo/releases/tag/v1.0.0',
       skills: [],
       agents: [],
     });

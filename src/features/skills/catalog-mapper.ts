@@ -34,7 +34,7 @@ export function toSkillsCatalog(dto: SkillsCatalogDto): SkillsCatalog {
   return {
     version: dto.version,
     repoUrl: dto.repo,
-    changelogUrl: `${dto.repo}/blob/main/CHANGELOG.md`,
+    changelogUrl: `${dto.repo}/releases/tag/v${dto.version}`,
     skills: dto.skills.map(toSkill),
     agents: dto.agents.map(({ name, description, url }) => ({
       name,
