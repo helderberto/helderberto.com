@@ -6,14 +6,13 @@ Rendered by `npm run diagrams` and inlined on /skills, in this order.
 flowchart LR
   accTitle: /hb:review fans out, then converges
   accDescr: The diff goes to parallel read-only reviewers at once: correctness, standards, spec, tests, sensitive data, and audits picked by file type. Their findings merge into one severity-ranked verdict.
-  D[Diff] --> C[Correctness]
+  D[Diff] --> C[Bugs]
   D --> S[Standards]
   D --> P[Spec]
   D --> T[Tests]
   D --> R[safe-repo]
   D --> A[Audits]
-  C & S & P & T & R & A --> M[Merge]
-  M --> V[Verdict]:::accent
+  C & S & P & T & R & A --> V[Verdict]:::accent
   classDef accent fill:#fe000a,stroke:#fe000b,stroke-width:2px
 ```
 
