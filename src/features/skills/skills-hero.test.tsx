@@ -33,9 +33,9 @@ describe('SkillsHero', () => {
   it('offers the install command and a way into the flow', () => {
     renderHero();
 
-    expect(screen.getByRole('code')).toHaveTextContent(
-      'npx skills add helderberto/agent-skills',
-    );
+    expect(
+      screen.getByText('npx skills add helderberto/agent-skills'),
+    ).toHaveRole('code');
     expect(
       screen.getByRole('button', { name: 'Copy install command' }),
     ).toBeInTheDocument();
@@ -43,5 +43,18 @@ describe('SkillsHero', () => {
       'href',
       '#flow',
     );
+  });
+
+  it('shows a session from the walkthrough after the actions', () => {
+    renderHero();
+
+    const session = screen.getByRole('figure', {
+      name: 'A session, from docs/workflow.md',
+    });
+    const cta = screen.getByRole('link', { name: 'Walk the flow' });
+    expect(session).toHaveTextContent('Next: /hb:to-spec dark-mode');
+    expect(
+      cta.compareDocumentPosition(session) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 });

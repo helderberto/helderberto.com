@@ -1,5 +1,19 @@
 .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--spacing-responsive-xl);
+  align-items: center;
   padding: var(--spacing-responsive-lg) 0 var(--spacing-responsive-xl);
+}
+
+.intro {
+  min-width: 0;
+}
+
+@media (max-width: 64rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .title {
@@ -36,6 +50,13 @@
 
 .actions > :first-child {
   flex: 1 1 22rem;
+}
+
+/* Beside the terminal, the command gets its own row so it stays on one line. */
+@media (min-width: 64.0625rem) {
+  .actions > :first-child {
+    flex-basis: 100%;
+  }
 }
 
 .cta {
