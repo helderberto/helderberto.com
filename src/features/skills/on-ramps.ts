@@ -1,3 +1,4 @@
+// Synced from agent-skills v4.19.3.
 export interface OnRamp {
   command: string;
   when: string;
@@ -23,7 +24,7 @@ export const onRamps: OnRamp[] = [
     command: '/hb:to-stack',
     when: 'A PR too big to review',
     mergesAt: 'to-pr',
-    how: 'Rebuilds it as a stack of small PRs, each on the one below, and opens them with linked bodies.',
+    how: 'Rebuilds it as a stack of small PRs, each on the one below, verified layer by layer, and opens them with linked bodies.',
   },
   {
     command: '/hb:code-review',
@@ -41,6 +42,6 @@ export const onRamps: OnRamp[] = [
     command: '/hb:refactor',
     when: 'Code that needs tests, splitting, or simplifying',
     mergesAt: 'review',
-    how: 'Behavior stays frozen: characterization tests first, one item at a time.',
+    how: 'Behavior stays frozen: untested code gets tests first, then one item at a time.',
   },
 ];

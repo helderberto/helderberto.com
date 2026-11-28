@@ -1,3 +1,4 @@
+// Synced from agent-skills v4.19.3.
 export interface FlowStep {
   name: string;
   phase: string;
