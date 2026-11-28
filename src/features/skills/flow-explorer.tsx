@@ -5,6 +5,7 @@ import { FlowPanel } from './flow-panel';
 import type { FlowStep } from './flow-steps';
 import { OnRampList } from './on-ramp-list';
 import type { OnRamp } from './on-ramps';
+import { useLocationHash } from './use-location-hash';
 import styles from './flow-explorer.module.css';
 
 interface FlowExplorerProps {
@@ -33,13 +34,25 @@ function targetIndex(key: string, { current, last }: Position) {
 }
 
 // WAI-ARIA APG tabs with automatic activation. The first step is selected
-// on the server, and every panel ships in the HTML.
+// on the server, and every panel ships in the HTML. The URL hash names the
+// selected tab, so a step can be linked to.
 export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
+  const hash = useLocationHash();
+  const [seenHash, setSeenHash] = useState('');
   const [selected, setSelected] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
+  if (hash !== seenHash) {
+    setSeenHash(hash);
+    const linked = steps.findIndex((step) => `#${tabId(step.name)}` === hash);
+    if (linked !== -1) {
+      setSelected(linked);
+    }
+  }
+
   function select(index: number) {
     setSelected(index);
+    history.replaceState(null, '', `#${tabId(steps[index].name)}`);
     tabs.current[index]?.focus();
   }
 

@@ -1,5 +1,5 @@
 import { render, screen, userEvent, within } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { FlowExplorer } from './flow-explorer';
 import { flowSteps } from './flow-steps';
 import { onRamps } from './on-ramps';
@@ -17,7 +17,22 @@ function shownPanelTitle() {
 }
 
 describe('FlowExplorer', () => {
+  beforeEach(() => {
+    history.replaceState(null, '', '/skills');
+  });
+
   describe('rendering', () => {
+    it('selects the step the url hash links to', () => {
+      history.replaceState(null, '', '/skills#flow-tab-review');
+
+      renderExplorer();
+
+      expect(screen.getByRole('tab', { selected: true })).toHaveAccessibleName(
+        /review/,
+      );
+      expect(shownPanelTitle()).toBe('/hb:review');
+    });
+
     it('lists the eight steps as tabs with triage selected', () => {
       renderExplorer();
 
@@ -75,6 +90,26 @@ describe('FlowExplorer', () => {
       expect(shownPanelTitle()).toBe('/hb:triage');
     });
 
+    it('writes the selected step to the url hash', async () => {
+      const user = renderExplorer();
+
+      await user.click(screen.getByRole('tab', { name: /triage/ }));
+      await user.keyboard('{ArrowRight}');
+
+      expect(window.location.hash).toBe('#flow-tab-grill');
+    });
+
+    it('selects the step a changed hash links to', async () => {
+      renderExplorer();
+
+      window.location.hash = '#flow-tab-to-pr';
+
+      expect(
+        await screen.findByRole('tab', { selected: true, name: /to-pr/ }),
+      ).toBeInTheDocument();
+      expect(shownPanelTitle()).toBe('/hb:to-pr');
+    });
+
     it('wraps around at either end', async () => {
       const user = renderExplorer();
 
@@ -112,6 +147,16 @@ describe('FlowExplorer', () => {
   });
 
   describe('edge cases', () => {
+    it('keeps the selection when the hash links elsewhere', async () => {
+      const user = renderExplorer();
+
+      await user.click(screen.getByRole('tab', { name: /build/ }));
+      window.location.hash = '#tdd';
+      await screen.findByRole('tab', { selected: true, name: /build/ });
+
+      expect(shownPanelTitle()).toBe('/hb:build');
+    });
+
     it('ignores other keys', async () => {
       const user = renderExplorer();
 
