@@ -27,6 +27,14 @@ describe('CommandPalette search and selection', () => {
       expect(push).not.toHaveBeenCalled();
     });
 
+    it('finds a skill by name', async () => {
+      const { user, input } = await openPalette();
+      await user.type(input, 'grill');
+      expect(
+        screen.getByRole('option', { name: '/hb:grill' }),
+      ).toBeInTheDocument();
+    });
+
     it('resets the active option when the query changes', async () => {
       const { user, input } = await openPalette();
       await user.keyboard('{ArrowDown}');
@@ -41,7 +49,7 @@ describe('CommandPalette search and selection', () => {
       await user.keyboard('{ArrowDown}');
       expect(selectedOption()).toHaveTextContent('About');
       expect(input).toHaveAttribute('aria-activedescendant', 'nav-about');
-      await user.keyboard('{ArrowDown>13/}');
+      await user.keyboard('{ArrowDown>14/}');
       expect(selectedOption()).toHaveTextContent('Home');
     });
 
@@ -60,7 +68,7 @@ describe('CommandPalette search and selection', () => {
 
     it('runs the active option on Enter and closes', async () => {
       const { user, dialog } = await openPalette();
-      await user.keyboard('{ArrowDown}{ArrowDown}{Enter}');
+      await user.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}{Enter}');
       expect(push).toHaveBeenCalledWith('/posts/post-1');
       expect(dialog).not.toHaveAttribute('open');
     });
@@ -77,6 +85,14 @@ describe('CommandPalette search and selection', () => {
       const { user, dialog } = await openPalette();
       await user.click(screen.getByRole('option', { name: 'Post 3' }));
       expect(push).toHaveBeenCalledWith('/posts/post-3');
+      expect(dialog).not.toHaveAttribute('open');
+    });
+
+    it('opens a skill on the skills page', async () => {
+      const { user, input, dialog } = await openPalette();
+      await user.type(input, 'grill');
+      await user.click(screen.getByRole('option', { name: '/hb:grill' }));
+      expect(push).toHaveBeenCalledWith('/skills#flow-tab-grill');
       expect(dialog).not.toHaveAttribute('open');
     });
 

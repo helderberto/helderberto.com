@@ -57,6 +57,8 @@
   --diagram-group-border: var(--border);
   --diagram-group-text: var(--muted-foreground);
   --diagram-label-bg: var(--surface);
+  --diagram-accent: var(--primary);
+  --diagram-accent-bg: color-mix(in srgb, var(--primary) 18%, var(--surface));
 
   /* Layout */
   --blur-header: 0.75rem;

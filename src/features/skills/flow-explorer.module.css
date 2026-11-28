@@ -1,0 +1,118 @@
+.explorer {
+  display: grid;
+  gap: var(--spacing-responsive-md);
+}
+
+.rail {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--spacing-1);
+}
+
+@media (max-width: 64rem) {
+  .rail {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* One row that scrolls sideways keeps the panel near the top on phones.
+   The padding leaves room for the focus ring inside the scroller. */
+@media (max-width: 40rem) {
+  .rail {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.25rem;
+    margin: -0.25rem;
+    padding: 0.25rem;
+  }
+
+  .rail > .tab {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+}
+
+.tab {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'number phase'
+    'name name';
+  align-items: baseline;
+  gap: 0.125rem 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.75rem;
+  border: 0.0625rem solid var(--border);
+  border-top: 0.1875rem solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+@media (max-width: 40rem) {
+  .tab {
+    grid-template-columns: 2rem auto 1fr;
+    grid-template-areas: 'number name phase';
+    align-items: center;
+    border-top-width: 0.0625rem;
+    border-left: 0.1875rem solid var(--border);
+  }
+
+  .phase {
+    justify-self: end;
+  }
+}
+
+.tab:hover {
+  border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+}
+
+.tab[aria-selected='true'] {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+
+.number {
+  grid-area: number;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--muted-foreground);
+}
+
+.tab[aria-selected='true'] .number {
+  color: var(--primary);
+}
+
+.name {
+  grid-area: name;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.phase {
+  grid-area: phase;
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-foreground);
+}
+
+.panel {
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+}
+
+/* hidden="until-found" keeps the box, so drop its border to stay 0 tall. */
+.panel[hidden] {
+  border-width: 0;
+}

@@ -1,0 +1,85 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--spacing-responsive-xl);
+  align-items: center;
+  padding: var(--spacing-responsive-lg) 0 var(--spacing-responsive-xl);
+}
+
+.intro {
+  min-width: 0;
+}
+
+@media (max-width: 64rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.title {
+  max-width: 44rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: var(--line-height-heading-large);
+  letter-spacing: -0.035em;
+  margin-bottom: var(--spacing-responsive-md);
+}
+
+.lead {
+  max-width: 40rem;
+  font-size: var(--text-responsive-lg);
+  line-height: var(--line-height-reading);
+  color: var(--muted-foreground);
+  margin-bottom: var(--spacing-responsive-sm);
+}
+
+.fact {
+  margin-bottom: var(--spacing-responsive-md);
+  font-size: var(--text-responsive-lg);
+}
+
+.fact strong {
+  color: var(--primary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-responsive-sm);
+}
+
+.actions > :first-child {
+  flex: 1 1 22rem;
+}
+
+/* Beside the terminal, the command gets its own row so it stays on one line. */
+@media (min-width: 64.0625rem) {
+  .actions > :first-child {
+    flex-basis: 100%;
+  }
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--primary);
+  color: var(--background);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.cta:hover {
+  background: color-mix(in srgb, var(--primary) 85%, var(--foreground));
+  opacity: 1;
+}
+
+@media (max-width: 40rem) {
+  .cta {
+    justify-content: center;
+    width: 100%;
+  }
+}

@@ -1,0 +1,48 @@
+.terminal {
+  margin: 0;
+  min-width: 0;
+  border-radius: var(--radius-xl);
+  background: var(--code-bg);
+  border: 0.0625rem solid var(--code-border);
+  overflow: hidden;
+}
+
+.bar {
+  padding: 0.5rem 1rem;
+  border-bottom: 0.0625rem solid var(--code-border);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--muted-foreground);
+}
+
+.body {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+  color: var(--syntax-base);
+}
+
+.turn p {
+  padding-left: 2.25rem;
+  text-indent: -2.25rem;
+}
+
+.speaker {
+  display: inline-block;
+  width: 2.25rem;
+  text-indent: 0;
+  color: var(--muted-foreground);
+}
+
+.command {
+  color: var(--inline-code-color);
+  font-weight: var(--font-weight-semibold);
+}
+
+.turn .next {
+  text-indent: 0;
+  font-weight: var(--font-weight-semibold);
+}

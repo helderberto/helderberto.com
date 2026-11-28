@@ -8,10 +8,19 @@ const posts = Array.from({ length: 6 }, (_, index) => ({
   excerpt: '',
 }));
 
+const skills = [
+  { name: 'grill', command: '/hb:grill', href: '/skills#flow-tab-grill' },
+  {
+    name: 'domain-modeling',
+    command: null,
+    href: '/skills#domain-modeling',
+  },
+];
+
 function items(query = '') {
   const navigate = vi.fn();
   const setTheme = vi.fn();
-  const list = getPaletteItems({ posts, query, navigate, setTheme });
+  const list = getPaletteItems({ posts, skills, query, navigate, setTheme });
   const run = (label: string) =>
     list.find((item) => item.label === label)!.run();
   return {
@@ -29,6 +38,7 @@ describe('getPaletteItems', () => {
       expect(items().labels).toEqual([
         'Home',
         'About',
+        'Skills',
         'Post 1',
         'Post 2',
         'Post 3',
@@ -48,6 +58,11 @@ describe('getPaletteItems', () => {
       const groups = [...new Set(items().list.map((item) => item.group))];
       expect(groups).toEqual(['Navigation', 'Posts', 'Actions', 'Connect']);
     });
+
+    it('groups skills after posts when searching', () => {
+      const groups = [...new Set(items('o').list.map((item) => item.group))];
+      expect(groups).toEqual(['Navigation', 'Posts', 'Skills', 'Actions']);
+    });
   });
 
   describe('filtering', () => {
@@ -59,6 +74,14 @@ describe('getPaletteItems', () => {
       expect(items('post').labels).toHaveLength(6);
     });
 
+    it('finds a skill by name, labeled with its command', () => {
+      expect(items('grill').labels).toEqual(['/hb:grill']);
+    });
+
+    it('labels a skill without a command by its name', () => {
+      expect(items('domain').labels).toEqual(['domain-modeling']);
+    });
+
     it('returns nothing when no label matches', () => {
       expect(items('zzz').labels).toEqual([]);
     });
@@ -68,11 +91,18 @@ describe('getPaletteItems', () => {
     it.each([
       ['Home', '/'],
       ['About', '/about'],
+      ['Skills', '/skills'],
       ['Post 3', '/posts/post-3'],
     ])('navigates to %s', (label, path) => {
       const { run, navigate } = items();
       run(label);
       expect(navigate).toHaveBeenCalledWith(path);
+    });
+
+    it('navigates to a skill on the skills page', () => {
+      const { list, navigate } = items('grill');
+      list[0].run();
+      expect(navigate).toHaveBeenCalledWith('/skills#flow-tab-grill');
     });
 
     it.each([

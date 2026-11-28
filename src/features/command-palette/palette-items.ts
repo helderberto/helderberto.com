@@ -9,10 +9,13 @@ import {
   Moon,
   Rss,
   Sun,
+  Terminal,
   User,
+  Wrench,
 } from '@/lib/lucide-react';
 import type { LucideIcon } from '@/lib/lucide-react';
 import type { Post } from '@/types/post';
+import type { SkillLink } from '@/types/skills';
 
 export interface PaletteItem {
   id: string;
@@ -24,6 +27,7 @@ export interface PaletteItem {
 
 interface PaletteItemsOptions {
   posts: Post[];
+  skills: SkillLink[];
   query: string;
   navigate: (href: string) => void;
   setTheme: (theme: string) => void;
@@ -32,6 +36,7 @@ interface PaletteItemsOptions {
 /** Every command, or only those whose label contains the query. */
 export function getPaletteItems({
   posts,
+  skills,
   query,
   navigate,
   setTheme,
@@ -51,6 +56,13 @@ export function getPaletteItems({
       icon: User,
       run: () => navigate('/about'),
     },
+    {
+      id: 'nav-skills',
+      group: 'Navigation',
+      label: 'Skills',
+      icon: Wrench,
+      run: () => navigate('/skills'),
+    },
   ];
   const postItems: PaletteItem[] = posts.map((post) => ({
     id: `post-${post.slug}`,
@@ -58,6 +70,13 @@ export function getPaletteItems({
     label: post.title,
     icon: FileText,
     run: () => navigate(`/posts/${post.slug}`),
+  }));
+  const skillItems: PaletteItem[] = skills.map((skill) => ({
+    id: `skill-${skill.name}`,
+    group: 'Skills',
+    label: skill.command ?? skill.name,
+    icon: Terminal,
+    run: () => navigate(skill.href),
   }));
   const actions: PaletteItem[] = [
     {
@@ -119,7 +138,11 @@ export function getPaletteItems({
   if (!normalized) {
     return [...navigation, ...postItems.slice(0, 5), ...actions, ...connect];
   }
-  return [...navigation, ...postItems, ...actions, ...connect].filter((item) =>
-    item.label.toLowerCase().includes(normalized),
-  );
+  return [
+    ...navigation,
+    ...postItems,
+    ...skillItems,
+    ...actions,
+    ...connect,
+  ].filter((item) => item.label.toLowerCase().includes(normalized));
 }

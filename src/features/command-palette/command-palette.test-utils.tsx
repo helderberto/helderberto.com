@@ -8,9 +8,13 @@ export const posts = Array.from({ length: 6 }, (_, index) => ({
   excerpt: '',
 }));
 
+export const skills = [
+  { name: 'grill', command: '/hb:grill', href: '/skills#flow-tab-grill' },
+];
+
 export function renderPalette() {
   const user = userEvent.setup();
-  render(<CommandPalette posts={posts} />);
+  render(<CommandPalette posts={posts} skills={skills} />);
   return {
     user,
     dialog: screen.getByRole<HTMLDialogElement>('dialog', { hidden: true }),

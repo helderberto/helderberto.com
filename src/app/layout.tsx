@@ -2,6 +2,7 @@ import { Footer, Header, JsonLd } from '@/components';
 import { ThemeProvider } from '@/features/theme';
 import { siteConfig } from '@/config/site';
 import { getAllPosts } from '@/features/posts';
+import { getSkillsCatalog, toSkillLinks } from '@/features/skills';
 import { Analytics, SpeedInsights } from '@/lib/vercel';
 import type { Metadata, Viewport } from 'next';
 import { sharedOpenGraph, sharedTwitter } from '@/config/shared-metadata';
@@ -57,6 +58,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const posts = await getAllPosts();
+  const skills = toSkillLinks(getSkillsCatalog().skills);
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -98,7 +100,7 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Header posts={posts} />
+          <Header posts={posts} skills={skills} />
           <main id="main" className={styles.main}>
             {children}
           </main>

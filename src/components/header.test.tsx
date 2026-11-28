@@ -20,7 +20,7 @@ beforeEach(() => {
 
 function renderAt(pathname: string) {
   vi.mocked(usePathname).mockReturnValue(pathname);
-  render(<Header posts={[]} />);
+  render(<Header posts={[]} skills={[]} />);
   return within(screen.getByRole('navigation', { name: 'Main navigation' }));
 }
 
@@ -51,6 +51,21 @@ describe('Header', () => {
       'page',
     );
     expect(nav.getByRole('link', { name: 'Home' })).not.toHaveAttribute(
+      'aria-current',
+    );
+  });
+
+  it('marks Skills as the current page on /skills', () => {
+    const nav = renderAt('/skills');
+    expect(nav.getByRole('link', { name: 'Skills' })).toHaveAttribute(
+      'href',
+      '/skills',
+    );
+    expect(nav.getByRole('link', { name: 'Skills' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    expect(nav.getByRole('link', { name: 'About' })).not.toHaveAttribute(
       'aria-current',
     );
   });
