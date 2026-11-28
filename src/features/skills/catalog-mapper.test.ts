@@ -65,6 +65,32 @@ describe('toSkillsCatalog', () => {
     expect(skill.blurb).toBe('Pick a tracker.');
   });
 
+  it('shortens a long blurb to the first sentence of the description', () => {
+    const [skill] = toSkillsCatalog({
+      ...dto,
+      skills: [
+        {
+          ...dto.skills[0],
+          blurb: `Typed: ${'split, check, and open a stack '.repeat(5)}`,
+          description:
+            'Split a branch into a stack of small PRs. Use when a PR is too big.',
+        },
+      ],
+    }).skills;
+
+    expect(skill.blurb).toBe('Split a branch into a stack of small PRs');
+  });
+
+  it('keeps a blurb of up to 140 characters', () => {
+    const blurb = 'a'.repeat(140);
+    const [skill] = toSkillsCatalog({
+      ...dto,
+      skills: [{ ...dto.skills[0], blurb }],
+    }).skills;
+
+    expect(skill.blurb).toBe(`A${'a'.repeat(139)}`);
+  });
+
   it('trims agent descriptions', () => {
     expect(toSkillsCatalog(dto).agents).toEqual([
       {

@@ -19,15 +19,21 @@ function plainBlurb(blurb: string) {
   );
 }
 
-function toSkill({ name, command, tier, group, blurb, url }: SkillDto): Skill {
-  return {
-    name,
-    command,
-    tier,
-    group,
-    blurb: plainBlurb(blurb),
-    url,
-  };
+const maxBlurbLength = 140;
+
+// Some README blurbs list every flag. The description's opening sentence
+// keeps those cards as short as the rest.
+function cardBlurb({ blurb, description }: SkillDto) {
+  const plain = plainBlurb(blurb);
+  if (plain.length <= maxBlurbLength) {
+    return plain;
+  }
+  return description.split(/[.!?](?:\s|$)/)[0];
+}
+
+function toSkill(dto: SkillDto): Skill {
+  const { name, command, tier, group, url } = dto;
+  return { name, command, tier, group, blurb: cardBlurb(dto), url };
 }
 
 export function toSkillsCatalog(dto: SkillsCatalogDto): SkillsCatalog {
