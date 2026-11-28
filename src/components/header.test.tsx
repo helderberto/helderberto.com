@@ -20,7 +20,7 @@ beforeEach(() => {
 
 function renderAt(pathname: string) {
   vi.mocked(usePathname).mockReturnValue(pathname);
-  render(<Header posts={[]} />);
+  render(<Header posts={[]} skills={[]} />);
   return within(screen.getByRole('navigation', { name: 'Main navigation' }));
 }
 

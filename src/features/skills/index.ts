@@ -6,6 +6,7 @@ export { InstallList } from './install-list';
 export { installOptions } from './install-options';
 export { onRamps } from './on-ramps';
 export { SkillCatalog } from './skill-catalog';
+export { toSkillLinks } from './skill-links';
 export { getSkillsCatalog } from './skills-catalog';
 export { SkillsClose } from './skills-close';
 export { getSkillsDiagrams } from './skills-diagrams';

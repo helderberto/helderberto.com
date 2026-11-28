@@ -1,5 +1,6 @@
 'use client';
 import type { Post } from '@/types/post';
+import type { SkillLink } from '@/types/skills';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -9,9 +10,10 @@ import { ThemeToggle } from '@/features/theme';
 
 interface HeaderProps {
   posts: Post[];
+  skills: SkillLink[];
 }
 
-export const Header = ({ posts }: HeaderProps) => {
+export const Header = ({ posts, skills }: HeaderProps) => {
   const pathname = usePathname();
 
   return (
@@ -52,7 +54,7 @@ export const Header = ({ posts }: HeaderProps) => {
               Skills
             </Link>
           </nav>
-          <CommandPalette posts={posts} />
+          <CommandPalette posts={posts} skills={skills} />
           <ThemeToggle />
         </div>
       </div>

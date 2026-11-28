@@ -5,6 +5,7 @@ import { FlowPanel } from './flow-panel';
 import type { FlowStep } from './flow-steps';
 import { OnRampList } from './on-ramp-list';
 import type { OnRamp } from './on-ramps';
+import { flowTabId } from './skill-links';
 import { useFindablePanels } from './use-findable-panels';
 import { useLocationHash } from './use-location-hash';
 import styles from './flow-explorer.module.css';
@@ -14,7 +15,6 @@ interface FlowExplorerProps {
   onRamps: OnRamp[];
 }
 
-const tabId = (name: string) => `flow-tab-${name}`;
 const panelId = (name: string) => `flow-panel-${name}`;
 
 interface Position {
@@ -45,7 +45,9 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
 
   if (hash !== seenHash) {
     setSeenHash(hash);
-    const linked = steps.findIndex((step) => `#${tabId(step.name)}` === hash);
+    const linked = steps.findIndex(
+      (step) => `#${flowTabId(step.name)}` === hash,
+    );
     if (linked !== -1) {
       setSelected(linked);
     }
@@ -53,7 +55,7 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
 
   function show(index: number) {
     setSelected(index);
-    history.replaceState(null, '', `#${tabId(steps[index].name)}`);
+    history.replaceState(null, '', `#${flowTabId(steps[index].name)}`);
   }
 
   const panels = useFindablePanels({ selected, onFind: show });
@@ -95,7 +97,7 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
             }}
             type="button"
             role="tab"
-            id={tabId(step.name)}
+            id={flowTabId(step.name)}
             aria-selected={index === selected}
             aria-controls={panelId(step.name)}
             tabIndex={index === selected ? 0 : -1}
@@ -119,7 +121,7 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
             }}
             role="tabpanel"
             id={panelId(step.name)}
-            aria-labelledby={tabId(step.name)}
+            aria-labelledby={flowTabId(step.name)}
             tabIndex={index === selected ? 0 : undefined}
             hidden={index !== selected}
             className={styles.panel}
@@ -130,7 +132,7 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
       </div>
       <OnRampList
         onRamps={onRamps}
-        stepHref={(name) => `#${tabId(name)}`}
+        stepHref={(name) => `#${flowTabId(name)}`}
         onSelectStep={selectStep}
       />
     </div>

@@ -7,6 +7,7 @@ import {
   optionLabels,
   posts,
   renderPalette,
+  skills,
   selectedOption,
 } from './command-palette.test-utils';
 
@@ -40,7 +41,9 @@ describe('CommandPalette', () => {
     it('renders ⌘ on the server before the platform is known', () => {
       vi.stubGlobal('navigator', { platform: 'Win32' });
       const server = document.createElement('div');
-      server.innerHTML = renderToString(<CommandPalette posts={posts} />);
+      server.innerHTML = renderToString(
+        <CommandPalette posts={posts} skills={skills} />,
+      );
       expect(server).toHaveTextContent('⌘ K');
     });
 
@@ -54,7 +57,7 @@ describe('CommandPalette', () => {
       expect(
         screen.getAllByRole('presentation').map((group) => group.textContent),
       ).toEqual(['Navigation', 'Posts', 'Actions', 'Connect']);
-      expect(optionLabels()).toHaveLength(14);
+      expect(optionLabels()).toHaveLength(15);
     });
   });
 
@@ -118,7 +121,7 @@ describe('CommandPalette', () => {
         act(() => dialog.close());
         await reopen(user);
         expect(input).toHaveValue('');
-        expect(optionLabels()).toHaveLength(14);
+        expect(optionLabels()).toHaveLength(15);
         expect(selectedOption()).toHaveTextContent('Home');
       },
     );

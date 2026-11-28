@@ -4,6 +4,7 @@ import { useClientSnapshot } from '@/hooks/use-client-snapshot';
 import { Search } from '@/lib/lucide-react';
 import { useTheme } from '@/lib/next-themes';
 import type { Post } from '@/types/post';
+import type { SkillLink } from '@/types/skills';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import styles from './command-palette.module.css';
@@ -17,9 +18,10 @@ const getServerModifierKey = () => '⌘';
 
 interface CommandPaletteProps {
   posts: Post[];
+  skills: SkillLink[];
 }
 
-export function CommandPalette({ posts }: CommandPaletteProps) {
+export function CommandPalette({ posts, skills }: CommandPaletteProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -35,11 +37,12 @@ export function CommandPalette({ posts }: CommandPaletteProps) {
     () =>
       getPaletteItems({
         posts,
+        skills,
         query,
         navigate: (href) => router.push(href),
         setTheme,
       }),
-    [posts, query, router, setTheme],
+    [posts, skills, query, router, setTheme],
   );
 
   const openPalette = () => {

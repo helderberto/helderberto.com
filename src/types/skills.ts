@@ -10,6 +10,13 @@ export interface Skill {
   url: string;
 }
 
+/** A skill and its anchor on /skills, for search outside the page. */
+export interface SkillLink {
+  name: string;
+  command: string | null;
+  href: string;
+}
+
 export interface SkillAgent {
   name: string;
   description: string;

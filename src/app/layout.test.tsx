@@ -1,5 +1,5 @@
 import * as posts from '@/features/posts';
-import { render, screen } from '@/lib/testing-library';
+import { render, screen, userEvent } from '@/lib/testing-library';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import RootLayout, { metadata, viewport } from './layout';
 
@@ -90,6 +90,23 @@ describe('RootLayout', () => {
 
     expect(screen.getByRole('banner')).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
+  });
+
+  it('lets the command palette find every skill in the catalog', async () => {
+    const user = userEvent.setup();
+    await renderLayout();
+
+    await user.click(
+      screen.getByRole('button', { name: 'Open command palette' }),
+    );
+    await user.type(
+      screen.getByRole('combobox', { name: 'Search commands and posts' }),
+      'to-tickets',
+    );
+
+    expect(
+      screen.getByRole('option', { name: '/hb:to-tickets' }),
+    ).toBeInTheDocument();
   });
 
   it('skips Vercel analytics outside Vercel', async () => {
