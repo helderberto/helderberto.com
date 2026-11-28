@@ -3,15 +3,19 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { diagramHash, diagramsDirectory, mermaidBlocks } from './diagrams';
 
-const postsDirectory = path.join(process.cwd(), 'posts');
+const sourceDirectories = ['posts', 'content'].map((dir) =>
+  path.join(process.cwd(), dir),
+);
 
 function postBlocks() {
-  return fs
-    .readdirSync(postsDirectory)
-    .filter((file) => file.endsWith('.md'))
-    .flatMap((file) =>
-      mermaidBlocks(fs.readFileSync(path.join(postsDirectory, file), 'utf8')),
-    );
+  return sourceDirectories.flatMap((directory) =>
+    fs
+      .readdirSync(directory)
+      .filter((file) => file.endsWith('.md'))
+      .flatMap((file) =>
+        mermaidBlocks(fs.readFileSync(path.join(directory, file), 'utf8')),
+      ),
+  );
 }
 
 function renderedNames() {
@@ -38,7 +42,7 @@ describe('diagrams', () => {
     expect(mermaidBlocks(markdown)).toEqual(['flowchart LR\n  A --> B']);
   });
 
-  it('has a rendered svg for every mermaid block in the posts', () => {
+  it('has a rendered svg for every mermaid block in posts and content', () => {
     const rendered = new Set(renderedNames());
     const missing = postBlocks().filter(
       (block) => !rendered.has(diagramHash(block)),

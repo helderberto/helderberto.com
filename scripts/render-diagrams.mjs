@@ -1,4 +1,4 @@
-// Renders every ```mermaid block in posts/ to diagrams/<hash>.svg, so pages
+// Renders every ```mermaid block in posts/ and content/ to diagrams/<hash>.svg, so pages
 // ship static SVG and readers run no diagram JavaScript.
 // Usage: npm run diagrams
 import { createHash } from 'node:crypto';
@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { chromium } from 'playwright';
 
 const root = join(import.meta.dirname, '..');
-const postsDir = join(root, 'posts');
+const sourceDirs = [join(root, 'posts'), join(root, 'content')];
 const outDir = join(root, 'diagrams');
 const require = createRequire(import.meta.url);
 
@@ -37,6 +37,9 @@ const tokens = {
   '#fe0007': '--diagram-group-border',
   '#fe0008': '--diagram-group-text',
   '#fe0009': '--diagram-label-bg',
+  // Highlight, applied with `classDef accent fill:#fe000a,stroke:#fe000b`.
+  '#fe000a': '--diagram-accent-bg',
+  '#fe000b': '--diagram-accent',
 };
 const color = Object.fromEntries(
   Object.entries(tokens).map(([hex, name]) => [name, hex]),
@@ -105,6 +108,11 @@ function themed(svg) {
         new RegExp(`rgba\\(254,\\s*0,\\s*${blue},\\s*([\\d.]+)\\)`, 'g'),
         (_, alpha) =>
           `color-mix(in srgb, var(${name}) ${Number(alpha) * 100}%, transparent)`,
+      )
+      // classDef colors come back as rgb() in inline styles.
+      .replace(
+        new RegExp(`rgb\\(254,\\s*0,\\s*${blue}\\)`, 'g'),
+        `var(${name})`,
       );
   }
   // Mermaid derives this from the surface for contrast text.
@@ -115,9 +123,11 @@ function themed(svg) {
 }
 
 const sources = new Map();
-for (const file of readdirSync(postsDir).filter((f) => f.endsWith('.md'))) {
-  for (const source of blocks(readFileSync(join(postsDir, file), 'utf8'))) {
-    sources.set(hash(source), source);
+for (const dir of sourceDirs) {
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
+    for (const source of blocks(readFileSync(join(dir, file), 'utf8'))) {
+      sources.set(hash(source), source);
+    }
   }
 }
 
