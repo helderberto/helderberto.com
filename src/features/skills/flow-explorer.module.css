@@ -15,9 +15,21 @@
   }
 }
 
+/* One row that scrolls sideways keeps the panel near the top on phones.
+   The padding leaves room for the focus ring inside the scroller. */
 @media (max-width: 40rem) {
   .rail {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.25rem;
+    margin: -0.25rem;
+    padding: 0.25rem;
+  }
+
+  .rail > .tab {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
   }
 }
 
