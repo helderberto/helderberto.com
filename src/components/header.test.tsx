@@ -55,6 +55,21 @@ describe('Header', () => {
     );
   });
 
+  it('marks Skills as the current page on /skills', () => {
+    const nav = renderAt('/skills');
+    expect(nav.getByRole('link', { name: 'Skills' })).toHaveAttribute(
+      'href',
+      '/skills',
+    );
+    expect(nav.getByRole('link', { name: 'Skills' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    expect(nav.getByRole('link', { name: 'About' })).not.toHaveAttribute(
+      'aria-current',
+    );
+  });
+
   it('marks nothing current on a post page', () => {
     const nav = renderAt('/posts/hello');
     expect(

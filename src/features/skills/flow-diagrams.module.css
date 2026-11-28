@@ -1,0 +1,25 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--spacing-responsive-lg);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  font-size: var(--heading-h3);
+  margin-bottom: var(--spacing-1);
+}
+
+.heading code {
+  color: var(--primary);
+}
+
+.text {
+  flex: 1;
+  color: var(--muted-foreground);
+  margin-bottom: var(--spacing-responsive-sm);
+}

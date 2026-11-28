@@ -1,0 +1,124 @@
+import { render, screen, userEvent, within } from '@/lib/testing-library';
+import { describe, expect, it } from 'vitest';
+import { FlowExplorer } from './flow-explorer';
+import { flowSteps } from './flow-steps';
+import { onRamps } from './on-ramps';
+
+function renderExplorer() {
+  const user = userEvent.setup();
+  render(<FlowExplorer steps={flowSteps} onRamps={onRamps} />);
+  return user;
+}
+
+function shownPanelTitle() {
+  return within(screen.getByRole('tabpanel')).getByRole('heading', {
+    level: 3,
+  }).textContent;
+}
+
+describe('FlowExplorer', () => {
+  describe('rendering', () => {
+    it('lists the eight steps as tabs with triage selected', () => {
+      renderExplorer();
+
+      const tabs = screen.getAllByRole('tab');
+      expect(tabs).toHaveLength(8);
+      expect(screen.getByRole('tab', { selected: true })).toHaveAccessibleName(
+        /triage/,
+      );
+      expect(screen.getByRole('tabpanel')).toHaveAccessibleName(/triage/);
+    });
+
+    it('ships every panel in the html, hiding the inactive ones', () => {
+      renderExplorer();
+
+      expect(screen.getAllByRole('tabpanel', { hidden: true })).toHaveLength(8);
+      expect(screen.getAllByRole('tabpanel')).toHaveLength(1);
+    });
+
+    it('keeps only the selected tab in the tab order', () => {
+      renderExplorer();
+
+      const tabIndexes = screen
+        .getAllByRole('tab')
+        .map((tab) => tab.getAttribute('tabindex'));
+      expect(tabIndexes).toEqual(['0', ...Array(7).fill('-1')]);
+    });
+  });
+
+  describe('user interactions', () => {
+    it('shows a step when its tab is clicked', async () => {
+      const user = renderExplorer();
+
+      await user.click(screen.getByRole('tab', { name: /build/ }));
+
+      expect(screen.getByRole('tab', { name: /build/ })).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+      expect(shownPanelTitle()).toBe('/hb:build');
+    });
+
+    it('moves the selection and focus with the arrow keys', async () => {
+      const user = renderExplorer();
+
+      await user.click(screen.getByRole('tab', { name: /triage/ }));
+      await user.keyboard('{ArrowRight}');
+      expect(screen.getByRole('tab', { name: /grill/ })).toHaveFocus();
+      expect(shownPanelTitle()).toBe('/hb:grill');
+
+      await user.keyboard('{ArrowDown}');
+      expect(shownPanelTitle()).toBe('/hb:to-spec');
+
+      await user.keyboard('{ArrowLeft}{ArrowUp}');
+      expect(screen.getByRole('tab', { name: /triage/ })).toHaveFocus();
+      expect(shownPanelTitle()).toBe('/hb:triage');
+    });
+
+    it('wraps around at either end', async () => {
+      const user = renderExplorer();
+
+      await user.click(screen.getByRole('tab', { name: /triage/ }));
+      await user.keyboard('{ArrowLeft}');
+      expect(shownPanelTitle()).toBe('/hb:retro');
+
+      await user.keyboard('{ArrowRight}');
+      expect(shownPanelTitle()).toBe('/hb:triage');
+    });
+
+    it('jumps to the first and last step with Home and End', async () => {
+      const user = renderExplorer();
+
+      await user.click(screen.getByRole('tab', { name: /review/ }));
+      await user.keyboard('{End}');
+      expect(screen.getByRole('tab', { name: /retro/ })).toHaveFocus();
+      expect(shownPanelTitle()).toBe('/hb:retro');
+
+      await user.keyboard('{Home}');
+      expect(screen.getByRole('tab', { name: /triage/ })).toHaveFocus();
+      expect(shownPanelTitle()).toBe('/hb:triage');
+    });
+
+    it('selects the step an on-ramp merges at', async () => {
+      const user = renderExplorer();
+
+      await user.click(
+        screen.getAllByRole('link', { name: 'Merges at review' })[0],
+      );
+
+      expect(screen.getByRole('tab', { name: /review/ })).toHaveFocus();
+      expect(shownPanelTitle()).toBe('/hb:review');
+    });
+  });
+
+  describe('edge cases', () => {
+    it('ignores other keys', async () => {
+      const user = renderExplorer();
+
+      await user.click(screen.getByRole('tab', { name: /grill/ }));
+      await user.keyboard('a');
+
+      expect(shownPanelTitle()).toBe('/hb:grill');
+    });
+  });
+});

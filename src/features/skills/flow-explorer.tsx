@@ -1,0 +1,113 @@
+'use client';
+
+import { useRef, useState } from 'react';
+import { FlowPanel } from './flow-panel';
+import type { FlowStep } from './flow-steps';
+import { OnRampList } from './on-ramp-list';
+import type { OnRamp } from './on-ramps';
+import styles from './flow-explorer.module.css';
+
+interface FlowExplorerProps {
+  steps: FlowStep[];
+  onRamps: OnRamp[];
+}
+
+const tabId = (name: string) => `flow-tab-${name}`;
+const panelId = (name: string) => `flow-panel-${name}`;
+
+interface Position {
+  current: number;
+  last: number;
+}
+
+function targetIndex(key: string, { current, last }: Position) {
+  const moves: Record<string, number> = {
+    ArrowRight: current === last ? 0 : current + 1,
+    ArrowDown: current === last ? 0 : current + 1,
+    ArrowLeft: current === 0 ? last : current - 1,
+    ArrowUp: current === 0 ? last : current - 1,
+    Home: 0,
+    End: last,
+  };
+  return moves[key];
+}
+
+// WAI-ARIA APG tabs with automatic activation. The first step is selected
+// on the server, and every panel ships in the HTML.
+export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
+  const [selected, setSelected] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  function select(index: number) {
+    setSelected(index);
+    tabs.current[index]?.focus();
+  }
+
+  function onKeyDown(event: React.KeyboardEvent) {
+    const next = targetIndex(event.key, {
+      current: selected,
+      last: steps.length - 1,
+    });
+    if (next === undefined) {
+      return;
+    }
+    event.preventDefault();
+    select(next);
+  }
+
+  function selectStep(name: string) {
+    select(steps.findIndex((step) => step.name === name));
+  }
+
+  return (
+    <div className={styles.explorer}>
+      <div
+        role="tablist"
+        aria-label="Main flow"
+        className={styles.rail}
+        onKeyDown={onKeyDown}
+      >
+        {steps.map((step, index) => (
+          <button
+            key={step.name}
+            ref={(node) => {
+              tabs.current[index] = node;
+            }}
+            type="button"
+            role="tab"
+            id={tabId(step.name)}
+            aria-selected={index === selected}
+            aria-controls={panelId(step.name)}
+            tabIndex={index === selected ? 0 : -1}
+            className={styles.tab}
+            onClick={() => select(index)}
+          >
+            <span className={styles.number} aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <span className={styles.name}>{step.name}</span>
+            <span className={styles.phase}>{step.phase}</span>
+          </button>
+        ))}
+      </div>
+      {steps.map((step, index) => (
+        <div
+          key={step.name}
+          role="tabpanel"
+          id={panelId(step.name)}
+          aria-labelledby={tabId(step.name)}
+          tabIndex={0}
+          hidden={index !== selected}
+          className={styles.panel}
+        >
+          <FlowPanel step={step} />
+        </div>
+      ))}
+      <OnRampList
+        onRamps={onRamps}
+        stepHref={(name) => `#${tabId(name)}`}
+        onSelectStep={selectStep}
+      />
+    </div>
+  );
+}

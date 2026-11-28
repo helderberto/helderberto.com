@@ -1,0 +1,34 @@
+.close {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-responsive-sm);
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 0.0625rem solid var(--border);
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--primary) 5%, var(--surface));
+}
+
+.close > div {
+  width: 100%;
+}
+
+.heading {
+  font-size: var(--heading-h2);
+}
+
+.text code {
+  color: var(--inline-code-color);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--spacing-responsive-md);
+  list-style: none;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}

@@ -24,6 +24,11 @@ describe('sitemap', () => {
         changeFrequency: 'monthly',
       },
       {
+        url: 'https://helderberto.com/skills',
+        priority: 0.8,
+        changeFrequency: 'monthly',
+      },
+      {
         url: 'https://helderberto.com/resume',
         priority: 0.6,
         changeFrequency: 'monthly',
@@ -34,7 +39,7 @@ describe('sitemap', () => {
         changeFrequency: 'monthly',
       },
     ]);
-    expect(entries[3].lastModified).toBe('2024-05-02');
+    expect(entries[4].lastModified).toBe('2024-05-02');
   });
 
   it('includes every real post', async () => {
@@ -42,6 +47,6 @@ describe('sitemap', () => {
 
     const entries = await sitemap();
 
-    expect(entries).toHaveLength(3 + all.length);
+    expect(entries).toHaveLength(4 + all.length);
   });
 });

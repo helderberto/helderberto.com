@@ -44,6 +44,13 @@ export const Header = ({ posts }: HeaderProps) => {
             >
               About
             </Link>
+            <Link
+              href="/skills"
+              className={`${styles.link} ${pathname === '/skills' ? styles.active : ''}`}
+              aria-current={pathname === '/skills' ? 'page' : undefined}
+            >
+              Skills
+            </Link>
           </nav>
           <CommandPalette posts={posts} />
           <ThemeToggle />

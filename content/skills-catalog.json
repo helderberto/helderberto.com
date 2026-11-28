@@ -1,0 +1,458 @@
+{
+  "version": "4.19.3",
+  "repo": "https://github.com/helderberto/agent-skills",
+  "skills": [
+    {
+      "name": "a11y-audit",
+      "command": "/hb:a11y-audit",
+      "tier": "both",
+      "phase": null,
+      "group": "Review & audit",
+      "blurb": "Accessibility compliance audit (WCAG)",
+      "description": "Audit accessibility (WCAG) in frontend code. Use when asked to \"check accessibility\", \"audit a11y\", \"check WCAG\", or find accessibility issues. Don't use for backend code, bundle size (/perf-audit), or translations (/i18n).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/a11y-audit/SKILL.md"
+    },
+    {
+      "name": "architecture-audit",
+      "command": "/hb:architecture-audit",
+      "tier": "typed",
+      "phase": null,
+      "group": "Design & discovery",
+      "blurb": "Surface architectural friction in git hot spots, propose refactors toward deep modules as RFCs; `--html` for a before/after report",
+      "description": "Surface architectural friction across a codebase and propose deep-module refactors as RFCs.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/architecture-audit/SKILL.md"
+    },
+    {
+      "name": "build",
+      "command": "/hb:build",
+      "tier": "typed",
+      "phase": "BUILD",
+      "group": "SDLC workflow",
+      "blurb": "Implement the next unblocked slice test-first via `tdd`, with feedback loops; `--all` fans every ticket out to parallel implementer subagents after one approval",
+      "description": "Implement the next unblocked ticket test-first and commit it, or fan every ticket out to parallel subagents with `--all`.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/build/SKILL.md"
+    },
+    {
+      "name": "check",
+      "command": "/hb:check",
+      "tier": "both",
+      "phase": null,
+      "group": "Verify",
+      "blurb": "Auto-fix lint, verify types, run tests; `--check` writes nothing",
+      "description": "Validate code quality — auto-fix formatting/lint, verify types, run tests. Use when asked to \"validate code\", \"check code\", or validate before committing; also lint-only asks (\"run linter\", \"fix lint errors\"). Don't use for committing (/commit), pushing (/to-pr), or writing new tests (/tdd).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/check/SKILL.md"
+    },
+    {
+      "name": "code-review",
+      "command": "/hb:code-review",
+      "tier": "typed",
+      "phase": null,
+      "group": "Review & audit",
+      "blurb": "Typed: a PR or the current branch on two axes in parallel subagents: quality (correctness, readability, architecture, security, performance, standards, smells) and spec, side by side",
+      "description": "Review a PR or branch on two axes only, quality and spec, in parallel subagents reported side by side.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/code-review/SKILL.md"
+    },
+    {
+      "name": "codebase-design",
+      "command": null,
+      "tier": "model",
+      "phase": null,
+      "group": "Design & discovery",
+      "blurb": "Shared deep-module vocabulary for designing or improving an interface",
+      "description": "Shared vocabulary for designing deep modules — interface, seam, depth. Use when designing or improving a module's interface, placing a seam, or deciding what an API hides. Don't use for codebase-wide audits (/architecture-audit), behavior-preserving cleanup (/refactor), or UI components (/frontend-ui-engineering).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/codebase-design/SKILL.md"
+    },
+    {
+      "name": "commit",
+      "command": "/hb:commit",
+      "tier": "both",
+      "phase": null,
+      "group": "Git & release",
+      "blurb": "Group unstaged changes into atomic commits by concern (repository style)",
+      "description": "Group unstaged changes into atomic commits by concern, matching repository style. Use when asked to \"commit\", \"create a commit\", or \"commit changes\". Don't use for pushing or pull requests (/to-pr).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/commit/SKILL.md"
+    },
+    {
+      "name": "create-skill",
+      "command": "/hb:create-skill",
+      "tier": "both",
+      "phase": null,
+      "group": "Session, meta & writing",
+      "blurb": "Author a new skill with proper structure",
+      "description": "Create or restructure agent skills — frontmatter, description routing, progressive disclosure. Use when asked to create, write, or build a new skill, or \"make a skill for X\". Don't use for eval-driven trigger optimization (skill-creator) or one-off prose edits to a skill.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/create-skill/SKILL.md"
+    },
+    {
+      "name": "debate",
+      "command": "/hb:debate",
+      "tier": "typed",
+      "phase": null,
+      "group": "Design & discovery",
+      "blurb": "Is a risky change or PR worth it? Advocate, skeptic, and neutral investigator argue it over two rounds, then one recommendation",
+      "description": "Settle a go/no-go on one risky change against an alternative through an advocate, a skeptic, and a neutral investigator.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/debate/SKILL.md"
+    },
+    {
+      "name": "debug",
+      "command": "/hb:debug",
+      "tier": "both",
+      "phase": null,
+      "group": "Verify",
+      "blurb": "Disciplined diagnosis loop for hard bugs and perf regressions",
+      "description": "Disciplined diagnosis loop for hard bugs and performance regressions. Use when user says \"diagnose\" or \"debug this\", or reports something broken, throwing, failing, or slow. Don't use to build a feature or fix an understood bug test-first (/tdd).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/debug/SKILL.md"
+    },
+    {
+      "name": "deps-audit",
+      "command": "/hb:deps-audit",
+      "tier": "both",
+      "phase": null,
+      "group": "Review & audit",
+      "blurb": "Check dependencies for vulnerabilities (npm/pnpm/yarn/pip/go/cargo)",
+      "description": "Check dependencies for known CVEs and staleness. Use when asked to \"audit dependencies\", \"check for vulnerable packages\", or find outdated packages. Don't use for code-level security (/harden) or committed secrets (/safe-repo).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/deps-audit/SKILL.md"
+    },
+    {
+      "name": "domain-modeling",
+      "command": null,
+      "tier": "model",
+      "phase": null,
+      "group": "Design & discovery",
+      "blurb": "Build and sharpen the project's ubiquitous language and glossary",
+      "description": "Build a project's domain model — challenge terms, pin down a ubiquitous language, write the glossary down. Use when defining domain terminology, naming a concept, resolving terms used inconsistently, or updating the glossary. Don't use for a single architectural decision (/to-adr) or explaining code (/zoom-out).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/domain-modeling/SKILL.md"
+    },
+    {
+      "name": "draft",
+      "command": "/hb:draft",
+      "tier": "typed",
+      "phase": null,
+      "group": "Session, meta & writing",
+      "blurb": "Typed: write an article from a blank page: interview for raw fragments, then shape them into a draft block by block, and revise it",
+      "description": "Write an article from a blank page, mining raw fragments by interview and then shaping them into a draft block by block.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/draft/SKILL.md"
+    },
+    {
+      "name": "feedback",
+      "command": "/hb:feedback",
+      "tier": "both",
+      "phase": null,
+      "group": "Review & audit",
+      "blurb": "Triage existing PR review comments (Copilot + human), verify against code, classify Address/Skip/Optional/Discuss",
+      "description": "Fetch unresolved review comments on a GitHub PR (Copilot and human), verify against the code, classify Address / Skip / Optional / Discuss. Use when asked to triage reviewer feedback, which comments to actually fix, or to sort signal from noise on a PR. Don't use to reply to or resolve threads, or to write a fresh review (/code-review).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/feedback/SKILL.md"
+    },
+    {
+      "name": "frontend-ui-engineering",
+      "command": null,
+      "tier": "model",
+      "phase": null,
+      "group": "Design & discovery",
+      "blurb": "Front-load UI construction decisions — prop API, state placement, required states, a11y by construction",
+      "description": "Front-load UI construction decisions — component boundary and prop API, state placement, required states, responsiveness, accessibility. Use when creating or refactoring a component, page, or design-system primitive. Don't use for pure logic (/tdd), throwaway exploration (/prototype), or auditing finished UI (/a11y-audit).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/frontend-ui-engineering/SKILL.md"
+    },
+    {
+      "name": "grill",
+      "command": "/hb:grill",
+      "tier": "typed",
+      "phase": "GRILL",
+      "group": "SDLC workflow",
+      "blurb": "Interview in rounds over the design-tree frontier, each question with a recommended answer",
+      "description": "Interview in rounds until a plan or idea has no open decisions.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/grill/SKILL.md"
+    },
+    {
+      "name": "guide",
+      "command": "/hb:guide",
+      "tier": "typed",
+      "phase": null,
+      "group": "Session, meta & writing",
+      "blurb": "Which skill fits? A map of the flow, on-ramps, and standalone skills, plus when to continue, `/clear`, `/hb:handoff`, or `/compact`",
+      "description": "Explain which hb skill or flow fits your situation, from a map of how the skills fit together.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/guide/SKILL.md"
+    },
+    {
+      "name": "handoff",
+      "command": "/hb:handoff",
+      "tier": "typed",
+      "phase": null,
+      "group": "Session, meta & writing",
+      "blurb": "Compact the current conversation into a handoff doc for a fresh agent",
+      "description": "Compact the current conversation into a handoff document for a fresh agent.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/handoff/SKILL.md"
+    },
+    {
+      "name": "harden",
+      "command": null,
+      "tier": "model",
+      "phase": null,
+      "group": "Review & audit",
+      "blurb": "Proactive security hardening at trust boundaries (OWASP-style), including LLM features",
+      "description": "Harden code where untrusted input enters the system. Use when implementing auth, handling user input, storing sensitive data, integrating external APIs, adding file uploads or LLM features, or crossing any trust boundary. Don't use for secret scanning (/safe-repo) or dependency CVEs (/deps-audit).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/harden/SKILL.md"
+    },
+    {
+      "name": "i18n",
+      "command": "/hb:i18n",
+      "tier": "both",
+      "phase": null,
+      "group": "Review & audit",
+      "blurb": "Find hardcoded strings, check translation coverage",
+      "description": "Audit internationalization coverage and find hardcoded strings. Use when asked to \"check i18n\", \"find hardcoded strings\", or verify translation coverage. Don't use for backend code, projects without an i18n library, accessibility (/a11y-audit), or bundle size (/perf-audit).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/i18n/SKILL.md"
+    },
+    {
+      "name": "perf-audit",
+      "command": null,
+      "tier": "model",
+      "phase": null,
+      "group": "Review & audit",
+      "blurb": "Frontend bundle size and Core Web Vitals risks; no metric without a measurement",
+      "description": "Audit frontend bundle size and Core Web Vitals risks. Use when asked to \"audit performance\", \"analyze bundle\", \"check bundle size\", \"check Core Web Vitals\", or find frontend bottlenecks. Don't use for backend performance, database queries, or diagnosing a specific slowdown (/debug).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/perf-audit/SKILL.md"
+    },
+    {
+      "name": "prototype",
+      "command": "/hb:prototype",
+      "tier": "both",
+      "phase": null,
+      "group": "Design & discovery",
+      "blurb": "Build a throwaway prototype — shareable HTML logic demo or toggleable UI variations — kept on a `prototype/<name>` branch",
+      "description": "Build a throwaway prototype — a shareable HTML demo for state/logic questions, or several UI variations toggleable from one route. Use when comparing design directions before committing, or the user says \"prototype\", \"mock up\", \"try a few approaches\". Don't use for production code (/build, /tdd).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/prototype/SKILL.md"
+    },
+    {
+      "name": "refactor",
+      "command": "/hb:refactor",
+      "tier": "both",
+      "phase": null,
+      "group": "Build & test",
+      "blurb": "Behavior-preserving improvement: split large functions, backfill tests, simplify (Chesterton's Fence)",
+      "description": "Improve existing code without changing behavior — split large functions, backfill tests, simplify. Use when asked to \"refactor\", \"add missing tests\", \"split functions\", \"simplify\", \"clean up code\", or \"reduce complexity\". Don't use for new features (/tdd), security hardening (/harden), or PR review (/code-review).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/refactor/SKILL.md"
+    },
+    {
+      "name": "research",
+      "command": "/hb:research",
+      "tier": "both",
+      "phase": null,
+      "group": "Design & discovery",
+      "blurb": "Investigate a question against primary sources; capture cited findings as Markdown",
+      "description": "Investigate a question against primary sources and capture cited findings as Markdown. Use when the user wants a topic researched, docs or API facts gathered, or reading delegated to a background agent. Pass the question as the argument. Don't use for implementing against pinned dependency versions (/source-driven) or codebase search.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/research/SKILL.md"
+    },
+    {
+      "name": "retro",
+      "command": "/hb:retro",
+      "tier": "typed",
+      "phase": "RETRO",
+      "group": "SDLC workflow",
+      "blurb": "Retrospective on a session — suggests navigation pointers, checks, coding standards, steering fixes; mechanical mistakes become checks",
+      "description": "Run a retrospective on a coding session and suggest changes to the agent's environment, not the code.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/retro/SKILL.md"
+    },
+    {
+      "name": "review",
+      "command": "/hb:review",
+      "tier": "typed",
+      "phase": "REVIEW",
+      "group": "SDLC workflow",
+      "blurb": "Fan out parallel reviewers (scope-detected audits + agent lenses incl. spec conformance, standards, coverage, and a quality-bar check), consolidate into one verdict",
+      "description": "Run the full pre-merge panel: parallel audit and lens reviewers over a diff, consolidated into one severity-ranked verdict.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/review/SKILL.md"
+    },
+    {
+      "name": "revise",
+      "command": "/hb:revise",
+      "tier": "both",
+      "phase": null,
+      "group": "Session, meta & writing",
+      "blurb": "Restructure or polish any existing text, commit and PR messages included (cut, collapse, typos, dashes, filler)",
+      "description": "Edit any prose in place — restructure a draft (reorder, cut, collapse) or polish it (typos, dashes, filler). Use when asked to \"revise\", \"edit\", \"improve\", or \"fix typos\" in existing text, commit and PR messages included, or asked whether a draft needs reordering or cutting. Don't use for code style (/check), or writing new text from scratch (/to-doc, /draft).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/revise/SKILL.md"
+    },
+    {
+      "name": "safe-repo",
+      "command": "/hb:safe-repo",
+      "tier": "both",
+      "phase": null,
+      "group": "Review & audit",
+      "blurb": "Sensitive data scan; `--diff [<base>]` scopes to a branch's changes",
+      "description": "Scan the repository for committed secrets and sensitive data; `--diff [<base>]` scopes to a branch's changes. Use when asked to \"check for sensitive data\", \"scan for secrets\", or verify no credentials or company data are committed. Don't use for code-level security (/harden), dependency CVEs (/deps-audit), or non-git directories.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/safe-repo/SKILL.md"
+    },
+    {
+      "name": "setup",
+      "command": "/hb:setup",
+      "tier": "typed",
+      "phase": "SETUP",
+      "group": "SDLC workflow",
+      "blurb": "Optional, per repo: pick where specs and tickets live: local markdown (default), GitHub, or Jira. See [below](#where-specs-and-tickets-live)",
+      "description": "Configure this repo's issue tracker for the flow skills: GitHub, Jira, or local markdown (the default).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/setup/SKILL.md"
+    },
+    {
+      "name": "source-driven",
+      "command": null,
+      "tier": "model",
+      "phase": null,
+      "group": "Build & test",
+      "blurb": "Implement using official docs for exact dependency versions",
+      "description": "Implement features from official docs for the exact installed dependency versions, not training data. Use when asked to \"check the docs\", \"use official docs\", \"source-driven\", or with unfamiliar APIs/libraries. Don't use for well-known stdlib APIs, project-internal code, or researching without implementing (/research).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/source-driven/SKILL.md"
+    },
+    {
+      "name": "tdd",
+      "command": null,
+      "tier": "model",
+      "phase": null,
+      "group": "Build & test",
+      "blurb": "Red → green → refactor loop for any new logic, unit to end-to-end",
+      "description": "Test-driven development, from unit to end-to-end tests. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration or end-to-end tests (Playwright, Cypress). Don't use to backfill tests on existing code (/refactor) or diagnose an unknown bug (/debug).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/tdd/SKILL.md"
+    },
+    {
+      "name": "teach",
+      "command": "/hb:teach",
+      "tier": "typed",
+      "phase": null,
+      "group": "Session, meta & writing",
+      "blurb": "Stateful teaching workspace — lessons, references, learning records tied to a mission",
+      "description": "Teach a concept over multiple sessions, with lessons and records kept in this workspace.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/teach/SKILL.md"
+    },
+    {
+      "name": "to-adr",
+      "command": "/hb:to-adr",
+      "tier": "both",
+      "phase": null,
+      "group": "Git & release",
+      "blurb": "Record a 1–3 sentence Architecture Decision Record",
+      "description": "Record an Architecture Decision Record (ADR) — 1–3 sentences on what was decided and why. Use when user says \"create an ADR\", \"record this decision\", or just made an architecturally significant choice. Don't use for forward-looking specs (/to-spec) or repo conventions (CLAUDE.md).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/to-adr/SKILL.md"
+    },
+    {
+      "name": "to-doc",
+      "command": "/hb:to-doc",
+      "tier": "typed",
+      "phase": null,
+      "group": "Session, meta & writing",
+      "blurb": "Typed: turn an investigation, data, or a decision into a doc on Confluence (with a Page Properties header), a GitHub issue, or Markdown: TL;DR panel, tables, Mermaid diagrams, verified sources; `--one-pager` keeps it to a five-minute read, `--adr` records a decision",
+      "description": "Turn an investigation, data, or a decision into a doc for readers across the company, published to Confluence, a GitHub issue, or Markdown.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/to-doc/SKILL.md"
+    },
+    {
+      "name": "to-pr",
+      "command": "/hb:to-pr",
+      "tier": "typed",
+      "phase": "SHIP",
+      "group": "SDLC workflow",
+      "blurb": "Gate (check, ADR check), push, open a GitHub PR on the repo's template or the default, every field written by the model with no questions: Summary with a visual (diagram, diff sketch, or tree), Before/After evidence, merge danger (one-way or two-way door, blast radius); watch CI, `debug` on red (max 2); `--safe` runs `safe-repo` before the push, `--skip-ci` marks the HEAD commit `[skip ci]` and skips the watch, `--diagram[=<type>]` makes the visual a mermaid diagram, typed by the change unless given",
+      "description": "Gate, push, and open a GitHub pull request on the repo's PR template, then watch CI.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/to-pr/SKILL.md"
+    },
+    {
+      "name": "to-release",
+      "command": "/hb:to-release",
+      "tier": "typed",
+      "phase": "SHIP",
+      "group": "SDLC workflow",
+      "blurb": "Libraries, on the open PR: bump the version, add a `CHANGELOG.md` entry when the repo keeps one, draft the GitHub release for review. Rerun after you merge: annotated tag on the merge commit, publish the draft. Never merges",
+      "description": "Prepare a library release on its PR (version, changelog, draft GitHub release) for review, then tag and publish it after you merge.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/to-release/SKILL.md"
+    },
+    {
+      "name": "to-spec",
+      "command": "/hb:to-spec",
+      "tier": "typed",
+      "phase": "SPEC",
+      "group": "SDLC workflow",
+      "blurb": "Settled conversation + codebase scan → structured spec, in the repo's tracker",
+      "description": "Turn the settled conversation into a spec (PRD), published through the repo's tracker: `.specs/specs/<slug>.md` by default.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/to-spec/SKILL.md"
+    },
+    {
+      "name": "to-stack",
+      "command": "/hb:to-stack",
+      "tier": "typed",
+      "phase": null,
+      "group": "Git & release",
+      "blurb": "Typed: split a large branch or PR into a stack of small PRs, each based on the one below, rebuilt from the final tree, checked layer by layer, then pushed and opened with linked bodies",
+      "description": "Split a large branch or PR into a stack of small PRs, verified layer by layer, and open them as linked drafts.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/to-stack/SKILL.md"
+    },
+    {
+      "name": "to-tickets",
+      "command": "/hb:to-tickets",
+      "tier": "typed",
+      "phase": "TICKETS",
+      "group": "SDLC workflow",
+      "blurb": "Slice a spec into tracer-bullet vertical slices with blocking edges",
+      "description": "Slice a spec or a ticket into tracer-bullet tickets with blocking edges, published through the repo's tracker: `.specs/tickets/<slug>.md` by default.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/to-tickets/SKILL.md"
+    },
+    {
+      "name": "triage",
+      "command": "/hb:triage",
+      "tier": "typed",
+      "phase": "TRIAGE",
+      "group": "SDLC workflow",
+      "blurb": "Classify any input (idea, bug, ticket, PR, stack trace), size it, name the command to type; no args → where you are",
+      "description": "Classify any input — idea, bug, ticket key, `#42`, PR URL, stack trace — size it, and name the command to type; with no args, report where you are.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/triage/SKILL.md"
+    },
+    {
+      "name": "visual-review",
+      "command": null,
+      "tier": "model",
+      "phase": null,
+      "group": "Review & audit",
+      "blurb": "Render a PR diff as an annotated HTML page — each hunk linked to a design/simplification principle with a suggested rewrite; `--ui` checks a UI change in a real browser via Chrome DevTools or Playwright MCP",
+      "description": "Two visual modes — render a PR diff as an HTML page with each hunk annotated by principle, or check a UI change in a real browser (screenshots, console, network). Use for a visual/HTML diff report, \"check the UI\", or \"screenshot before/after\". Don't use for text-only feedback (/code-review), unit tests (/tdd), or full reviews (/review).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/visual-review/SKILL.md"
+    },
+    {
+      "name": "wait-what",
+      "command": "/hb:wait-what",
+      "tier": "typed",
+      "phase": null,
+      "group": "Session, meta & writing",
+      "blurb": "Last message didn't land — re-pitch it with context, in Simplified Technical English and glossary terms",
+      "description": "Stop — that last message didn't land. Re-pitch it plainly.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/wait-what/SKILL.md"
+    },
+    {
+      "name": "zoom-out",
+      "command": "/hb:zoom-out",
+      "tier": "both",
+      "phase": null,
+      "group": "Session, meta & writing",
+      "blurb": "Explain code with visual diagrams and analogies",
+      "description": "Explain code with visual diagrams and analogies. Use when explaining how code works, walking through a codebase area, or the user asks \"how does this work?\" Don't use for modifying code, fixing bugs, or multi-session learning (/teach).",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/skills/zoom-out/SKILL.md"
+    }
+  ],
+  "agents": [
+    {
+      "name": "parity-auditor",
+      "description": "Audit code migrations for missing functionality. Compares source (legacy) against target (new) to find gaps in behavior, edge cases, i18n, and tests.\n",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/agents/parity-auditor.md"
+    },
+    {
+      "name": "perf-auditor",
+      "description": "Read-only frontend performance audit — bundle size and Core Web Vitals risks. Invoke from review, or for a performance pass on a web app.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/agents/perf-auditor.md"
+    },
+    {
+      "name": "security-auditor",
+      "description": "Read-only security audit of a diff or module — exploitable flaws at trust boundaries. Invoke from review, or for a security pass before merge.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/agents/security-auditor.md"
+    },
+    {
+      "name": "test-auditor",
+      "description": "Audit test effectiveness beyond coverage. Invoke when writing tests or before PRs.",
+      "url": "https://github.com/helderberto/agent-skills/blob/main/agents/test-auditor.md"
+    }
+  ]
+}
