@@ -99,3 +99,8 @@
   border-radius: var(--radius-xl);
   background: var(--surface);
 }
+
+/* hidden="until-found" keeps the box, so drop its border to stay 0 tall. */
+.panel[hidden] {
+  border-width: 0;
+}

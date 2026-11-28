@@ -1,4 +1,4 @@
-import { render, screen, userEvent, within } from '@/lib/testing-library';
+import { act, render, screen, userEvent, within } from '@/lib/testing-library';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { FlowExplorer } from './flow-explorer';
 import { flowSteps } from './flow-steps';
@@ -14,6 +14,11 @@ function shownPanelTitle() {
   return within(screen.getByRole('tabpanel')).getByRole('heading', {
     level: 3,
   }).textContent;
+}
+
+function panelOf(name: string) {
+  const index = flowSteps.findIndex((step) => step.name === name);
+  return screen.getAllByRole('tabpanel', { hidden: true })[index];
 }
 
 describe('FlowExplorer', () => {
@@ -49,6 +54,20 @@ describe('FlowExplorer', () => {
 
       expect(screen.getAllByRole('tabpanel', { hidden: true })).toHaveLength(8);
       expect(screen.getAllByRole('tabpanel')).toHaveLength(1);
+    });
+
+    it('hides inactive panels until find in page reaches them', () => {
+      renderExplorer();
+
+      const inactive = screen
+        .getAllByRole('tabpanel', { hidden: true })
+        .filter((panel) => panel !== screen.getByRole('tabpanel'));
+      expect(inactive).toHaveLength(7);
+      inactive.forEach((panel) => {
+        expect(panel).toHaveAttribute('hidden', 'until-found');
+        expect(panel).not.toHaveAttribute('tabindex');
+      });
+      expect(screen.getByRole('tabpanel')).not.toHaveAttribute('hidden');
     });
 
     it('keeps only the selected tab in the tab order', () => {
@@ -108,6 +127,21 @@ describe('FlowExplorer', () => {
         await screen.findByRole('tab', { selected: true, name: /to-pr/ }),
       ).toBeInTheDocument();
       expect(shownPanelTitle()).toBe('/hb:to-pr');
+    });
+
+    it('selects the step whose panel find in page reveals', () => {
+      renderExplorer();
+      const panel = panelOf('review');
+
+      act(() => {
+        panel.dispatchEvent(new Event('beforematch'));
+      });
+
+      expect(screen.getByRole('tab', { selected: true })).toHaveAccessibleName(
+        /review/,
+      );
+      expect(shownPanelTitle()).toBe('/hb:review');
+      expect(panelOf('triage')).toHaveAttribute('hidden', 'until-found');
     });
 
     it('wraps around at either end', async () => {

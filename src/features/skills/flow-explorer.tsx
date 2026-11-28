@@ -5,6 +5,7 @@ import { FlowPanel } from './flow-panel';
 import type { FlowStep } from './flow-steps';
 import { OnRampList } from './on-ramp-list';
 import type { OnRamp } from './on-ramps';
+import { useFindablePanels } from './use-findable-panels';
 import { useLocationHash } from './use-location-hash';
 import styles from './flow-explorer.module.css';
 
@@ -50,9 +51,15 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
     }
   }
 
-  function select(index: number) {
+  function show(index: number) {
     setSelected(index);
     history.replaceState(null, '', `#${tabId(steps[index].name)}`);
+  }
+
+  const panels = useFindablePanels({ selected, onFind: show });
+
+  function select(index: number) {
+    show(index);
     tabs.current[index]?.focus();
   }
 
@@ -103,19 +110,24 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
           </button>
         ))}
       </div>
-      {steps.map((step, index) => (
-        <div
-          key={step.name}
-          role="tabpanel"
-          id={panelId(step.name)}
-          aria-labelledby={tabId(step.name)}
-          tabIndex={0}
-          hidden={index !== selected}
-          className={styles.panel}
-        >
-          <FlowPanel step={step} />
-        </div>
-      ))}
+      <div className={styles.panels}>
+        {steps.map((step, index) => (
+          <div
+            key={step.name}
+            ref={(node) => {
+              panels.current[index] = node;
+            }}
+            role="tabpanel"
+            id={panelId(step.name)}
+            aria-labelledby={tabId(step.name)}
+            tabIndex={index === selected ? 0 : undefined}
+            hidden={index !== selected}
+            className={styles.panel}
+          >
+            <FlowPanel step={step} />
+          </div>
+        ))}
+      </div>
       <OnRampList
         onRamps={onRamps}
         stepHref={(name) => `#${tabId(name)}`}
