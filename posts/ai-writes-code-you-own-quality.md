@@ -35,7 +35,9 @@ TDD becomes even more powerful with AI. The engineer defines WHAT to test. AI ha
 describe('SearchFilter', () => {
   it('renders input with placeholder', () => {
     render(<SearchFilter onSearch={vi.fn()} />);
-    expect(screen.getByPlaceholderText('Search products...')).toBeInTheDocument();
+    expect(
+      screen.getByPlaceholderText('Search products...'),
+    ).toBeInTheDocument();
   });
 
   it('calls onSearch after user stops typing', async () => {

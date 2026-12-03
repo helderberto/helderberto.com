@@ -130,7 +130,11 @@ console.log(newVillains3); // => ["Red Skull", "Loki", "Thanos", "Venom", "Abomi
 In the following example we'll add `Ultron` after `Thanos` in the array:
 
 ```ts
-const newVillains = [...villains.slice(0, 2), 'Ultron', ...villains.slice(2, villains.length)];
+const newVillains = [
+  ...villains.slice(0, 2),
+  'Ultron',
+  ...villains.slice(2, villains.length),
+];
 
 console.log(villains); // => ["Loki", "Thanos", "Venom", "Abomination"]
 console.log(newVillains); // => ["Loki", "Thanos", "Ultron", "Venom", "Abomination"]
@@ -147,7 +151,9 @@ const newVillains = [
   'Galactus',
   ...villains.slice(indexVenom + 1),
 ];
-const newVillains2 = newVillains.map((v) => (v === 'Abomination' ? 'Ultron' : v));
+const newVillains2 = newVillains.map((v) =>
+  v === 'Abomination' ? 'Ultron' : v,
+);
 
 console.log(villains); // => ["Loki", "Thanos", "Venom", "Abomination"]
 console.log(newVillains); // => ["Loki", "Thanos", "Galactus", "Abomination"]
@@ -160,7 +166,10 @@ In the following example we'll remove `Thanos` from the array:
 
 ```ts
 const indexThanos = villains.indexOf('Thanos');
-const newVillains = [...villains.slice(0, indexHelder), ...villains.slice(indexHelder + 1)];
+const newVillains = [
+  ...villains.slice(0, indexHelder),
+  ...villains.slice(indexHelder + 1),
+];
 const newVillains2 = newVillains.filter((v) => v !== 'Thanos');
 
 console.log(villains); // => ["Loki", "Thanos", "Venom", "Abomination"]

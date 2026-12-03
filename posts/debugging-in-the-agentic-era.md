@@ -194,7 +194,9 @@ With a request failing, check what the customer gets:
 Once a state looks right, lock it in with Playwright's `page.route()` so it stays that way:
 
 ```ts
-test('signup keeps the input and offers a retry when the API fails', async ({ page }) => {
+test('signup keeps the input and offers a retry when the API fails', async ({
+  page,
+}) => {
   await page.route('**/api/signup', (route) => route.fulfill({ status: 500 }));
   await page.goto('/signup');
   await page.getByLabel('Email').fill('ada@example.com');

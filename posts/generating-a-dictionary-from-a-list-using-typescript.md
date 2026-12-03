@@ -58,7 +58,10 @@ The point I want to show you is that it can be avoided in the development with T
 In the following example, we will use [TypeScript - Generics](https://www.typescriptlang.org/docs/handbook/2/generics.html) to control in a more flexible way the values we receive and return.
 
 ```ts
-function listToDict<T>(list: T[], idGen: (arg: T) => string): { [key: string]: T } {
+function listToDict<T>(
+  list: T[],
+  idGen: (arg: T) => string,
+): { [key: string]: T } {
   const dict: { [key: string]: T } = {};
 
   list.forEach((element) => {

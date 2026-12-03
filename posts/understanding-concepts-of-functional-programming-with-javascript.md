@@ -47,7 +47,9 @@ See the following example:
 const isDog = (animals) => animals.filter((animal) => animal.species === 'dog');
 const isCat = (animals) => animals.filter((animal) => animal.species === 'cat');
 const likeCarrots = (animals) =>
-  animals.filter((animal) => animal.likes.find((like) => like.includes('carrots')));
+  animals.filter((animal) =>
+    animal.likes.find((like) => like.includes('carrots')),
+  );
 
 console.log(likeCarrots(isDog(animals)));
 // => [{ name: "Max", species: "dog", likes: ["bones", "carrots" ]}]
