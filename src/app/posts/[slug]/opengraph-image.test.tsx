@@ -2,7 +2,7 @@ import * as posts from '@/features/posts';
 import { render, screen } from '@/lib/testing-library';
 import { readFileSync } from 'node:fs';
 import type { ReactElement } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { assert, describe, expect, it, vi } from 'vitest';
 import Image, { alt, contentType, generateStaticParams, size } from './opengraph-image';
 
 const { ImageResponse } = vi.hoisted(() => ({
@@ -13,7 +13,9 @@ vi.mock('next/og', () => ({ ImageResponse }));
 
 const renderImage = async (slug: string) => {
   await Image({ params: Promise.resolve({ slug }) });
-  const [element, options] = ImageResponse.mock.calls[0];
+  const call = ImageResponse.mock.calls[0];
+  assert(call);
+  const [element, options] = call;
   return { options, ...render(element) };
 };
 

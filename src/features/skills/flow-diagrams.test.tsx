@@ -5,7 +5,7 @@ import { getSkillsDiagrams } from './skills-diagrams';
 
 describe('FlowDiagrams', () => {
   it('captions the review and build diagrams under their own headings', () => {
-    const [review, build] = getSkillsDiagrams();
+    const [review = '', build = ''] = getSkillsDiagrams();
     render(<FlowDiagrams review={review} build={build} />);
 
     expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([

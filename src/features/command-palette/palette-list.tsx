@@ -13,7 +13,7 @@ export function PaletteList({ items, activeIndex, onSelect, onActivate }: Palett
   return (
     <ul id="command-palette-listbox" role="listbox" aria-label="Results" className={styles.list}>
       {items.map((item, index) => {
-        const showGroup = index === 0 || items[index - 1].group !== item.group;
+        const showGroup = index === 0 || items[index - 1]?.group !== item.group;
         const Icon = item.icon;
         return (
           <Fragment key={item.id}>

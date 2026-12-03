@@ -1,6 +1,6 @@
 import { getSkillsCatalog, getSkillsDiagrams } from '@/features/skills';
 import { SkillsView } from '@/views/skills-view';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Agent Skills',

@@ -23,7 +23,7 @@ function cardBlurb({ blurb, description }: SkillDto) {
   if (plain.length <= maxBlurbLength) {
     return plain;
   }
-  return description.split(/[.!?](?:\s|$)/)[0];
+  return description.split(/[.!?](?:\s|$)/)[0] ?? '';
 }
 
 function toSkill(dto: SkillDto): Skill {

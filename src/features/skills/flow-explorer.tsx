@@ -52,8 +52,12 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
   }
 
   function show(index: number) {
+    const step = steps[index];
+    if (!step) {
+      return;
+    }
     setSelected(index);
-    history.replaceState(null, '', `#${flowTabId(steps[index].name)}`);
+    history.replaceState(null, '', `#${flowTabId(step.name)}`);
   }
 
   const panels = useFindablePanels({ selected, onFind: show });

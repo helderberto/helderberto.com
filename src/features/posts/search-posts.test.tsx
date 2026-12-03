@@ -1,5 +1,5 @@
 import { render, screen, userEvent, within } from '@/lib/testing-library';
-import { describe, expect, it, vi } from 'vitest';
+import { assert, describe, expect, it, vi } from 'vitest';
 import { SearchPosts } from './search-posts';
 
 const posts = [
@@ -20,12 +20,16 @@ function renderSearch() {
 
 function yearGroups() {
   const lists = screen.getAllByRole('list');
-  return screen.getAllByRole('heading', { level: 2 }).map((heading, index) => ({
-    year: heading.textContent,
-    titles: within(lists[index])
-      .getAllByRole('link')
-      .map((link) => link.textContent),
-  }));
+  return screen.getAllByRole('heading', { level: 2 }).map((heading, index) => {
+    const list = lists[index];
+    assert(list);
+    return {
+      year: heading.textContent,
+      titles: within(list)
+        .getAllByRole('link')
+        .map((link) => link.textContent),
+    };
+  });
 }
 
 describe('SearchPosts', () => {

@@ -100,7 +100,7 @@ describe('getPaletteItems', () => {
 
     it('navigates to a skill on the skills page', () => {
       const { list, navigate } = items('grill');
-      list[0].run();
+      list[0]?.run();
       expect(navigate).toHaveBeenCalledWith('/skills#flow-tab-grill');
     });
 

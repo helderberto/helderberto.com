@@ -19,10 +19,10 @@ interface SkillsViewProps {
   diagrams: string[];
 }
 
-const installCommand = installOptions[0].commands[0];
+const installCommand = installOptions[0]?.commands[0] ?? '';
 
 export function SkillsView({ catalog, diagrams }: SkillsViewProps) {
-  const [review, build] = diagrams;
+  const [review = '', build = ''] = diagrams;
   const groups = groupSkills(
     catalog.skills,
     flowSteps.map((step) => step.name),

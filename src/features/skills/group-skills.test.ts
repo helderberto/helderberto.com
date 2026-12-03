@@ -18,7 +18,7 @@ describe('groupSkills', () => {
     );
 
     expect(groups.map((group) => group.name)).toEqual(['Verify', 'Git & release']);
-    expect(groups[1].skills.map((s) => s.name)).toEqual(['commit', 'to-adr']);
+    expect(groups[1]?.skills.map((s) => s.name)).toEqual(['commit', 'to-adr']);
   });
 
   it('leaves out excluded skills and groups they empty', () => {

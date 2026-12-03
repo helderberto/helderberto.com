@@ -8,6 +8,8 @@ import styles from './theme-toggle.module.css';
 const themeOrder = ['light', 'dark', 'system'] as const;
 type ThemeOption = (typeof themeOrder)[number];
 
+const nextTheme = { light: 'dark', dark: 'system', system: 'light' } as const;
+
 const themeIcons = { light: Sun, dark: Moon, system: Monitor };
 
 export function ThemeToggle() {
@@ -19,7 +21,7 @@ export function ThemeToggle() {
 
   const current: ThemeOption =
     (mounted && themeOrder.find((option) => option === theme)) || 'system';
-  const next = themeOrder[(themeOrder.indexOf(current) + 1) % themeOrder.length];
+  const next = nextTheme[current];
   const Icon = themeIcons[current];
 
   return (

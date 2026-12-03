@@ -1,5 +1,5 @@
 import { render, screen, userEvent } from '@/lib/testing-library';
-import { describe, expect, it, vi } from 'vitest';
+import { assert, describe, expect, it, vi } from 'vitest';
 import { OnRampList } from './on-ramp-list';
 import { onRamps } from './on-ramps';
 
@@ -32,7 +32,9 @@ describe('OnRampList', () => {
     const user = userEvent.setup();
     const onSelectStep = renderList();
 
-    await user.click(screen.getAllByRole('link', { name: 'Merges at triage' })[0]);
+    const [link] = screen.getAllByRole('link', { name: 'Merges at triage' });
+    assert(link);
+    await user.click(link);
 
     expect(onSelectStep).toHaveBeenCalledWith('triage');
   });
