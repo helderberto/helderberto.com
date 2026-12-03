@@ -10,17 +10,17 @@ interface CopyCommandProps {
 }
 
 export function CopyCommand({ command, label }: CopyCommandProps) {
-  const resetTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const resetTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => () => clearTimeout(resetTimer.current), []);
+  useEffect(() => () => clearTimeout(resetTimerRef.current), []);
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(command);
       setCopied(true);
-      clearTimeout(resetTimer.current);
-      resetTimer.current = setTimeout(() => setCopied(false), 2000);
+      clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
     }

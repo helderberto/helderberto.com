@@ -41,7 +41,7 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
   const hash = useLocationHash();
   const [seenHash, setSeenHash] = useState('');
   const [selected, setSelected] = useState(0);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
 
   if (hash !== seenHash) {
     setSeenHash(hash);
@@ -64,7 +64,7 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
 
   function select(index: number) {
     show(index);
-    tabs.current[index]?.focus();
+    tabsRef.current[index]?.focus();
   }
 
   function onKeyDown(event: React.KeyboardEvent) {
@@ -90,7 +90,7 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
           <button
             key={step.name}
             ref={(node) => {
-              tabs.current[index] = node;
+              tabsRef.current[index] = node;
             }}
             type="button"
             role="tab"

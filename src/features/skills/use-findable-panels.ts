@@ -9,11 +9,11 @@ interface FindablePanelsOptions {
 // `until-found` after each render. Find in page then searches them and fires
 // `beforematch` on the panel it is about to reveal.
 export function useFindablePanels({ selected, onFind }: FindablePanelsOptions) {
-  const panels = useRef<(HTMLElement | null)[]>([]);
+  const panelsRef = useRef<(HTMLElement | null)[]>([]);
   const find = useEffectEvent(onFind);
 
   useEffect(() => {
-    panels.current.forEach((panel) => {
+    panelsRef.current.forEach((panel) => {
       if (panel?.hidden) {
         panel.setAttribute('hidden', 'until-found');
       }
@@ -21,7 +21,7 @@ export function useFindablePanels({ selected, onFind }: FindablePanelsOptions) {
   }, [selected]);
 
   useEffect(() => {
-    const removers = panels.current.map((panel, index) => {
+    const removers = panelsRef.current.map((panel, index) => {
       const listener = () => find(index);
       panel?.addEventListener('beforematch', listener);
       return () => panel?.removeEventListener('beforematch', listener);
@@ -29,5 +29,5 @@ export function useFindablePanels({ selected, onFind }: FindablePanelsOptions) {
     return () => removers.forEach((remove) => remove());
   }, []);
 
-  return panels;
+  return panelsRef;
 }
