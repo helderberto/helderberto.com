@@ -38,7 +38,7 @@ src/
 
 ## Testing
 
-Vitest, React Testing Library and jsdom, with Istanbul coverage. Tests sit next to the source as `*.test.ts(x)` and import Testing Library from `@/lib/testing-library`.
+Vitest, React Testing Library and jsdom, with v8 coverage. `vitest.config.mts` extends `@helderberto/vitest-config/react-app`, which also loads jest-dom and Testing Library cleanup. Tests sit next to the source as `*.test.ts(x)` and import Testing Library from `@/lib/testing-library`.
 
 ### Mocking
 
@@ -47,8 +47,8 @@ Vitest, React Testing Library and jsdom, with Istanbul coverage. Tests sit next 
 - Never `vi.mock` a project module.
 - Stub browser globals with `vi.stubGlobal`: `navigator`, `matchMedia`, `open`, `print`, and anything else on `window`.
 - Don't use `Object.defineProperty` or `vi.spyOn` on `window` or `navigator`.
-- Mocks, globals and env vars reset after each test (`restoreMocks`, `unstubGlobals`, `unstubEnvs`). Don't reset them by hand.
-- Missing jsdom APIs used by several files belong in `vitest.setup.ts`, applied only when missing.
+- Mocks, globals and env vars reset after each test (`mockReset`, `restoreMocks`, `unstubGlobals`, `unstubEnvs`). Don't reset them by hand.
+- The shared preset fills in `ResizeObserver`, `scrollIntoView` and `<dialog>`. Other jsdom APIs used by several files belong in a project setup file in `setupFiles`, applied only when missing.
 
 ### Writing tests
 
