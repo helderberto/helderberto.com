@@ -138,11 +138,7 @@ export function getPaletteItems({
   if (!normalized) {
     return [...navigation, ...postItems.slice(0, 5), ...actions, ...connect];
   }
-  return [
-    ...navigation,
-    ...postItems,
-    ...skillItems,
-    ...actions,
-    ...connect,
-  ].filter((item) => item.label.toLowerCase().includes(normalized));
+  return [...navigation, ...postItems, ...skillItems, ...actions, ...connect].filter((item) =>
+    item.label.toLowerCase().includes(normalized),
+  );
 }

@@ -30,44 +30,19 @@ export const resume = {
     },
     {
       group: 'Frontend',
-      items: [
-        'TypeScript',
-        'JavaScript',
-        'React',
-        'Redux',
-        'Next.js',
-        'React Native',
-        'CSS',
-      ],
+      items: ['TypeScript', 'JavaScript', 'React', 'Redux', 'Next.js', 'React Native', 'CSS'],
     },
     {
       group: 'Testing',
-      items: [
-        'Jest',
-        'Vitest',
-        'React Testing Library',
-        'Cypress',
-        'Playwright',
-      ],
+      items: ['Jest', 'Vitest', 'React Testing Library', 'Cypress', 'Playwright'],
     },
     {
       group: 'AI Tools',
-      items: [
-        'Cursor',
-        'Claude Code & Cowork',
-        'GitHub Copilot',
-        'Spec-driven Development',
-      ],
+      items: ['Cursor', 'Claude Code & Cowork', 'GitHub Copilot', 'Spec-driven Development'],
     },
     {
       group: 'Tooling',
-      items: [
-        'Vite',
-        'Node.js',
-        'GraphQL',
-        'Docker',
-        'CI/CD (GitHub Actions, Buildkite)',
-      ],
+      items: ['Vite', 'Node.js', 'GraphQL', 'Docker', 'CI/CD (GitHub Actions, Buildkite)'],
     },
     {
       group: 'Observability',

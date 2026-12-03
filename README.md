@@ -22,6 +22,7 @@ npm run dev    # development server (localhost:3000)
 npm run build  # production build
 npm run start  # serve static export (out/)
 npm run lint   # ESLint
+npm run format  # Prettier (format:check to verify)
 npm run typecheck  # TypeScript
 npm test       # unit tests (Vitest)
 npm run test:coverage  # tests + coverage (80% minimum)
@@ -62,4 +63,4 @@ subdomain itself is added in the Vercel dashboard (Settings → Domains).
 
 ## License
 
-[MIT License](LICENSE) © [Helder Burato Berto](https://helderberto.com)
+[MIT License](./LICENSE) © [Helder Berto](https://github.com/helderberto)

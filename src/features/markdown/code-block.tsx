@@ -12,7 +12,7 @@ interface CodeBlockProps {
 
 export function CodeBlock({ children, className }: CodeBlockProps) {
   const codeRef = useRef<HTMLElement>(null);
-  const resetTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const resetTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -21,14 +21,14 @@ export function CodeBlock({ children, className }: CodeBlockProps) {
     }
   }, [children]);
 
-  useEffect(() => () => clearTimeout(resetTimer.current), []);
+  useEffect(() => () => clearTimeout(resetTimerRef.current), []);
 
   async function copy() {
     try {
       await navigator.clipboard.writeText(codeRef.current?.textContent ?? '');
       setCopied(true);
-      clearTimeout(resetTimer.current);
-      resetTimer.current = setTimeout(() => setCopied(false), 2000);
+      clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
     }
@@ -42,20 +42,13 @@ export function CodeBlock({ children, className }: CodeBlockProps) {
   }
 
   const label = className?.match(/(?:^|\s)lang-(\S+)/)?.[1];
-  const language = (className ?? 'plaintext')
-    .replace(/^lang-/, '')
-    .replace(/^language-/, '');
+  const language = (className ?? 'plaintext').replace(/^lang-/, '').replace(/^language-/, '');
 
   return (
     <div className={styles.codeBlockContainer}>
       <div className={styles.toolbar}>
         {label && <span className={styles.codeLabel}>{label}</span>}
-        <button
-          type="button"
-          className={styles.copyButton}
-          aria-label="Copy code"
-          onClick={copy}
-        >
+        <button type="button" className={styles.copyButton} aria-label="Copy code" onClick={copy}>
           {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
         </button>
         <span role="status" className="sr-only">
@@ -63,11 +56,7 @@ export function CodeBlock({ children, className }: CodeBlockProps) {
         </span>
       </div>
       <pre className={styles.pre} suppressHydrationWarning>
-        <code
-          ref={codeRef}
-          className={`language-${language}`}
-          suppressHydrationWarning
-        >
+        <code ref={codeRef} className={`language-${language}`} suppressHydrationWarning>
           {children}
         </code>
       </pre>

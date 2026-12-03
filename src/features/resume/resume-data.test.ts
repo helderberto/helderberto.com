@@ -22,8 +22,8 @@ describe('resume experience', () => {
     const pagerDuty = detailedExperience[0];
     const farfetch = detailedExperience[1];
 
-    expect(pagerDuty.bullets).toEqual([]);
-    expect(farfetch.positions).toEqual([]);
+    expect(pagerDuty?.bullets).toEqual([]);
+    expect(farfetch?.positions).toEqual([]);
     expect(earlierExperience[0]).toMatchObject({
       positions: [],
       bullets: [],

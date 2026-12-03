@@ -1,7 +1,7 @@
 import { siteConfig } from '@/config/site';
 import { getAllPosts } from '@/features/posts';
 import { HomeView } from '@/views/home-view';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: siteConfig.title,

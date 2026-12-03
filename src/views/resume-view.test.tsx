@@ -1,6 +1,6 @@
 import * as resumeData from '@/features/resume';
 import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it, vi } from 'vitest';
+import { assert, describe, expect, it, vi } from 'vitest';
 import { ResumeView } from './resume-view';
 
 const FARFETCH_TECH =
@@ -18,12 +18,14 @@ describe('ResumeView', () => {
   it('links to email and profiles', () => {
     render(<ResumeView />);
 
-    expect(
-      screen.getByRole('link', { name: 'hello@helderberto.com' }),
-    ).toHaveAttribute('href', 'mailto:hello@helderberto.com');
-    expect(
-      screen.getByRole('link', { name: 'helderberto.com' }),
-    ).toHaveAttribute('href', 'https://helderberto.com');
+    expect(screen.getByRole('link', { name: 'hello@helderberto.com' })).toHaveAttribute(
+      'href',
+      'mailto:hello@helderberto.com',
+    );
+    expect(screen.getByRole('link', { name: 'helderberto.com' })).toHaveAttribute(
+      'href',
+      'https://helderberto.com',
+    );
   });
 
   it('lists each position of a multi-level job', () => {
@@ -58,12 +60,9 @@ describe('ResumeView', () => {
   });
 
   it('hides the tech line for jobs without tech', () => {
-    const farfetch = resumeData.detailedExperience.find(
-      (job) => job.company === 'FARFETCH',
-    )!;
-    vi.spyOn(resumeData, 'detailedExperience', 'get').mockReturnValue([
-      { ...farfetch, tech: [] },
-    ]);
+    const farfetch = resumeData.detailedExperience.find((job) => job.company === 'FARFETCH');
+    assert(farfetch);
+    vi.spyOn(resumeData, 'detailedExperience', 'get').mockReturnValue([{ ...farfetch, tech: [] }]);
     render(<ResumeView />);
 
     expect(
@@ -76,9 +75,7 @@ describe('ResumeView', () => {
     render(<ResumeView />);
 
     expect(screen.getByText('Founder & CTO')).toBeInTheDocument();
-    expect(
-      screen.queryByRole('heading', { name: 'Founder & CTO' }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Founder & CTO' })).not.toBeInTheDocument();
   });
 
   it('lists languages with proficiency', () => {
@@ -92,8 +89,6 @@ describe('ResumeView', () => {
   it('includes a print button', () => {
     render(<ResumeView />);
 
-    expect(
-      screen.getByRole('button', { name: 'Print / Save as PDF' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Print / Save as PDF' })).toBeInTheDocument();
   });
 });

@@ -3,10 +3,7 @@ import { describe, expect, it } from 'vitest';
 import ResumeLayout, { metadata } from './layout';
 
 const personJsonLd = () =>
-  JSON.parse(
-    document.querySelector('script[type="application/ld+json"]')?.textContent ??
-      '',
-  );
+  JSON.parse(document.querySelector('script[type="application/ld+json"]')?.textContent ?? '');
 
 describe('ResumeLayout', () => {
   it('renders children', () => {
@@ -32,8 +29,6 @@ describe('ResumeLayout', () => {
   });
 
   it('sets the canonical url', () => {
-    expect(metadata.alternates?.canonical).toBe(
-      'https://helderberto.com/resume',
-    );
+    expect(metadata.alternates?.canonical).toBe('https://helderberto.com/resume');
   });
 });

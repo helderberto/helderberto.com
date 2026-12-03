@@ -6,12 +6,8 @@ describe('AboutView', () => {
   it('renders the title and the markdown body', () => {
     render(<AboutView title="Hi there" body="Body **text**" />);
 
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Hi there' }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('article', { name: 'About Me' })).toHaveTextContent(
-      'Body text',
-    );
+    expect(screen.getByRole('heading', { level: 1, name: 'Hi there' })).toBeInTheDocument();
+    expect(screen.getByRole('article', { name: 'About Me' })).toHaveTextContent('Body text');
   });
 
   it('renders no heading without a title', () => {
@@ -24,9 +20,7 @@ describe('AboutView', () => {
   it('shows the author photo', () => {
     render(<AboutView body="" />);
 
-    expect(
-      screen.getByRole('img', { name: /Helder Burato Berto smiling/ }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /Helder Burato Berto smiling/ })).toBeInTheDocument();
   });
 
   it('loads the photo as a high-priority WebP', () => {

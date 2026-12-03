@@ -2,7 +2,7 @@ import * as posts from '@/features/posts';
 import type { Post } from '@/types/post';
 import { render, screen } from '@/lib/testing-library';
 import { notFound } from 'next/navigation';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { assert, beforeEach, describe, expect, it, vi } from 'vitest';
 import Page, { generateMetadata, generateStaticParams } from './page';
 
 vi.mock('next/navigation', () => ({
@@ -23,12 +23,16 @@ const list: Post[] = [
   { slug: 'oldest', title: 'Oldest Post', date: '2024-01-01', excerpt: '' },
 ];
 
-const post = (slug: string, content = 'Hello body'): Post => ({
-  ...list.find((p) => p.slug === slug)!,
-  excerpt: `${slug} excerpt`,
-  content,
-  readingTime: '1 min read',
-});
+const post = (slug: string, content = 'Hello body'): Post => {
+  const listed = list.find((p) => p.slug === slug);
+  assert(listed);
+  return {
+    ...listed,
+    excerpt: `${slug} excerpt`,
+    content,
+    readingTime: '1 min read',
+  };
+};
 
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
 
@@ -41,9 +45,7 @@ describe('post page', () => {
     vi.spyOn(posts, 'getPostBySlug').mockResolvedValue(post('middle'));
     render(await Page(params('middle')));
 
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Middle Post' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Middle Post' })).toBeInTheDocument();
     expect(screen.getByText('Hello body')).toBeInTheDocument();
   });
 
@@ -64,16 +66,12 @@ describe('post page', () => {
   it('omits next on the newest post and previous on the oldest', async () => {
     vi.spyOn(posts, 'getPostBySlug').mockResolvedValue(post('newest'));
     const { unmount } = render(await Page(params('newest')));
-    expect(
-      screen.queryByRole('link', { name: /Next post/ }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Next post/ })).not.toBeInTheDocument();
     unmount();
 
     vi.spyOn(posts, 'getPostBySlug').mockResolvedValue(post('oldest'));
     render(await Page(params('oldest')));
-    expect(
-      screen.queryByRole('link', { name: /Previous post/ }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Previous post/ })).not.toBeInTheDocument();
   });
 
   it('calls notFound when the post does not exist', async () => {

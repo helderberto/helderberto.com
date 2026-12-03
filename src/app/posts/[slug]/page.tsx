@@ -3,7 +3,7 @@ import { siteConfig } from '@/config/site';
 import { getHeadings } from '@/features/markdown';
 import { getAllPosts, getPostBySlug } from '@/features/posts';
 import { PostView } from '@/views/post-view';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 interface Props {

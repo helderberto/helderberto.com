@@ -39,7 +39,7 @@ describe('sitemap', () => {
         changeFrequency: 'monthly',
       },
     ]);
-    expect(entries[4].lastModified).toBe('2024-05-02');
+    expect(entries[4]?.lastModified).toBe('2024-05-02');
   });
 
   it('includes every real post', async () => {

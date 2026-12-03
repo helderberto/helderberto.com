@@ -21,9 +21,7 @@ export function InstallList({ options }: InstallListProps) {
             {(option.note || option.guide) && (
               <p className={styles.note}>
                 {option.note && <InlineCode text={option.note} />}{' '}
-                {option.guide && (
-                  <a href={option.guide}>Read the {option.agent} setup guide</a>
-                )}
+                {option.guide && <a href={option.guide}>Read the {option.agent} setup guide</a>}
               </p>
             )}
           </dd>

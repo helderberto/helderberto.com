@@ -69,14 +69,7 @@ export const experience = [
       'Led a chapter of ~20 frontend engineers, setting conventions and technical standards aligned with company OKRs.',
       'Led project planning and client negotiations.',
     ],
-    tech: [
-      'JavaScript',
-      'React',
-      'Redux',
-      'React Native',
-      'Next.js',
-      'CSS Modules',
-    ],
+    tech: ['JavaScript', 'React', 'Redux', 'React Native', 'Next.js', 'CSS Modules'],
   },
   {
     role: 'Frontend Engineer',

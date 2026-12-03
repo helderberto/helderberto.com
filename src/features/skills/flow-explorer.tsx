@@ -41,28 +41,30 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
   const hash = useLocationHash();
   const [seenHash, setSeenHash] = useState('');
   const [selected, setSelected] = useState(0);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
 
   if (hash !== seenHash) {
     setSeenHash(hash);
-    const linked = steps.findIndex(
-      (step) => `#${flowTabId(step.name)}` === hash,
-    );
+    const linked = steps.findIndex((step) => `#${flowTabId(step.name)}` === hash);
     if (linked !== -1) {
       setSelected(linked);
     }
   }
 
   function show(index: number) {
+    const step = steps[index];
+    if (!step) {
+      return;
+    }
     setSelected(index);
-    history.replaceState(null, '', `#${flowTabId(steps[index].name)}`);
+    history.replaceState(null, '', `#${flowTabId(step.name)}`);
   }
 
   const panels = useFindablePanels({ selected, onFind: show });
 
   function select(index: number) {
     show(index);
-    tabs.current[index]?.focus();
+    tabsRef.current[index]?.focus();
   }
 
   function onKeyDown(event: React.KeyboardEvent) {
@@ -83,17 +85,12 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
 
   return (
     <div className={styles.explorer}>
-      <div
-        role="tablist"
-        aria-label="Main flow"
-        className={styles.rail}
-        onKeyDown={onKeyDown}
-      >
+      <div role="tablist" aria-label="Main flow" className={styles.rail} onKeyDown={onKeyDown}>
         {steps.map((step, index) => (
           <button
             key={step.name}
             ref={(node) => {
-              tabs.current[index] = node;
+              tabsRef.current[index] = node;
             }}
             type="button"
             role="tab"

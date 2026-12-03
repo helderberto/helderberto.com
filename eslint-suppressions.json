@@ -1,0 +1,32 @@
+{
+  "scripts/render-diagrams.mjs": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/app/posts/[slug]/page.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    }
+  },
+  "src/features/command-palette/command-palette.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/features/posts/search-posts.tsx": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/types/css.d.ts": {
+    "import-x/no-default-export": {
+      "count": 1
+    }
+  },
+  "src/views/post-view.tsx": {
+    "@typescript-eslint/no-non-null-assertion": {
+      "count": 1
+    }
+  }
+}

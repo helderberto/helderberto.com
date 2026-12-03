@@ -1,6 +1,6 @@
 import { siteConfig } from '@/config/site';
 import { getAllPosts } from '@/features/posts';
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 
 export const dynamic = 'force-static';
 

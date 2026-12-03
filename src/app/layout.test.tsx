@@ -22,9 +22,8 @@ const renderLayout = async () =>
   });
 
 const jsonLd = () =>
-  Array.from(
-    document.querySelectorAll('script[type="application/ld+json"]'),
-    (script) => JSON.parse(script.textContent ?? ''),
+  Array.from(document.querySelectorAll('script[type="application/ld+json"]'), (script) =>
+    JSON.parse(script.textContent ?? ''),
   );
 
 beforeEach(() => {
@@ -55,18 +54,14 @@ describe('RootLayout', () => {
   it('offers a skip link to the main content', async () => {
     await renderLayout();
 
-    expect(
-      screen.getByRole('link', { name: 'Skip to content' }),
-    ).toHaveAttribute('href', '#main');
+    expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main');
   });
 
   it('advertises the RSS feed', async () => {
     await renderLayout();
 
     expect(
-      document.querySelector(
-        'link[rel="alternate"][type="application/rss+xml"]',
-      ),
+      document.querySelector('link[rel="alternate"][type="application/rss+xml"]'),
     ).toHaveAttribute('href', '/feed.xml');
   });
 
@@ -96,17 +91,13 @@ describe('RootLayout', () => {
     const user = userEvent.setup();
     await renderLayout();
 
-    await user.click(
-      screen.getByRole('button', { name: 'Open command palette' }),
-    );
+    await user.click(screen.getByRole('button', { name: 'Open command palette' }));
     await user.type(
       screen.getByRole('combobox', { name: 'Search commands and posts' }),
       'to-tickets',
     );
 
-    expect(
-      screen.getByRole('option', { name: '/hb:to-tickets' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: '/hb:to-tickets' })).toBeInTheDocument();
   });
 
   it('skips Vercel analytics outside Vercel', async () => {

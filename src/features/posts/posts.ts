@@ -11,9 +11,7 @@ export async function getAllPosts(): Promise<Post[]> {
   const posts = fileNames.map((fileName) => {
     const slug = fileName.replace(/\.md$/, '');
     const fullPath = path.join(postsDirectory, fileName);
-    const { data } = parseMarkdown<PostFrontmatterDto>(
-      fs.readFileSync(fullPath, 'utf8'),
-    );
+    const { data } = parseMarkdown<PostFrontmatterDto>(fs.readFileSync(fullPath, 'utf8'));
 
     return toPostSummary(slug, data);
   });
@@ -23,9 +21,7 @@ export async function getAllPosts(): Promise<Post[]> {
 
 export async function getPostBySlug(slug: string): Promise<Post> {
   const fullPath = path.join(postsDirectory, `${slug}.md`);
-  const file = parseMarkdown<PostFrontmatterDto>(
-    fs.readFileSync(fullPath, 'utf8'),
-  );
+  const file = parseMarkdown<PostFrontmatterDto>(fs.readFileSync(fullPath, 'utf8'));
 
   return toPost(slug, file);
 }

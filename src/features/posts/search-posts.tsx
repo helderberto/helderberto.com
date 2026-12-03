@@ -29,9 +29,7 @@ export function SearchPosts({ initialPosts }: SearchPostsProps) {
       grouped[year].push(post);
     });
 
-    return Object.entries(grouped).sort(
-      ([yearA], [yearB]) => parseInt(yearB) - parseInt(yearA),
-    );
+    return Object.entries(grouped).sort(([yearA], [yearB]) => parseInt(yearB) - parseInt(yearA));
   };
 
   const groupedPosts = groupPostsByYear(filteredPosts);
@@ -53,12 +51,7 @@ export function SearchPosts({ initialPosts }: SearchPostsProps) {
         />
       </div>
 
-      <div
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-        className="sr-only"
-      >
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
         {searchQuery
           ? `${filteredPosts.length} post${filteredPosts.length !== 1 ? 's' : ''} found`
           : ''}
@@ -78,11 +71,7 @@ export function SearchPosts({ initialPosts }: SearchPostsProps) {
           ))
         ) : (
           <EmptyState
-            message={
-              searchQuery
-                ? `No posts found for "${searchQuery}"`
-                : 'No posts found'
-            }
+            message={searchQuery ? `No posts found for "${searchQuery}"` : 'No posts found'}
           />
         )}
       </div>

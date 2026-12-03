@@ -41,8 +41,6 @@ describe('ThemeToggle', () => {
 
   it('renders the system theme on the server to avoid hydration mismatch', () => {
     mockTheme('dark');
-    expect(renderToString(<ThemeToggle />)).toContain(
-      'Theme: system. Switch to light theme',
-    );
+    expect(renderToString(<ThemeToggle />)).toContain('Theme: system. Switch to light theme');
   });
 });

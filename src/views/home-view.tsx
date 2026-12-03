@@ -16,9 +16,8 @@ export function HomeView({ posts }: HomeViewProps) {
         <h1 className={styles.heroTitle}>Helder Burato Berto</h1>
         <p className={styles.heroRole}>{siteConfig.author.role}</p>
         <p className={styles.heroTagline}>
-          I build modern web apps with React and TypeScript, sharing insights on
-          architecture, frontend engineering, and best practices for scalable
-          development.
+          I build modern web apps with React and TypeScript, sharing insights on architecture,
+          frontend engineering, and best practices for scalable development.
         </p>
         <div className={styles.heroSocial}>
           <a

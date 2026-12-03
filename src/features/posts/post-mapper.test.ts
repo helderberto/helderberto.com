@@ -59,8 +59,6 @@ describe('toPost', () => {
   ])('reads %i words in %s', (words, readingTime) => {
     const content = 'word '.repeat(words).trim();
 
-    expect(toPost('hello', { data: frontmatter, content }).readingTime).toBe(
-      readingTime,
-    );
+    expect(toPost('hello', { data: frontmatter, content }).readingTime).toBe(readingTime);
   });
 });

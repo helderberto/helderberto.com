@@ -11,7 +11,7 @@ export function diagramHash(source: string) {
 
 export function mermaidBlocks(markdown: string) {
   return [...markdown.matchAll(/^```mermaid\n([\s\S]*?)\n```$/gm)].map(
-    (match) => match[1],
+    ([, source]) => source ?? '',
   );
 }
 

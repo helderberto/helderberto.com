@@ -6,9 +6,7 @@ const PAGE_TITLE = 'Resume | Helder Burato Berto';
 
 const clickPrint = async () => {
   render(<PrintButton />);
-  await userEvent.click(
-    screen.getByRole('button', { name: 'Print / Save as PDF' }),
-  );
+  await userEvent.click(screen.getByRole('button', { name: 'Print / Save as PDF' }));
 };
 
 beforeEach(() => {

@@ -16,9 +16,7 @@ describe('TerminalSession', () => {
 
     const figure = screen.getByRole('figure');
     expect(figure).toHaveTextContent('You: /hb:triage add dark mode support');
-    expect(figure).toHaveTextContent(
-      'AI: L, fuzzy feature → /hb:grill dark mode',
-    );
+    expect(figure).toHaveTextContent('AI: L, fuzzy feature → /hb:grill dark mode');
     expect(figure).toHaveTextContent('Next: /hb:to-spec dark-mode');
   });
 });

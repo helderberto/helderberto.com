@@ -41,9 +41,7 @@ describe('CommandPalette', () => {
     it('renders ⌘ on the server before the platform is known', () => {
       vi.stubGlobal('navigator', { platform: 'Win32' });
       const server = document.createElement('div');
-      server.innerHTML = renderToString(
-        <CommandPalette posts={posts} skills={skills} />,
-      );
+      server.innerHTML = renderToString(<CommandPalette posts={posts} skills={skills} />);
       expect(server).toHaveTextContent('⌘ K');
     });
 
@@ -54,9 +52,12 @@ describe('CommandPalette', () => {
 
     it('shows group headings and the five latest posts', async () => {
       await openPalette();
-      expect(
-        screen.getAllByRole('presentation').map((group) => group.textContent),
-      ).toEqual(['Navigation', 'Posts', 'Actions', 'Connect']);
+      expect(screen.getAllByRole('presentation').map((group) => group.textContent)).toEqual([
+        'Navigation',
+        'Posts',
+        'Actions',
+        'Connect',
+      ]);
       expect(optionLabels()).toHaveLength(15);
     });
   });
@@ -68,16 +69,13 @@ describe('CommandPalette', () => {
       expect(selectedOption()).toHaveTextContent('Home');
     });
 
-    it.each(['{Meta>}k{/Meta}', '{Control>}K{/Control}'])(
-      'toggles with %s',
-      async (shortcut) => {
-        const { user, dialog } = renderPalette();
-        await user.keyboard(shortcut);
-        expect(dialog).toHaveAttribute('open');
-        await user.keyboard(shortcut);
-        expect(dialog).not.toHaveAttribute('open');
-      },
-    );
+    it.each(['{Meta>}k{/Meta}', '{Control>}K{/Control}'])('toggles with %s', async (shortcut) => {
+      const { user, dialog } = renderPalette();
+      await user.keyboard(shortcut);
+      expect(dialog).toHaveAttribute('open');
+      await user.keyboard(shortcut);
+      expect(dialog).not.toHaveAttribute('open');
+    });
 
     it('ignores k without a modifier', async () => {
       const { user, dialog } = renderPalette();
@@ -101,29 +99,21 @@ describe('CommandPalette', () => {
     });
 
     it.each([
-      [
-        'the shortcut',
-        (user: UserEvent) => user.keyboard('{Control>}k{/Control}'),
-      ],
+      ['the shortcut', (user: UserEvent) => user.keyboard('{Control>}k{/Control}')],
       [
         'the trigger button',
         (user: UserEvent) =>
-          user.click(
-            screen.getByRole('button', { name: 'Open command palette' }),
-          ),
+          user.click(screen.getByRole('button', { name: 'Open command palette' })),
       ],
-    ])(
-      'resets search and selection when reopened via %s',
-      async (_, reopen) => {
-        const { user, input, dialog } = await openPalette();
-        await user.type(input, 'o');
-        await user.keyboard('{ArrowDown}');
-        act(() => dialog.close());
-        await reopen(user);
-        expect(input).toHaveValue('');
-        expect(optionLabels()).toHaveLength(15);
-        expect(selectedOption()).toHaveTextContent('Home');
-      },
-    );
+    ])('resets search and selection when reopened via %s', async (_, reopen) => {
+      const { user, input, dialog } = await openPalette();
+      await user.type(input, 'o');
+      await user.keyboard('{ArrowDown}');
+      act(() => dialog.close());
+      await reopen(user);
+      expect(input).toHaveValue('');
+      expect(optionLabels()).toHaveLength(15);
+      expect(selectedOption()).toHaveTextContent('Home');
+    });
   });
 });

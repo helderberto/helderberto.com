@@ -1,5 +1,5 @@
 import { act, render, screen, userEvent, within } from '@/lib/testing-library';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { assert, beforeEach, describe, expect, it } from 'vitest';
 import { FlowExplorer } from './flow-explorer';
 import { flowSteps } from './flow-steps';
 import { onRamps } from './on-ramps';
@@ -18,7 +18,9 @@ function shownPanelTitle() {
 
 function panelOf(name: string) {
   const index = flowSteps.findIndex((step) => step.name === name);
-  return screen.getAllByRole('tabpanel', { hidden: true })[index];
+  const panel = screen.getAllByRole('tabpanel', { hidden: true })[index];
+  assert(panel);
+  return panel;
 }
 
 describe('FlowExplorer', () => {
@@ -32,9 +34,7 @@ describe('FlowExplorer', () => {
 
       renderExplorer();
 
-      expect(screen.getByRole('tab', { selected: true })).toHaveAccessibleName(
-        /review/,
-      );
+      expect(screen.getByRole('tab', { selected: true })).toHaveAccessibleName(/review/);
       expect(shownPanelTitle()).toBe('/hb:review');
     });
 
@@ -43,9 +43,7 @@ describe('FlowExplorer', () => {
 
       const tabs = screen.getAllByRole('tab');
       expect(tabs).toHaveLength(8);
-      expect(screen.getByRole('tab', { selected: true })).toHaveAccessibleName(
-        /triage/,
-      );
+      expect(screen.getByRole('tab', { selected: true })).toHaveAccessibleName(/triage/);
       expect(screen.getByRole('tabpanel')).toHaveAccessibleName(/triage/);
     });
 
@@ -73,9 +71,7 @@ describe('FlowExplorer', () => {
     it('keeps only the selected tab in the tab order', () => {
       renderExplorer();
 
-      const tabIndexes = screen
-        .getAllByRole('tab')
-        .map((tab) => tab.getAttribute('tabindex'));
+      const tabIndexes = screen.getAllByRole('tab').map((tab) => tab.getAttribute('tabindex'));
       expect(tabIndexes).toEqual(['0', ...Array(7).fill('-1')]);
     });
   });
@@ -86,10 +82,7 @@ describe('FlowExplorer', () => {
 
       await user.click(screen.getByRole('tab', { name: /build/ }));
 
-      expect(screen.getByRole('tab', { name: /build/ })).toHaveAttribute(
-        'aria-selected',
-        'true',
-      );
+      expect(screen.getByRole('tab', { name: /build/ })).toHaveAttribute('aria-selected', 'true');
       expect(shownPanelTitle()).toBe('/hb:build');
     });
 
@@ -123,9 +116,7 @@ describe('FlowExplorer', () => {
 
       window.location.hash = '#flow-tab-to-pr';
 
-      expect(
-        await screen.findByRole('tab', { selected: true, name: /to-pr/ }),
-      ).toBeInTheDocument();
+      expect(await screen.findByRole('tab', { selected: true, name: /to-pr/ })).toBeInTheDocument();
       expect(shownPanelTitle()).toBe('/hb:to-pr');
     });
 
@@ -137,9 +128,7 @@ describe('FlowExplorer', () => {
         panel.dispatchEvent(new Event('beforematch'));
       });
 
-      expect(screen.getByRole('tab', { selected: true })).toHaveAccessibleName(
-        /review/,
-      );
+      expect(screen.getByRole('tab', { selected: true })).toHaveAccessibleName(/review/);
       expect(shownPanelTitle()).toBe('/hb:review');
       expect(panelOf('triage')).toHaveAttribute('hidden', 'until-found');
     });
@@ -171,9 +160,9 @@ describe('FlowExplorer', () => {
     it('selects the step an on-ramp merges at', async () => {
       const user = renderExplorer();
 
-      await user.click(
-        screen.getAllByRole('link', { name: 'Merges at review' })[0],
-      );
+      const [link] = screen.getAllByRole('link', { name: 'Merges at review' });
+      assert(link);
+      await user.click(link);
 
       expect(screen.getByRole('tab', { name: /review/ })).toHaveFocus();
       expect(shownPanelTitle()).toBe('/hb:review');

@@ -7,7 +7,7 @@ Personal blog. Next.js 16 App Router, React 19, TypeScript, CSS Modules. Deploye
 Run before every commit. All must pass with no warnings in the output.
 
 ```bash
-npm run lint && npm run typecheck && npm run test:coverage && npm run build
+npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build
 ```
 
 Coverage below 80% on lines, functions, branches or statements fails `test:coverage`. CI (`.github/workflows/ci.yml`) runs the same steps on every PR and push to `main`. Vercel deploys previews itself.
@@ -38,7 +38,7 @@ src/
 
 ## Testing
 
-Vitest, React Testing Library and jsdom, with Istanbul coverage. Tests sit next to the source as `*.test.ts(x)` and import Testing Library from `@/lib/testing-library`.
+Vitest, React Testing Library and jsdom, with v8 coverage. `vitest.config.mts` extends `@helderberto/vitest-config/react-app`, which also loads jest-dom and Testing Library cleanup. Tests sit next to the source as `*.test.ts(x)` and import Testing Library from `@/lib/testing-library`.
 
 ### Mocking
 
@@ -47,8 +47,8 @@ Vitest, React Testing Library and jsdom, with Istanbul coverage. Tests sit next 
 - Never `vi.mock` a project module.
 - Stub browser globals with `vi.stubGlobal`: `navigator`, `matchMedia`, `open`, `print`, and anything else on `window`.
 - Don't use `Object.defineProperty` or `vi.spyOn` on `window` or `navigator`.
-- Mocks, globals and env vars reset after each test (`restoreMocks`, `unstubGlobals`, `unstubEnvs`). Don't reset them by hand.
-- Missing jsdom APIs used by several files belong in `vitest.setup.ts`, applied only when missing.
+- Mocks, globals and env vars reset after each test (`mockReset`, `restoreMocks`, `unstubGlobals`, `unstubEnvs`). Don't reset them by hand.
+- The shared preset fills in `ResizeObserver`, `scrollIntoView` and `<dialog>`. Other jsdom APIs used by several files belong in a project setup file in `setupFiles`, applied only when missing.
 
 ### Writing tests
 
@@ -68,7 +68,7 @@ Vitest, React Testing Library and jsdom, with Istanbul coverage. Tests sit next 
 
 - Use the docs bundled with the installed version in `node_modules/next/dist/docs/` as the source of truth, not memory.
 - `output: 'export'`: no server features. Route handlers need `force-static`. Dynamic routes need `generateStaticParams`. Use `npm start`, which serves `out/`, not `next start`.
-- Host rewrites and headers go in `vercel.json`, not `next.config.js`.
+- Host rewrites and headers go in `vercel.json`, not `next.config.mjs`.
 - `next-env.d.ts` is generated and gitignored. Never commit it.
 - Node 24 defines `navigator`, so `typeof navigator` checks run during the build too. Read browser-only values with `useSyncExternalStore` and a fixed server snapshot.
 - Format calendar dates (`YYYY-MM-DD`) with `timeZone: 'UTC'` and read years with `getUTCFullYear()`.

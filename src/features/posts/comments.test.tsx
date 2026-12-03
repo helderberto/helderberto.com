@@ -31,10 +31,7 @@ describe('Comments', () => {
     expect(renderWithTheme('dark')).toMatchObject({ theme: 'dark' });
   });
 
-  it.each(['light', undefined])(
-    'falls back to the light theme for %s',
-    (resolvedTheme) => {
-      expect(renderWithTheme(resolvedTheme)).toMatchObject({ theme: 'light' });
-    },
-  );
+  it.each(['light', undefined])('falls back to the light theme for %s', (resolvedTheme) => {
+    expect(renderWithTheme(resolvedTheme)).toMatchObject({ theme: 'light' });
+  });
 });

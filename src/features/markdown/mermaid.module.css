@@ -20,10 +20,7 @@
 /* Fit the column, but never shrink text below 75% of its size: past that,
    the frame scrolls sideways instead. */
 .frame :global(svg) {
-  width: max(
-    min(100%, var(--diagram-width, 100%)),
-    calc(var(--diagram-width, 0rem) * 0.75)
-  );
+  width: max(min(100%, var(--diagram-width, 100%)), calc(var(--diagram-width, 0rem) * 0.75));
   max-width: none !important;
   height: auto;
 }

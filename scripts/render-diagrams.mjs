@@ -2,13 +2,7 @@
 // ship static SVG and readers run no diagram JavaScript.
 // Usage: npm run diagrams
 import { createHash } from 'node:crypto';
-import {
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
@@ -19,8 +13,7 @@ const outDir = join(root, 'diagrams');
 const require = createRequire(import.meta.url);
 
 // Keep in sync with src/features/markdown/diagrams.ts. diagrams.test.ts fails if they drift.
-const hash = (source) =>
-  createHash('sha256').update(source.trim()).digest('hex').slice(0, 12);
+const hash = (source) => createHash('sha256').update(source.trim()).digest('hex').slice(0, 12);
 const blocks = (markdown) =>
   [...markdown.matchAll(/^```mermaid\n([\s\S]*?)\n```$/gm)].map((m) => m[1]);
 
@@ -41,9 +34,7 @@ const tokens = {
   '#fe000a': '--diagram-accent-bg',
   '#fe000b': '--diagram-accent',
 };
-const color = Object.fromEntries(
-  Object.entries(tokens).map(([hex, name]) => [name, hex]),
-);
+const color = Object.fromEntries(Object.entries(tokens).map(([hex, name]) => [name, hex]));
 
 // Labels are measured with Inter, about as wide as the system fonts readers
 // get, then drawn as centered SVG text in var(--font-sans). Box padding
@@ -96,29 +87,24 @@ function themed(svg) {
     .replace(/(<g class="cluster"[^>]*>)<rect /g, '$1<rect rx="12" ry="12" ');
   // Mermaid draws edge label backgrounds at half opacity, so lines show
   // through the text.
-  out = out.replaceAll(
-    '.edgeLabel rect{opacity:0.5;',
-    '.edgeLabel rect{opacity:1;',
-  );
+  out = out.replaceAll('.edgeLabel rect{opacity:0.5;', '.edgeLabel rect{opacity:1;');
   for (const [hex, name] of Object.entries(tokens)) {
     const blue = parseInt(hex.slice(5), 16);
     out = out
       .replace(new RegExp(hex, 'gi'), `var(${name})`)
       .replace(
         new RegExp(`rgba\\(254,\\s*0,\\s*${blue},\\s*([\\d.]+)\\)`, 'g'),
-        (_, alpha) =>
-          `color-mix(in srgb, var(${name}) ${Number(alpha) * 100}%, transparent)`,
+        (_, alpha) => `color-mix(in srgb, var(${name}) ${Number(alpha) * 100}%, transparent)`,
       )
       // classDef colors come back as rgb() in inline styles.
-      .replace(
-        new RegExp(`rgb\\(254,\\s*0,\\s*${blue}\\)`, 'g'),
-        `var(${name})`,
-      );
+      .replace(new RegExp(`rgb\\(254,\\s*0,\\s*${blue}\\)`, 'g'), `var(${name})`);
   }
   // Mermaid derives this from the surface for contrast text.
   out = out.replace(/#01fffe/gi, 'var(--diagram-text)');
   const leftover = out.match(/#fe00[0-9a-f]{2}|rgba?\(\s*254,\s*0,/gi);
-  if (leftover) throw new Error(`Unmapped theme colors: ${leftover}`);
+  if (leftover) {
+    throw new Error(`Unmapped theme colors: ${leftover}`);
+  }
   return out;
 }
 

@@ -10,9 +10,7 @@ describe('GET /feed.xml', () => {
   it('serves an RSS document', async () => {
     const response = await GET();
 
-    expect(response.headers.get('Content-Type')).toBe(
-      'application/rss+xml; charset=utf-8',
-    );
+    expect(response.headers.get('Content-Type')).toBe('application/rss+xml; charset=utf-8');
     expect(await response.text()).toMatch(
       /^<\?xml version="1.0" encoding="UTF-8"\?>\n<rss version="2.0"/,
     );
@@ -31,18 +29,12 @@ describe('GET /feed.xml', () => {
 
     const xml = await (await GET()).text();
 
-    expect(xml).toContain(
-      '<title>Tom &amp; Jerry&apos;s &lt;&quot;tag&quot;&gt;</title>',
-    );
+    expect(xml).toContain('<title>Tom &amp; Jerry&apos;s &lt;&quot;tag&quot;&gt;</title>');
     expect(xml).toContain('<description>a &lt; b &gt; c</description>');
     expect(xml).toContain('<link>https://helderberto.com/posts/newest</link>');
-    expect(xml).toContain(
-      '<guid isPermaLink="true">https://helderberto.com/posts/older</guid>',
-    );
+    expect(xml).toContain('<guid isPermaLink="true">https://helderberto.com/posts/older</guid>');
     expect(xml).toContain('<pubDate>Thu, 02 May 2024 00:00:00 GMT</pubDate>');
-    expect(xml).toContain(
-      '<lastBuildDate>Thu, 02 May 2024 00:00:00 GMT</lastBuildDate>',
-    );
+    expect(xml).toContain('<lastBuildDate>Thu, 02 May 2024 00:00:00 GMT</lastBuildDate>');
     expect(xml.match(/<item>/g)).toHaveLength(2);
   });
 
@@ -52,9 +44,7 @@ describe('GET /feed.xml', () => {
 
     const xml = await (await GET()).text();
 
-    expect(xml).toContain(
-      '<lastBuildDate>Wed, 15 Jan 2025 10:00:00 GMT</lastBuildDate>',
-    );
+    expect(xml).toContain('<lastBuildDate>Wed, 15 Jan 2025 10:00:00 GMT</lastBuildDate>');
     expect(xml).not.toContain('<item>');
   });
 });

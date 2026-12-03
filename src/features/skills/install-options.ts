@@ -38,9 +38,7 @@ export const installOptions: InstallOption[] = [
   },
   {
     agent: 'Antigravity CLI',
-    commands: [
-      'agy plugin install https://github.com/helderberto/agent-skills',
-    ],
+    commands: ['agy plugin install https://github.com/helderberto/agent-skills'],
     guide: `${docs}/antigravity-setup.md`,
   },
   {

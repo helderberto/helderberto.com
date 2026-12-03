@@ -2,8 +2,7 @@ import fs from 'fs';
 import { describe, expect, it, vi } from 'vitest';
 import { getAllPosts, getPostBySlug } from './posts';
 
-const frontmatter = (fields: string, body = 'Body') =>
-  `---\n${fields}\n---\n${body}`;
+const frontmatter = (fields: string, body = 'Body') => `---\n${fields}\n---\n${body}`;
 
 describe('getAllPosts', () => {
   it('lists every markdown post newest first', async () => {
@@ -51,9 +50,7 @@ describe('getPostBySlug', () => {
 
   it('reads tags and lastModified from the frontmatter', async () => {
     vi.spyOn(fs, 'readFileSync').mockReturnValue(
-      frontmatter(
-        "title: T\ndate: '2024-01-01'\nlastModified: '2024-02-01'\ntags: [react, ts]",
-      ),
+      frontmatter("title: T\ndate: '2024-01-01'\nlastModified: '2024-02-01'\ntags: [react, ts]"),
     );
 
     const post = await getPostBySlug('any');

@@ -41,9 +41,11 @@ describe('SkillCatalog', () => {
   it('groups skills under a heading each, then the subagents', () => {
     renderCatalog();
 
-    expect(
-      screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent),
-    ).toEqual(['Build & test', 'Git & release', 'Subagents, Claude Code only']);
+    expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
+      'Build & test',
+      'Git & release',
+      'Subagents, Claude Code only',
+    ]);
   });
 
   it('links each skill to its SKILL.md and anchors it by name', () => {
@@ -64,9 +66,7 @@ describe('SkillCatalog', () => {
     const group = screen.getByRole('region', { name: 'Build & test' });
     expect(within(group).getByText('Model')).toBeInTheDocument();
     expect(
-      within(screen.getByRole('region', { name: 'Git & release' })).getByText(
-        'Auto',
-      ),
+      within(screen.getByRole('region', { name: 'Git & release' })).getByText('Auto'),
     ).toBeInTheDocument();
   });
 
@@ -74,8 +74,6 @@ describe('SkillCatalog', () => {
     renderCatalog();
 
     expect(screen.getByText('you type it')).toBeInTheDocument();
-    expect(
-      screen.getByText('only the agent pulls it in, no command'),
-    ).toBeInTheDocument();
+    expect(screen.getByText('only the agent pulls it in, no command')).toBeInTheDocument();
   });
 });

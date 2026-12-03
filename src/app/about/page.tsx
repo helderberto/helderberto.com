@@ -1,6 +1,6 @@
 import { getAboutContent } from '@/features/about';
 import { AboutView } from '@/views/about-view';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'About Me',

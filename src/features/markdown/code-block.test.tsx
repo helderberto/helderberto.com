@@ -29,9 +29,7 @@ describe('CodeBlock', () => {
     it('renders multi-line code without a class as a plaintext block', () => {
       render(<CodeBlock>{'line one\nline two'}</CodeBlock>);
       expect(screen.getByRole('code')).toHaveClass('language-plaintext');
-      expect(
-        screen.getByRole('button', { name: 'Copy code' }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Copy code' })).toBeInTheDocument();
     });
 
     it('labels and highlights lang- blocks', () => {

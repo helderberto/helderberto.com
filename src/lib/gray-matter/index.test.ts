@@ -3,9 +3,7 @@ import { parseMarkdown } from '.';
 
 describe('parseMarkdown', () => {
   it('splits the frontmatter from the body', () => {
-    const file = parseMarkdown<{ title: string }>(
-      "---\ntitle: 'Hello'\n---\n# Body\n",
-    );
+    const file = parseMarkdown<{ title: string }>("---\ntitle: 'Hello'\n---\n# Body\n");
 
     expect(file).toEqual({ data: { title: 'Hello' }, content: '# Body\n' });
   });

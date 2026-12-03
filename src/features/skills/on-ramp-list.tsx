@@ -8,11 +8,7 @@ interface OnRampListProps {
   onSelectStep: (name: string) => void;
 }
 
-export function OnRampList({
-  onRamps,
-  stepHref,
-  onSelectStep,
-}: OnRampListProps) {
+export function OnRampList({ onRamps, stepHref, onSelectStep }: OnRampListProps) {
   return (
     <section aria-labelledby="on-ramps" className={styles.section}>
       <h3 id="on-ramps" className={styles.heading}>

@@ -6,9 +6,7 @@ describe('AboutPage', () => {
   it('renders the about content from markdown', () => {
     render(<AboutPage />);
 
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'About Me' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'About Me' })).toBeInTheDocument();
     expect(screen.getByRole('article', { name: 'About Me' })).toHaveTextContent(
       'Senior Software Engineer',
     );

@@ -1,6 +1,6 @@
 import { getSkillsCatalog, getSkillsDiagrams } from '@/features/skills';
 import { SkillsView } from '@/views/skills-view';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Agent Skills',
@@ -12,7 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function SkillsPage() {
-  return (
-    <SkillsView catalog={getSkillsCatalog()} diagrams={getSkillsDiagrams()} />
-  );
+  return <SkillsView catalog={getSkillsCatalog()} diagrams={getSkillsDiagrams()} />;
 }

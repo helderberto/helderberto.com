@@ -1,11 +1,6 @@
 import { PageTransition } from '@/components';
 import { siteConfig } from '@/config/site';
-import {
-  detailedExperience,
-  earlierExperience,
-  PrintButton,
-  resume,
-} from '@/features/resume';
+import { detailedExperience, earlierExperience, PrintButton, resume } from '@/features/resume';
 import styles from './resume-view.module.css';
 
 export function ResumeView() {
@@ -86,20 +81,14 @@ export function ResumeView() {
                   </>
                 )}
 
-                {job.tech.length > 0 && (
-                  <p className={styles.tech}>{job.tech.join(' · ')}</p>
-                )}
+                {job.tech.length > 0 && <p className={styles.tech}>{job.tech.join(' · ')}</p>}
               </article>
             ))}
 
             <div className={styles.earlier}>
               {earlierExperience.map((job) => (
-                <p
-                  key={`${job.company}-${job.period}`}
-                  className={styles.earlierRow}
-                >
-                  <strong>{job.role}</strong>, {job.company} · {job.location} ·{' '}
-                  {job.period}
+                <p key={`${job.company}-${job.period}`} className={styles.earlierRow}>
+                  <strong>{job.role}</strong>, {job.company} · {job.location} · {job.period}
                 </p>
               ))}
             </div>
@@ -118,8 +107,8 @@ export function ResumeView() {
             <h2 className={styles.sectionTitle}>Certifications</h2>
             {resume.certifications.map((certification) => (
               <p key={certification.href} className={styles.inlineRow}>
-                <a href={certification.href}>{certification.name}</a> —{' '}
-                {certification.issuer}, {certification.issued}
+                <a href={certification.href}>{certification.name}</a> — {certification.issuer},{' '}
+                {certification.issued}
               </p>
             ))}
           </section>

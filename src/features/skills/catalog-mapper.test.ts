@@ -1,29 +1,29 @@
-import type { SkillsCatalogDto } from '@/types/skills';
+import type { SkillAgentDto, SkillDto, SkillsCatalogDto } from '@/types/skills';
 import { describe, expect, it } from 'vitest';
 import { toSkillsCatalog } from './catalog-mapper';
+
+const skillDto: SkillDto = {
+  name: 'to-stack',
+  command: '/hb:to-stack',
+  tier: 'typed',
+  phase: null,
+  group: 'Git & release',
+  blurb: 'Typed: split a large branch into a stack of small PRs',
+  description: 'Split a branch.',
+  url: 'https://github.com/helderberto/agent-skills/blob/main/skills/to-stack/SKILL.md',
+};
+
+const agentDto: SkillAgentDto = {
+  name: 'parity-auditor',
+  description: 'Audit code migrations.\n',
+  url: 'https://github.com/helderberto/agent-skills/blob/main/agents/parity-auditor.md',
+};
 
 const dto: SkillsCatalogDto = {
   version: '1.2.3',
   repo: 'https://github.com/helderberto/agent-skills',
-  skills: [
-    {
-      name: 'to-stack',
-      command: '/hb:to-stack',
-      tier: 'typed',
-      phase: null,
-      group: 'Git & release',
-      blurb: 'Typed: split a large branch into a stack of small PRs',
-      description: 'Split a branch.',
-      url: 'https://github.com/helderberto/agent-skills/blob/main/skills/to-stack/SKILL.md',
-    },
-  ],
-  agents: [
-    {
-      name: 'parity-auditor',
-      description: 'Audit code migrations.\n',
-      url: 'https://github.com/helderberto/agent-skills/blob/main/agents/parity-auditor.md',
-    },
-  ],
+  skills: [skillDto],
+  agents: [agentDto],
 };
 
 describe('toSkillsCatalog', () => {
@@ -46,7 +46,7 @@ describe('toSkillsCatalog', () => {
       tier: 'typed',
       group: 'Git & release',
       blurb: 'Split a large branch into a stack of small PRs',
-      url: dto.skills[0].url,
+      url: skillDto.url,
     });
   });
 
@@ -55,14 +55,13 @@ describe('toSkillsCatalog', () => {
       ...dto,
       skills: [
         {
-          ...dto.skills[0],
-          blurb:
-            'Pick a [tracker](https://example.com). See [below](#where-specs-live)',
+          ...skillDto,
+          blurb: 'Pick a [tracker](https://example.com). See [below](#where-specs-live)',
         },
       ],
     }).skills;
 
-    expect(skill.blurb).toBe('Pick a tracker.');
+    expect(skill?.blurb).toBe('Pick a tracker.');
   });
 
   it('shortens a long blurb to the first sentence of the description', () => {
@@ -70,25 +69,24 @@ describe('toSkillsCatalog', () => {
       ...dto,
       skills: [
         {
-          ...dto.skills[0],
+          ...skillDto,
           blurb: `Typed: ${'split, check, and open a stack '.repeat(5)}`,
-          description:
-            'Split a branch into a stack of small PRs. Use when a PR is too big.',
+          description: 'Split a branch into a stack of small PRs. Use when a PR is too big.',
         },
       ],
     }).skills;
 
-    expect(skill.blurb).toBe('Split a branch into a stack of small PRs');
+    expect(skill?.blurb).toBe('Split a branch into a stack of small PRs');
   });
 
   it('keeps a blurb of up to 140 characters', () => {
     const blurb = 'a'.repeat(140);
     const [skill] = toSkillsCatalog({
       ...dto,
-      skills: [{ ...dto.skills[0], blurb }],
+      skills: [{ ...skillDto, blurb }],
     }).skills;
 
-    expect(skill.blurb).toBe(`A${'a'.repeat(139)}`);
+    expect(skill?.blurb).toBe(`A${'a'.repeat(139)}`);
   });
 
   it('trims agent descriptions', () => {
@@ -96,7 +94,7 @@ describe('toSkillsCatalog', () => {
       {
         name: 'parity-auditor',
         description: 'Audit code migrations.',
-        url: dto.agents[0].url,
+        url: agentDto.url,
       },
     ]);
   });

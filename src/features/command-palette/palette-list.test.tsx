@@ -29,20 +29,21 @@ describe('PaletteList', () => {
     it('labels each group once, before its first item', () => {
       renderList();
 
-      expect(
-        screen.getAllByRole('presentation').map((group) => group.textContent),
-      ).toEqual(['Navigation', 'Posts']);
-      expect(
-        screen.getAllByRole('option').map((option) => option.textContent),
-      ).toEqual(['Home', 'Post A', 'Post B']);
+      expect(screen.getAllByRole('presentation').map((group) => group.textContent)).toEqual([
+        'Navigation',
+        'Posts',
+      ]);
+      expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
+        'Home',
+        'Post A',
+        'Post B',
+      ]);
     });
 
     it('marks the active item as selected', () => {
       renderList(2);
 
-      expect(screen.getByRole('option', { selected: true })).toHaveTextContent(
-        'Post B',
-      );
+      expect(screen.getByRole('option', { selected: true })).toHaveTextContent('Post B');
     });
   });
 

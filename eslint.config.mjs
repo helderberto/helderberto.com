@@ -1,24 +1,14 @@
-import { defineConfig, globalIgnores } from 'eslint/config';
-import nextVitals from 'eslint-config-next/core-web-vitals';
-import nextTs from 'eslint-config-next/typescript';
-import prettier from 'eslint-plugin-prettier/recommended';
+import { reactApp } from '@helderberto/eslint-config/react-app';
+import nextPlugin from '@next/eslint-plugin-next';
 
-const eslintConfig = defineConfig([
-  ...nextVitals,
-  ...nextTs,
-  prettier,
-  {
-    files: ['src/**/*.{ts,tsx}'],
-    rules: {
-      curly: ['error', 'all'],
-      'max-params': ['error', 2],
-      'max-lines': [
-        'error',
-        { max: 200, skipBlankLines: true, skipComments: true },
-      ],
-    },
-  },
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts']),
-]);
+// Next.js reads the default export of its app-router files.
+const NEXT_ROUTE_FILES = [
+  'src/app/**/{page,layout,not-found,route,opengraph-image,sitemap,robots}.{ts,tsx}',
+];
 
-export default eslintConfig;
+export default [
+  { ignores: ['.next/', 'out/', 'build/', 'coverage/', 'next-env.d.ts'] },
+  ...reactApp,
+  nextPlugin.configs['core-web-vitals'],
+  { files: NEXT_ROUTE_FILES, rules: { 'import-x/no-default-export': 'off' } },
+];
