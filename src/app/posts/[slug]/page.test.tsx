@@ -2,7 +2,7 @@ import * as posts from '@/features/posts';
 import type { Post } from '@/types/post';
 import { render, screen } from '@/lib/testing-library';
 import { notFound } from 'next/navigation';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { assert, beforeEach, describe, expect, it, vi } from 'vitest';
 import Page, { generateMetadata, generateStaticParams } from './page';
 
 vi.mock('next/navigation', () => ({
@@ -23,12 +23,16 @@ const list: Post[] = [
   { slug: 'oldest', title: 'Oldest Post', date: '2024-01-01', excerpt: '' },
 ];
 
-const post = (slug: string, content = 'Hello body'): Post => ({
-  ...list.find((p) => p.slug === slug)!,
-  excerpt: `${slug} excerpt`,
-  content,
-  readingTime: '1 min read',
-});
+const post = (slug: string, content = 'Hello body'): Post => {
+  const listed = list.find((p) => p.slug === slug);
+  assert(listed);
+  return {
+    ...listed,
+    excerpt: `${slug} excerpt`,
+    content,
+    readingTime: '1 min read',
+  };
+};
 
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) });
 

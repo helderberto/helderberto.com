@@ -1,6 +1,6 @@
 import * as resumeData from '@/features/resume';
 import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it, vi } from 'vitest';
+import { assert, describe, expect, it, vi } from 'vitest';
 import { ResumeView } from './resume-view';
 
 const FARFETCH_TECH =
@@ -60,7 +60,8 @@ describe('ResumeView', () => {
   });
 
   it('hides the tech line for jobs without tech', () => {
-    const farfetch = resumeData.detailedExperience.find((job) => job.company === 'FARFETCH')!;
+    const farfetch = resumeData.detailedExperience.find((job) => job.company === 'FARFETCH');
+    assert(farfetch);
     vi.spyOn(resumeData, 'detailedExperience', 'get').mockReturnValue([{ ...farfetch, tech: [] }]);
     render(<ResumeView />);
 

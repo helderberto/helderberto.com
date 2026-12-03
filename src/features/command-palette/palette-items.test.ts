@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { assert, describe, expect, it, vi } from 'vitest';
 import { getPaletteItems } from './palette-items';
 
 const posts = Array.from({ length: 6 }, (_, index) => ({
@@ -21,7 +21,11 @@ function items(query = '') {
   const navigate = vi.fn();
   const setTheme = vi.fn();
   const list = getPaletteItems({ posts, skills, query, navigate, setTheme });
-  const run = (label: string) => list.find((item) => item.label === label)!.run();
+  const run = (label: string) => {
+    const item = list.find((candidate) => candidate.label === label);
+    assert(item);
+    item.run();
+  };
   return {
     list,
     labels: list.map((item) => item.label),

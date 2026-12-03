@@ -1,6 +1,6 @@
 import { render, screen } from '@/lib/testing-library';
 import type { Post } from '@/types/post';
-import { describe, expect, it, vi } from 'vitest';
+import { assert, describe, expect, it, vi } from 'vitest';
 import { PostView } from './post-view';
 
 vi.mock('next-themes', () => ({
@@ -42,7 +42,8 @@ describe('PostView', () => {
 
     // JSON-LD lives in a script tag, which has no accessible role.
     const script = container.querySelector('script[type="application/ld+json"]');
-    expect(JSON.parse(script!.textContent!)).toEqual({
+    assert(script?.textContent);
+    expect(JSON.parse(script.textContent)).toEqual({
       headline: 'Middle Post',
     });
   });

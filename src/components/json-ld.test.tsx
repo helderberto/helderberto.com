@@ -1,10 +1,12 @@
 import { render } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
+import { assert, describe, expect, it } from 'vitest';
 import { JsonLd } from './json-ld';
 
 function renderScript(data: Record<string, unknown>) {
   const { container } = render(<JsonLd data={data} />);
-  return container.querySelector('script[type="application/ld+json"]')!;
+  const script = container.querySelector('script[type="application/ld+json"]');
+  assert(script);
+  return script;
 }
 
 describe('JsonLd', () => {
