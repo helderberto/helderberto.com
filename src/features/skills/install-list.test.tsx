@@ -17,20 +17,14 @@ describe('InstallList', () => {
   it('links agents to their setup guide', () => {
     render(<InstallList options={installOptions} />);
 
-    expect(
-      screen.getByRole('link', { name: 'Read the Codex setup guide' }),
-    ).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Read the Codex setup guide' })).toHaveAttribute(
       'href',
       'https://github.com/helderberto/agent-skills/blob/main/docs/codex-setup.md',
     );
   });
 
   it('shows only the note for an agent without a command', () => {
-    render(
-      <InstallList
-        options={[{ agent: 'Manual', commands: [], note: 'Copy the files.' }]}
-      />,
-    );
+    render(<InstallList options={[{ agent: 'Manual', commands: [], note: 'Copy the files.' }]} />);
 
     expect(screen.queryByRole('code')).not.toBeInTheDocument();
     expect(screen.getByText('Copy the files.')).toBeInTheDocument();

@@ -110,8 +110,7 @@ export const flowSteps: FlowStep[] = [
   {
     name: 'to-pr',
     phase: 'Ship',
-    usage:
-      '/hb:to-pr [--safe] [--skip-ci] [--diagram[=flow|sequence|class|state]]',
+    usage: '/hb:to-pr [--safe] [--skip-ci] [--diagram[=flow|sequence|class|state]]',
     summary:
       'Gates the branch, pushes it, and opens a PR on your template, writing every field itself: a summary visual, before and after evidence, merge danger. Then it watches CI and debugs a red run, two rounds at most. It never force-pushes.',
     pulls: ['check', 'to-adr', 'commit', 'safe-repo', 'debug'],

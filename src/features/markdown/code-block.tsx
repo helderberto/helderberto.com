@@ -42,20 +42,13 @@ export function CodeBlock({ children, className }: CodeBlockProps) {
   }
 
   const label = className?.match(/(?:^|\s)lang-(\S+)/)?.[1];
-  const language = (className ?? 'plaintext')
-    .replace(/^lang-/, '')
-    .replace(/^language-/, '');
+  const language = (className ?? 'plaintext').replace(/^lang-/, '').replace(/^language-/, '');
 
   return (
     <div className={styles.codeBlockContainer}>
       <div className={styles.toolbar}>
         {label && <span className={styles.codeLabel}>{label}</span>}
-        <button
-          type="button"
-          className={styles.copyButton}
-          aria-label="Copy code"
-          onClick={copy}
-        >
+        <button type="button" className={styles.copyButton} aria-label="Copy code" onClick={copy}>
           {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
         </button>
         <span role="status" className="sr-only">
@@ -63,11 +56,7 @@ export function CodeBlock({ children, className }: CodeBlockProps) {
         </span>
       </div>
       <pre className={styles.pre} suppressHydrationWarning>
-        <code
-          ref={codeRef}
-          className={`language-${language}`}
-          suppressHydrationWarning
-        >
+        <code ref={codeRef} className={`language-${language}`} suppressHydrationWarning>
           {children}
         </code>
       </pre>

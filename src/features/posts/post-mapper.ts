@@ -2,10 +2,7 @@ import type { Post, PostFileDto, PostFrontmatterDto } from '@/types/post';
 
 const WORDS_PER_MINUTE = 200;
 
-export function toPostSummary(
-  slug: string,
-  frontmatter: PostFrontmatterDto,
-): Post {
+export function toPostSummary(slug: string, frontmatter: PostFrontmatterDto): Post {
   return {
     slug,
     title: frontmatter.title,

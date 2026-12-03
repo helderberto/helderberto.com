@@ -56,8 +56,7 @@ describe('toSkillsCatalog', () => {
       skills: [
         {
           ...dto.skills[0],
-          blurb:
-            'Pick a [tracker](https://example.com). See [below](#where-specs-live)',
+          blurb: 'Pick a [tracker](https://example.com). See [below](#where-specs-live)',
         },
       ],
     }).skills;
@@ -72,8 +71,7 @@ describe('toSkillsCatalog', () => {
         {
           ...dto.skills[0],
           blurb: `Typed: ${'split, check, and open a stack '.repeat(5)}`,
-          description:
-            'Split a branch into a stack of small PRs. Use when a PR is too big.',
+          description: 'Split a branch into a stack of small PRs. Use when a PR is too big.',
         },
       ],
     }).skills;

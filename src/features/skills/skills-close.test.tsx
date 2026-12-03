@@ -16,14 +16,14 @@ describe('SkillsClose', () => {
     expect(
       screen.getByRole('heading', { level: 2, name: 'Start with one command' }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', { name: 'Copy install command' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: 'Read the v1.2.3 changelog' }),
-    ).toHaveAttribute('href', 'https://example.com/CHANGELOG.md');
-    expect(
-      screen.getByRole('link', { name: 'Browse the source on GitHub' }),
-    ).toHaveAttribute('href', 'https://example.com/repo');
+    expect(screen.getByRole('button', { name: 'Copy install command' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Read the v1.2.3 changelog' })).toHaveAttribute(
+      'href',
+      'https://example.com/CHANGELOG.md',
+    );
+    expect(screen.getByRole('link', { name: 'Browse the source on GitHub' })).toHaveAttribute(
+      'href',
+      'https://example.com/repo',
+    );
   });
 });

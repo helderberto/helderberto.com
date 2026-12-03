@@ -43,19 +43,13 @@ export function FlowPanel({ step }: FlowPanelProps) {
           </dd>
         </dl>
       </div>
-      <figure
-        className={styles.terminal}
-        aria-labelledby={`${step.name}-transcript`}
-      >
+      <figure className={styles.terminal} aria-labelledby={`${step.name}-transcript`}>
         <figcaption id={`${step.name}-transcript`} className={styles.caption}>
           docs/workflow.md
         </figcaption>
         <pre className={styles.transcript}>
           {step.transcript.map((line) => (
-            <span
-              key={line}
-              className={line.startsWith('You:') ? styles.you : styles.ai}
-            >
+            <span key={line} className={line.startsWith('You:') ? styles.you : styles.ai}>
               {line}
               {'\n'}
             </span>

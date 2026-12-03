@@ -14,9 +14,9 @@ export function FlowDiagrams({ review, build }: FlowDiagramsProps) {
           <code>/hb:review</code> is a panel, not a prompt
         </h3>
         <p className={styles.text}>
-          Each reviewer runs in its own subagent with a fresh context, so
-          accessibility reasoning doesn&apos;t bleed into security. A finding
-          two reviewers reach on their own ranks highest.
+          Each reviewer runs in its own subagent with a fresh context, so accessibility reasoning
+          doesn&apos;t bleed into security. A finding two reviewers reach on their own ranks
+          highest.
         </p>
         <Mermaid chart={review} />
       </div>
@@ -25,10 +25,9 @@ export function FlowDiagrams({ review, build }: FlowDiagramsProps) {
           <code>/hb:build --all</code> works a task graph
         </h3>
         <p className={styles.text}>
-          Each frontier ticket gets an implementer in its own git worktree. The
-          orchestrator writes no feature code: it merges finished branches into
-          the integration branch, and a merge that unblocks tickets refills the
-          frontier at once.
+          Each frontier ticket gets an implementer in its own git worktree. The orchestrator writes
+          no feature code: it merges finished branches into the integration branch, and a merge that
+          unblocks tickets refills the frontier at once.
         </p>
         <Mermaid chart={build} />
       </div>

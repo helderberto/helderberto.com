@@ -14,9 +14,7 @@ const session: Turn[] = [
   },
   {
     command: '/hb:grill dark mode',
-    reply: [
-      'Interviews you in rounds; writes settled terms to the glossary and ADRs inline.',
-    ],
+    reply: ['Interviews you in rounds; writes settled terms to the glossary and ADRs inline.'],
     next: '/hb:to-spec dark-mode',
   },
 ];

@@ -12,18 +12,17 @@ const headings = [
 describe('TableOfContents', () => {
   it('links to each heading from four headings up', () => {
     render(<TableOfContents headings={headings} />);
-    expect(
-      screen.getByRole('navigation', { name: 'Table of contents' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getAllByRole('link').map((link) => link.getAttribute('href')),
-    ).toEqual(['#one', '#two', '#three', '#four']);
+    expect(screen.getByRole('navigation', { name: 'Table of contents' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
+      '#one',
+      '#two',
+      '#three',
+      '#four',
+    ]);
   });
 
   it('renders nothing below four headings', () => {
-    const { container } = render(
-      <TableOfContents headings={headings.slice(0, 3)} />,
-    );
+    const { container } = render(<TableOfContents headings={headings.slice(0, 3)} />);
     expect(container).toBeEmptyDOMElement();
   });
 });

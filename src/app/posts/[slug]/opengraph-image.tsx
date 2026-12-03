@@ -10,17 +10,10 @@ export const alt = siteConfig.name;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-const profile = await readFile(
-  join(process.cwd(), 'public/profile.jpg'),
-  'base64',
-);
+const profile = await readFile(join(process.cwd(), 'public/profile.jpg'), 'base64');
 const profileSrc = `data:image/jpeg;base64,${profile}`;
 
-export default async function Image({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
 
@@ -55,13 +48,7 @@ export default async function Image({
         {post.title}
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-        <img
-          src={profileSrc}
-          width={56}
-          height={56}
-          alt=""
-          style={{ borderRadius: '50%' }}
-        />
+        <img src={profileSrc} width={56} height={56} alt="" style={{ borderRadius: '50%' }} />
         <div style={{ fontSize: 28, color: '#96a2b3' }}>{siteConfig.name}</div>
       </div>
     </div>,

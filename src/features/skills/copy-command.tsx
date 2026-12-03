@@ -29,12 +29,7 @@ export function CopyCommand({ command, label }: CopyCommandProps) {
   return (
     <div className={styles.command}>
       <code className={styles.code}>{command}</code>
-      <button
-        type="button"
-        className={styles.button}
-        aria-label={`Copy ${label}`}
-        onClick={copy}
-      >
+      <button type="button" className={styles.button} aria-label={`Copy ${label}`} onClick={copy}>
         {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
         <span>{copied ? 'Copied' : 'Copy'}</span>
       </button>

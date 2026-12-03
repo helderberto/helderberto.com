@@ -10,9 +10,7 @@ describe('Home', () => {
     ]);
     render(await Home());
 
-    expect(
-      screen.getByRole('region', { name: 'Blog Posts' }),
-    ).toHaveTextContent('Hello World');
+    expect(screen.getByRole('region', { name: 'Blog Posts' })).toHaveTextContent('Hello World');
   });
 
   it('sets the canonical url to the root', () => {

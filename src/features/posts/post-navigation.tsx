@@ -7,28 +7,17 @@ interface PostNavigationProps {
   next?: Post;
 }
 
-export function PostNavigation({
-  previous,
-  next,
-}: Readonly<PostNavigationProps>) {
+export function PostNavigation({ previous, next }: Readonly<PostNavigationProps>) {
   return (
     <nav aria-label="Post navigation" className={styles.nav}>
       {previous && (
-        <Link
-          href={`/posts/${previous.slug}`}
-          rel="prev"
-          className={styles.link}
-        >
+        <Link href={`/posts/${previous.slug}`} rel="prev" className={styles.link}>
           <span className={styles.label}>Previous post</span>{' '}
           <span className={styles.title}>{previous.title}</span>
         </Link>
       )}
       {next && (
-        <Link
-          href={`/posts/${next.slug}`}
-          rel="next"
-          className={`${styles.link} ${styles.next}`}
-        >
+        <Link href={`/posts/${next.slug}`} rel="next" className={`${styles.link} ${styles.next}`}>
           <span className={styles.label}>Next post</span>{' '}
           <span className={styles.title}>{next.title}</span>
         </Link>

@@ -30,9 +30,7 @@ describe('CommandPalette search and selection', () => {
     it('finds a skill by name', async () => {
       const { user, input } = await openPalette();
       await user.type(input, 'grill');
-      expect(
-        screen.getByRole('option', { name: '/hb:grill' }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole('option', { name: '/hb:grill' })).toBeInTheDocument();
     });
 
     it('resets the active option when the query changes', async () => {

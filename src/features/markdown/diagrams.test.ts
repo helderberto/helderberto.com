@@ -3,18 +3,14 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { diagramHash, diagramsDirectory, mermaidBlocks } from './diagrams';
 
-const sourceDirectories = ['posts', 'content'].map((dir) =>
-  path.join(process.cwd(), dir),
-);
+const sourceDirectories = ['posts', 'content'].map((dir) => path.join(process.cwd(), dir));
 
 function postBlocks() {
   return sourceDirectories.flatMap((directory) =>
     fs
       .readdirSync(directory)
       .filter((file) => file.endsWith('.md'))
-      .flatMap((file) =>
-        mermaidBlocks(fs.readFileSync(path.join(directory, file), 'utf8')),
-      ),
+      .flatMap((file) => mermaidBlocks(fs.readFileSync(path.join(directory, file), 'utf8'))),
   );
 }
 
@@ -35,18 +31,15 @@ describe('diagrams', () => {
   });
 
   it('finds only mermaid fences', () => {
-    const markdown = [
-      '```mermaid\nflowchart LR\n  A --> B\n```',
-      '```js\nconst a = 1;\n```',
-    ].join('\n\n');
+    const markdown = ['```mermaid\nflowchart LR\n  A --> B\n```', '```js\nconst a = 1;\n```'].join(
+      '\n\n',
+    );
     expect(mermaidBlocks(markdown)).toEqual(['flowchart LR\n  A --> B']);
   });
 
   it('has a rendered svg for every mermaid block in posts and content', () => {
     const rendered = new Set(renderedNames());
-    const missing = postBlocks().filter(
-      (block) => !rendered.has(diagramHash(block)),
-    );
+    const missing = postBlocks().filter((block) => !rendered.has(diagramHash(block)));
     expect(missing, 'Run `npm run diagrams`').toEqual([]);
   });
 
@@ -59,18 +52,10 @@ describe('diagrams', () => {
   });
 
   it('colors every rendered svg with tokens defined in globals.css', () => {
-    const globals = fs.readFileSync(
-      path.join(process.cwd(), 'src/app/globals.css'),
-      'utf8',
-    );
+    const globals = fs.readFileSync(path.join(process.cwd(), 'src/app/globals.css'), 'utf8');
     for (const name of renderedNames()) {
-      const svg = fs.readFileSync(
-        path.join(diagramsDirectory, `${name}.svg`),
-        'utf8',
-      );
-      const used = new Set(
-        [...svg.matchAll(/var\((--diagram-[\w-]+)\)/g)].map((m) => m[1]),
-      );
+      const svg = fs.readFileSync(path.join(diagramsDirectory, `${name}.svg`), 'utf8');
+      const used = new Set([...svg.matchAll(/var\((--diagram-[\w-]+)\)/g)].map((m) => m[1]));
       expect(used.size).toBeGreaterThan(0);
       for (const token of used) {
         expect(globals).toContain(`${token}:`);

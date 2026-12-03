@@ -12,7 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function SkillsPage() {
-  return (
-    <SkillsView catalog={getSkillsCatalog()} diagrams={getSkillsDiagrams()} />
-  );
+  return <SkillsView catalog={getSkillsCatalog()} diagrams={getSkillsDiagrams()} />;
 }

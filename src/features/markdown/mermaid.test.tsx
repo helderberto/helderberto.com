@@ -25,9 +25,7 @@ describe('Mermaid', () => {
     it('captions the diagram with its accTitle', () => {
       stubDiagram(rendered(300));
       render(<Mermaid chart={titled} />);
-      expect(
-        screen.getByRole('figure', { name: 'A to B flow' }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole('figure', { name: 'A to B flow' })).toBeInTheDocument();
     });
 
     it('leaves the caption out when the chart has no accTitle', () => {
@@ -39,11 +37,9 @@ describe('Mermaid', () => {
     it('sizes the diagram from its natural width', () => {
       stubDiagram(rendered(320));
       render(<Mermaid chart={titled} />);
-      expect(
-        screen
-          .getByRole('img')
-          .parentElement?.style.getPropertyValue('--diagram-width'),
-      ).toBe('20rem');
+      expect(screen.getByRole('img').parentElement?.style.getPropertyValue('--diagram-width')).toBe(
+        '20rem',
+      );
     });
   });
 
@@ -53,9 +49,7 @@ describe('Mermaid', () => {
       const user = userEvent.setup();
       render(<Mermaid chart={titled} />);
       await user.tab();
-      expect(
-        screen.getByRole('region', { name: 'A to B flow (scrollable)' }),
-      ).toHaveFocus();
+      expect(screen.getByRole('region', { name: 'A to B flow (scrollable)' })).toHaveFocus();
     });
 
     it('keeps a diagram that fits a phone out of the tab order', async () => {
@@ -72,28 +66,22 @@ describe('Mermaid', () => {
     it('names an untitled scrollable diagram generically', () => {
       stubDiagram(rendered(520));
       render(<Mermaid chart={'flowchart LR\n  A --> B'} />);
-      expect(
-        screen.getByRole('region', { name: 'Diagram (scrollable)' }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole('region', { name: 'Diagram (scrollable)' })).toBeInTheDocument();
     });
 
     it('falls back to the column width when the svg has no viewBox', () => {
       stubDiagram('<svg role="img" aria-label="A to B"></svg>');
       render(<Mermaid chart={titled} />);
-      expect(
-        screen
-          .getByRole('img')
-          .parentElement?.style.getPropertyValue('--diagram-width'),
-      ).toBe('');
+      expect(screen.getByRole('img').parentElement?.style.getPropertyValue('--diagram-width')).toBe(
+        '',
+      );
     });
 
     it('fails the build when the chart was never rendered', () => {
       vi.spyOn(fs, 'readFileSync').mockImplementation(() => {
         throw new Error('ENOENT');
       });
-      expect(() => render(<Mermaid chart={titled} />)).toThrow(
-        'npm run diagrams',
-      );
+      expect(() => render(<Mermaid chart={titled} />)).toThrow('npm run diagrams');
     });
   });
 });

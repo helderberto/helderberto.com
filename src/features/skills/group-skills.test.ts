@@ -17,10 +17,7 @@ describe('groupSkills', () => {
       [],
     );
 
-    expect(groups.map((group) => group.name)).toEqual([
-      'Verify',
-      'Git & release',
-    ]);
+    expect(groups.map((group) => group.name)).toEqual(['Verify', 'Git & release']);
     expect(groups[1].skills.map((s) => s.name)).toEqual(['commit', 'to-adr']);
   });
 
@@ -30,20 +27,12 @@ describe('groupSkills', () => {
       ['build'],
     );
 
-    expect(groups).toEqual([
-      { name: 'Build & test', skills: [skill('tdd', 'Build & test')] },
-    ]);
+    expect(groups).toEqual([{ name: 'Build & test', skills: [skill('tdd', 'Build & test')] }]);
   });
 
   it('puts unknown groups last', () => {
-    const groups = groupSkills(
-      [skill('new', 'Something new'), skill('tdd', 'Build & test')],
-      [],
-    );
+    const groups = groupSkills([skill('new', 'Something new'), skill('tdd', 'Build & test')], []);
 
-    expect(groups.map((group) => group.name)).toEqual([
-      'Build & test',
-      'Something new',
-    ]);
+    expect(groups.map((group) => group.name)).toEqual(['Build & test', 'Something new']);
   });
 });

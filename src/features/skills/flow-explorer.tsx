@@ -45,9 +45,7 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
 
   if (hash !== seenHash) {
     setSeenHash(hash);
-    const linked = steps.findIndex(
-      (step) => `#${flowTabId(step.name)}` === hash,
-    );
+    const linked = steps.findIndex((step) => `#${flowTabId(step.name)}` === hash);
     if (linked !== -1) {
       setSelected(linked);
     }
@@ -83,12 +81,7 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
 
   return (
     <div className={styles.explorer}>
-      <div
-        role="tablist"
-        aria-label="Main flow"
-        className={styles.rail}
-        onKeyDown={onKeyDown}
-      >
+      <div role="tablist" aria-label="Main flow" className={styles.rail} onKeyDown={onKeyDown}>
         {steps.map((step, index) => (
           <button
             key={step.name}

@@ -19,8 +19,7 @@ export function ThemeToggle() {
 
   const current: ThemeOption =
     (mounted && themeOrder.find((option) => option === theme)) || 'system';
-  const next =
-    themeOrder[(themeOrder.indexOf(current) + 1) % themeOrder.length];
+  const next = themeOrder[(themeOrder.indexOf(current) + 1) % themeOrder.length];
   const Icon = themeIcons[current];
 
   return (

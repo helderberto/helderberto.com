@@ -1,9 +1,4 @@
-import type {
-  Skill,
-  SkillDto,
-  SkillsCatalog,
-  SkillsCatalogDto,
-} from '@/types/skills';
+import type { Skill, SkillDto, SkillsCatalog, SkillsCatalogDto } from '@/types/skills';
 
 function capitalize(text: string) {
   return text.charAt(0).toUpperCase() + text.slice(1);

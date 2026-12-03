@@ -15,17 +15,9 @@ describe('Footer', () => {
 
   it('links to site pages', () => {
     render(<Footer />);
-    const nav = within(
-      screen.getByRole('navigation', { name: 'Footer navigation' }),
-    );
-    expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute(
-      'href',
-      '/',
-    );
-    expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute(
-      'href',
-      '/about',
-    );
+    const nav = within(screen.getByRole('navigation', { name: 'Footer navigation' }));
+    expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+    expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
     expect(nav.getByRole('link', { name: 'Resume' })).toBeInTheDocument();
   });
 
@@ -35,13 +27,7 @@ describe('Footer', () => {
       'href',
       'https://github.com/helderberto',
     );
-    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
-      'target',
-      '_blank',
-    );
-    expect(screen.getByRole('link', { name: 'RSS feed' })).toHaveAttribute(
-      'href',
-      '/feed.xml',
-    );
+    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('link', { name: 'RSS feed' })).toHaveAttribute('href', '/feed.xml');
   });
 });

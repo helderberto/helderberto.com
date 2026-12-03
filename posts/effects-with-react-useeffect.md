@@ -31,16 +31,8 @@ export default function App() {
 
   return (
     <div>
-      <input
-        type="text"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-      <input
-        type="number"
-        value={age}
-        onChange={(e) => setAge(e.target.value)}
-      />
+      <input type="text" value={name} onChange={(e) => setName(e.target.value)} />
+      <input type="number" value={age} onChange={(e) => setAge(e.target.value)} />
     </div>
   );
 }

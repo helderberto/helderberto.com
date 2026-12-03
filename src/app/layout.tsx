@@ -52,11 +52,7 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
 };
 
-export default async function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const posts = await getAllPosts();
   const skills = toSkillLinks(getSkillsCatalog().skills);
 
@@ -64,12 +60,7 @@ export default async function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         {/* Next 16.3 stopped emitting metadata alternates.types in static export */}
-        <link
-          rel="alternate"
-          type="application/rss+xml"
-          title="RSS feed"
-          href="/feed.xml"
-        />
+        <link rel="alternate" type="application/rss+xml" title="RSS feed" href="/feed.xml" />
       </head>
       <body>
         <a href="#main" className="skip-link">

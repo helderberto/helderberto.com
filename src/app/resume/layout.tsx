@@ -10,11 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${siteConfig.url}/resume` },
 };
 
-export default function ResumeLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function ResumeLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <JsonLd

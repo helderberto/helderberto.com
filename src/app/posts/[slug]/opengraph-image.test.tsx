@@ -3,12 +3,7 @@ import { render, screen } from '@/lib/testing-library';
 import { readFileSync } from 'node:fs';
 import type { ReactElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import Image, {
-  alt,
-  contentType,
-  generateStaticParams,
-  size,
-} from './opengraph-image';
+import Image, { alt, contentType, generateStaticParams, size } from './opengraph-image';
 
 const { ImageResponse } = vi.hoisted(() => ({
   ImageResponse: vi.fn<(element: ReactElement, options: unknown) => void>(),
@@ -52,8 +47,6 @@ describe('post opengraph image', () => {
   it('generates params for every post', async () => {
     const all = await posts.getAllPosts();
 
-    expect(await generateStaticParams()).toEqual(
-      all.map((post) => ({ slug: post.slug })),
-    );
+    expect(await generateStaticParams()).toEqual(all.map((post) => ({ slug: post.slug })));
   });
 });

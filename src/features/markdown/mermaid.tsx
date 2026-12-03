@@ -23,16 +23,11 @@ export function Mermaid({ chart }: MermaidProps) {
   const scrollable = width !== undefined && width >= SCROLL_WIDTH;
 
   return (
-    <figure
-      className={styles.figure}
-      aria-labelledby={title ? captionId : undefined}
-    >
+    <figure className={styles.figure} aria-labelledby={title ? captionId : undefined}>
       <div
         className={styles.frame}
         style={
-          width
-            ? ({ '--diagram-width': `${width / 16}rem` } as React.CSSProperties)
-            : undefined
+          width ? ({ '--diagram-width': `${width / 16}rem` } as React.CSSProperties) : undefined
         }
         {...(scrollable && {
           role: 'region',

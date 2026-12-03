@@ -12,8 +12,7 @@ import { getPaletteItems, type PaletteItem } from './palette-items';
 import { PaletteList } from './palette-list';
 
 // Node exposes navigator too, so detect the OS only in the browser.
-const getClientModifierKey = () =>
-  /Mac|iP/.test(navigator.platform) ? '⌘' : 'Ctrl';
+const getClientModifierKey = () => (/Mac|iP/.test(navigator.platform) ? '⌘' : 'Ctrl');
 const getServerModifierKey = () => '⌘';
 
 interface CommandPaletteProps {
@@ -26,10 +25,7 @@ export function CommandPalette({ posts, skills }: CommandPaletteProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
-  const modifierKey = useClientSnapshot(
-    getClientModifierKey,
-    getServerModifierKey,
-  );
+  const modifierKey = useClientSnapshot(getClientModifierKey, getServerModifierKey);
   const router = useRouter();
   const { setTheme } = useTheme();
 
@@ -169,9 +165,7 @@ export function CommandPalette({ posts, skills }: CommandPaletteProps) {
           onActivate={setActiveIndex}
         />
 
-        {items.length === 0 && (
-          <p className={styles.empty}>No results for &quot;{query}&quot;</p>
-        )}
+        {items.length === 0 && <p className={styles.empty}>No results for &quot;{query}&quot;</p>}
       </dialog>
     </>
   );

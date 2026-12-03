@@ -10,12 +10,8 @@ describe('InlineCode', () => {
       </p>,
     );
 
-    expect(screen.getByRole('paragraph')).toHaveTextContent(
-      'Run tdd then check now',
-    );
-    expect(screen.getAllByRole('code').map((code) => code.textContent)).toEqual(
-      ['tdd', 'check'],
-    );
+    expect(screen.getByRole('paragraph')).toHaveTextContent('Run tdd then check now');
+    expect(screen.getAllByRole('code').map((code) => code.textContent)).toEqual(['tdd', 'check']);
   });
 
   it('leaves text without backticks as plain text', () => {

@@ -141,8 +141,7 @@ function hasHeinekenOrSaint(beer) {
 }
 
 // ES6
-const hasHeinekenOrSaint = (beer) =>
-  beer === 'Saint Bier' || beer === 'Heineken';
+const hasHeinekenOrSaint = (beer) => beer === 'Saint Bier' || beer === 'Heineken';
 
 const heinekenSaint = beers.some(hasHeinekenOrSaint);
 

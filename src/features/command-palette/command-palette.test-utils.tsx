@@ -8,9 +8,7 @@ export const posts = Array.from({ length: 6 }, (_, index) => ({
   excerpt: '',
 }));
 
-export const skills = [
-  { name: 'grill', command: '/hb:grill', href: '/skills#flow-tab-grill' },
-];
+export const skills = [{ name: 'grill', command: '/hb:grill', href: '/skills#flow-tab-grill' }];
 
 export function renderPalette() {
   const user = userEvent.setup();
@@ -27,9 +25,7 @@ export function renderPalette() {
 
 export async function openPalette() {
   const view = renderPalette();
-  await view.user.click(
-    screen.getByRole('button', { name: 'Open command palette' }),
-  );
+  await view.user.click(screen.getByRole('button', { name: 'Open command palette' }));
   await view.user.click(view.input);
   return view;
 }

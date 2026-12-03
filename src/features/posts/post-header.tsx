@@ -17,9 +17,7 @@ export function PostHeader({ title, date, readingTime }: PostHeaderProps) {
         <time className={styles.date} dateTime={date}>
           {formatPostDate(date, 'long')}
         </time>
-        {readingTime && (
-          <span className={styles.readingTime}>{readingTime}</span>
-        )}
+        {readingTime && <span className={styles.readingTime}>{readingTime}</span>}
       </div>
     </header>
   );

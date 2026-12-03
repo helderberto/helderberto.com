@@ -37,8 +37,6 @@ describe('HomeView', () => {
       />,
     );
 
-    expect(
-      screen.getByRole('region', { name: 'Blog Posts' }),
-    ).toHaveTextContent('Hello World');
+    expect(screen.getByRole('region', { name: 'Blog Posts' })).toHaveTextContent('Hello World');
   });
 });

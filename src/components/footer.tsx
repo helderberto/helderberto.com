@@ -40,11 +40,7 @@ export function Footer() {
           >
             <Linkedin className={styles.icon} aria-hidden="true" />
           </a>
-          <a
-            href="/feed.xml"
-            className={styles.socialLink}
-            aria-label="RSS feed"
-          >
+          <a href="/feed.xml" className={styles.socialLink} aria-label="RSS feed">
             <Rss className={styles.icon} aria-hidden="true" />
           </a>
         </div>

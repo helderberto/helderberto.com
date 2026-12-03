@@ -19,24 +19,14 @@ interface PostViewProps {
   jsonLd: Record<string, unknown>;
 }
 
-export function PostView({
-  post,
-  headings,
-  older,
-  newer,
-  jsonLd,
-}: PostViewProps) {
+export function PostView({ post, headings, older, newer, jsonLd }: PostViewProps) {
   return (
     <>
       <ReadingProgress />
       <PageTransition>
         <article className={styles.article} aria-labelledby="post-title">
           <JsonLd data={jsonLd} />
-          <PostHeader
-            title={post.title}
-            date={post.date}
-            readingTime={post.readingTime}
-          />
+          <PostHeader title={post.title} date={post.date} readingTime={post.readingTime} />
           <TableOfContents headings={headings} />
           <div className={`${styles.content} ${styles.markdownContent}`}>
             <MarkdownContent content={post.content!} />

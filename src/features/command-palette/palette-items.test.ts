@@ -21,8 +21,7 @@ function items(query = '') {
   const navigate = vi.fn();
   const setTheme = vi.fn();
   const list = getPaletteItems({ posts, skills, query, navigate, setTheme });
-  const run = (label: string) =>
-    list.find((item) => item.label === label)!.run();
+  const run = (label: string) => list.find((item) => item.label === label)!.run();
   return {
     list,
     labels: list.map((item) => item.label),

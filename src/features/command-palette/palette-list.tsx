@@ -9,19 +9,9 @@ interface PaletteListProps {
   onActivate: (index: number) => void;
 }
 
-export function PaletteList({
-  items,
-  activeIndex,
-  onSelect,
-  onActivate,
-}: PaletteListProps) {
+export function PaletteList({ items, activeIndex, onSelect, onActivate }: PaletteListProps) {
   return (
-    <ul
-      id="command-palette-listbox"
-      role="listbox"
-      aria-label="Results"
-      className={styles.list}
-    >
+    <ul id="command-palette-listbox" role="listbox" aria-label="Results" className={styles.list}>
       {items.map((item, index) => {
         const showGroup = index === 0 || items[index - 1].group !== item.group;
         const Icon = item.icon;
