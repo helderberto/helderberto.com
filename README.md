@@ -62,4 +62,4 @@ subdomain itself is added in the Vercel dashboard (Settings → Domains).
 
 ## License
 
-[MIT License](LICENSE) © [Helder Burato Berto](https://helderberto.com)
+[MIT License](./LICENSE) © [Helder Berto](https://github.com/helderberto)
