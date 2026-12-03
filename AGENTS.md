@@ -68,7 +68,7 @@ Vitest, React Testing Library and jsdom, with v8 coverage. `vitest.config.mts` e
 
 - Use the docs bundled with the installed version in `node_modules/next/dist/docs/` as the source of truth, not memory.
 - `output: 'export'`: no server features. Route handlers need `force-static`. Dynamic routes need `generateStaticParams`. Use `npm start`, which serves `out/`, not `next start`.
-- Host rewrites and headers go in `vercel.json`, not `next.config.js`.
+- Host rewrites and headers go in `vercel.json`, not `next.config.mjs`.
 - `next-env.d.ts` is generated and gitignored. Never commit it.
 - Node 24 defines `navigator`, so `typeof navigator` checks run during the build too. Read browser-only values with `useSyncExternalStore` and a fixed server snapshot.
 - Format calendar dates (`YYYY-MM-DD`) with `timeZone: 'UTC'` and read years with `getUTCFullYear()`.
