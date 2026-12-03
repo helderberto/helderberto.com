@@ -102,7 +102,9 @@ function themed(svg) {
   // Mermaid derives this from the surface for contrast text.
   out = out.replace(/#01fffe/gi, 'var(--diagram-text)');
   const leftover = out.match(/#fe00[0-9a-f]{2}|rgba?\(\s*254,\s*0,/gi);
-  if (leftover) throw new Error(`Unmapped theme colors: ${leftover}`);
+  if (leftover) {
+    throw new Error(`Unmapped theme colors: ${leftover}`);
+  }
   return out;
 }
 
