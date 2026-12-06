@@ -186,25 +186,115 @@ Finished work is already merged. The few runs that didn't make it wait on their 
 
 `sandwright mcp` is an MCP server over my runs, so I can ask Claude Code "what failed overnight, and why?", then `retry`, `continue` or `discard` that one run.
 
-## One loop for every project
+## Across all my projects
 
-The same setup serves all my personal projects, and it lives in two files.
+Everything so far happens in one repo. The point of sandwright, for me, is doing it in every repo I have, without setting it up again each time.
 
-My machine config points at agent-skills once:
+The rule that makes this simple: one `sandwright run` works on one repo. Running several projects means running several batches, side by side, from one install.
+
+### What's shared, and what each project owns
+
+Settings live on my machine, for what's mine, or in the repo, for what's the project's.
+
+| What                                                  | Where                              | Applies to          |
+| ----------------------------------------------------- | ---------------------------------- | ------------------- |
+| Sandbox, skills folder, my default limits             | `~/.config/sandwright/config.json` | every project       |
+| The agent's Claude login                              | `~/.config/sandwright/env`         | every project       |
+| My personal rules                                     | `~/AGENTS.md`, `~/.claude/`        | every project       |
+| How to set up, check and limit this repo              | `.sandwright/config.json`          | this project        |
+| This repo's own rules                                 | its `AGENTS.md`                    | this project        |
+| A different login, if this repo needs one             | `.sandwright/.env`, not committed  | this project        |
+| Run records and logs                                  | `~/.local/state/sandwright/`       | all, in one place   |
+
+When two places set the same thing, the closer one wins: a command-line flag beats the project file, which beats my machine file.
+
+My machine file is short, and I wrote it once:
 
 ```json
-{ "skillsDir": "~/code/agent-skills" }
+{
+  "skillsDir": "~/code/agent-skills",
+  "defaults": { "parallel": 2, "budget": "2h" }
+}
 ```
 
-Each project commits a small `.sandwright/config.json` that says how to get it ready inside the sandbox:
+Each project commits its own `.sandwright/config.json`. This blog needs its packages, and checks more than the defaults:
 
 ```json
-{ "setup": ["cp .env.example .env"], "copyToWorktree": ["node_modules"] }
+{
+  "copyToWorktree": ["node_modules"],
+  "checks": ["npm run lint", "npm run typecheck", "npm test"]
+}
 ```
 
-That's all a new project needs. When I improve a skill in agent-skills, every project's agents pick it up on their next run.
+agent-skills is Markdown and shell scripts, with no `package.json`. So it has no default checks, and lists its own:
 
-If you already drive Sandcastle from a `.sandcastle/main.ts` script, most of it maps to that file. The sandwright docs have [a page for that](https://github.com/helderberto/sandwright/blob/main/docs/with-sandcastle.md).
+```json
+{ "checks": ["bash scripts/check.sh"], "defaults": { "parallel": 1 } }
+```
+
+The two projects work differently, and the agent works the same way in both. It loads the same skills and my personal rules, then reads each repo's own `AGENTS.md` from its worktree.
+
+### Adding a project
+
+A new repo takes a few minutes:
+
+1. **`sandwright init`** in the repo creates `.sandwright/` with a config file and an example brief.
+2. **Fill in the config**: what to copy, what to run before the agent starts, which checks prove the work.
+3. **`sandwright doctor`** checks the sandbox, the login, my skills folder and the project, with a fix for each problem.
+4. **`/hb:setup`** from agent-skills creates the `agent-ready` and `hitl` labels in that repo's GitHub.
+5. **Commit `.sandwright/`**, so the setup travels with the repo.
+
+From then on, the repo's backlog is something agents can pick from.
+
+### Running several projects at once
+
+Each batch runs on the repo it's started in, or the one `--repo` names. Before bed, I start one per project that has ready issues:
+
+```bash
+sandwright run --repo ~/code/helderberto.com --issues
+sandwright run --repo ~/code/agent-skills --issues
+```
+
+Each batch has its own slots and its own budget, from its own config. With the files above, that's two agents on the blog and one on agent-skills: three at once, each in its own sandbox.
+
+```mermaid
+flowchart TD
+  accTitle: Two projects, one machine
+  accDescr: My machine config, skills and login are shared. Each project runs its own batch with its own slots and budget, and its agents work in their own sandboxes. Every run writes its record to one shared folder, which the dashboard and sandwright mcp read.
+  mine["my config, skills<br>and login"] --> blog["blog batch:<br>2 slots"]
+  mine --> skills["agent-skills batch:<br>1 slot"]
+  blog --> records[("one folder of<br>run records")]
+  skills --> records
+  records --> watch["dashboard and<br>sandwright mcp"]
+```
+
+The projects never touch each other. Each run's worktree lives inside its own repo, and the sandbox hides every other folder in my home, other repos included. An agent on the blog can't see agent-skills, even while both run.
+
+### One place to watch them all
+
+Every run, from every repo, writes a record to the same folder. So there's one dashboard for all my projects, not one per repo.
+
+It groups runs by batch, shows each run's repo, and searches by repo name. In the morning, one page tells me what landed in the blog and what's stuck in agent-skills.
+
+`sandwright mcp` reads the same records, and can filter by repo. So I can ask Claude Code "which runs in agent-skills need attention?" from any project I have open.
+
+### Safe by default, in any repo
+
+A project file only describes setup. sandwright refuses one that holds a token, a secret-named variable, a mount, a path outside the repo, or a sandbox choice.
+
+That matters across many repos: a repo I clone can't widen what its agents reach. Only my machine config decides the sandbox and the skills.
+
+The flip side is the login. The token in my machine file reaches every run in every project, so I keep it to the Claude login and nothing else.
+
+### One fix, every project
+
+Improving the setup is one change in one place:
+
+- **A better skill** is a commit to agent-skills. Every project's next run loads it, since they all mount the same folder.
+- **A new personal rule** goes in `~/AGENTS.md`, and reaches every sandbox.
+- **A project quirk**, such as a setup command, stays in that project's `.sandwright/config.json`.
+
+If you already drive Sandcastle from a `.sandcastle/main.ts` script, most of it maps to that last file. The sandwright docs have [a page for that](https://github.com/helderberto/sandwright/blob/main/docs/with-sandcastle.md).
 
 ## Know the limits
 
