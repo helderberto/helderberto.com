@@ -16,9 +16,36 @@ With Claude Code in my terminal, I spent the day approving things. Run this comm
 
 The agent could work for hours. It kept waiting for me instead. With one terminal per project, I was a full-time doorman for several agents at once.
 
-Turning the prompts off on my own machine wasn't the answer. An agent that can run anything can also read `~/.ssh`, push to `main`, or touch every repo I have.
+What I wanted was a way to work on my projects that was both automated and safe. Every option I tried gave me one of the two.
 
-What I wanted was to steer: write down the work, walk away, and come back to finished branches.
+### Why auto-accept wasn't enough
+
+My first try was the middle ground. I auto-accepted file edits, and allowlisted the commands I trusted, such as `npm test` and `git commit`.
+
+It cut the prompts. It didn't end them. Any command outside the list still stopped and asked: a new script, a package install, a `git` subcommand I hadn't thought of.
+
+Those are the moments when the agent is doing real work. Left alone overnight, one prompt at 2am meant the run sat waiting until I woke up.
+
+The allowlist wasn't as safe as it looked, either. Approving `npm test` approves whatever the `test` script runs, and the agent can edit that script.
+
+Rules inside the agent are a promise, not a wall. A rule that denies `git push` can be sidestepped by a shell script that pushes.
+
+### Automated, or safe
+
+On my own machine, every option traded one for the other:
+
+| Approach                       | Runs alone?               | Safe?                                       |
+| ------------------------------ | ------------------------- | ------------------------------------------- |
+| Approve every prompt           | no                        | yes, while I watch                          |
+| Auto-accept and an allowlist   | mostly, until a new ask   | partly: allowed commands run edited scripts |
+| Skip all prompts on my machine | yes                       | no                                          |
+| Skip all prompts in a sandbox  | yes                       | yes, inside the walls                       |
+
+Skipping the prompts on my machine wasn't an option. An agent that can run anything can also read `~/.ssh`, push to `main`, or touch every repo I have.
+
+The last row is the one I wanted. Instead of trusting the agent, trust the walls around it: let it run anything, somewhere it can't reach anything that matters.
+
+With that in place, I could steer: write down the work, walk away, and come back to finished branches.
 
 ## Three layers, three jobs
 
@@ -47,9 +74,7 @@ flowchart TB
   check -- yes, merged --> me
 ```
 
-The safety comes from Sandcastle. The way of working comes from agent-skills. sandwright only decides what runs, when, and with which config.
-
-That's where the name comes from. A _wright_ is a maker, like a shipwright or a playwright. A sandwright builds in sand: the sand is Sandcastle, and the builders are the agents.
+The name comes from Sandcastle, too. A _wright_ is a maker, like a shipwright or a playwright. A sandwright builds in sand: the sand is Sandcastle, and the builders are the agents.
 
 ## From an idea to merged code, step by step
 
@@ -90,7 +115,7 @@ For dark mode, the backlog ends up like this:
 
 ### Step 3: sandwright picks the ready tasks
 
-Before bed, I run one command in the project:
+Before bed, I run one command in the project. Everything one run of this command starts is called a batch:
 
 ```bash
 sandwright run --issues --parallel 3 --budget 2h
@@ -117,17 +142,17 @@ So from the backlog above, it queues #42, #43 and #45, lowest number first. #44 
 
 ### Step 4: Each task gets its own sandbox
 
-Every queued issue becomes a run. A run gets its own:
+Every queued issue becomes a run, and each run gets:
 
-- **A git worktree**: a separate checkout of the repo, so two agents never touch the same files
-- **A branch**, named after the issue, such as `sandwright/42-theme-toggle-20261206-2210`
-- **A Sandcastle sandbox** around a fresh Claude Code process, with an empty context window
+- **Its own git worktree**: a separate checkout of the repo, so two agents never touch the same files
+- **Its own branch**, named after the issue, such as `sandwright/42-theme-toggle-20261206-2210`
+- **Its own Sandcastle sandbox** around a fresh Claude Code process, with an empty context window
 
 My skills folder is mounted read-only inside the sandbox, so the agent follows the same rules I follow in my terminal. The prompt holds the issue, its parent spec, and the spec's comments.
 
 ### Step 5: Runs work in parallel
 
-`--parallel 3` means three slots. sandwright fills them from the queue, and as soon as one run ends, the next queued task takes its slot. On a night with five ready issues, it looks like this:
+`--parallel 3` means three slots. sandwright fills them from the queue, and as soon as one run ends, the next queued task takes its slot. On a busier night, with five ready issues, it looks like this:
 
 ```text
 slot 1  #42 ██████ done      #47 ████████ done
@@ -174,7 +199,7 @@ Merging #42 closes it, which unblocks #44. The next `sandwright run` picks #44 u
 
 ### Step 8: I review in the morning
 
-sandwright prints a summary, and its dashboard shows the same on my phone:
+The terminal where I started the batch ends with a summary:
 
 ```text
 done        #42  sandwright/42-theme-toggle-20261206-2210           3 commits  merged
@@ -183,6 +208,19 @@ incomplete  #43  sandwright/43-use-system-preference-20261206-2210  1 commit, ch
 ```
 
 Finished work is already merged. The few runs that didn't make it wait on their branch.
+
+I rarely read that summary in the terminal, though. sandwright also serves a dashboard on my machine:
+
+```bash
+sandwright dashboard        # http://localhost:4477
+sandwright dashboard --lan  # also on my Wi-Fi, for my phone or tablet
+```
+
+It shows every run, live: its status, branch, commits, pull request and log. It can notify me when a run needs attention.
+
+With `--lan`, it prints a link with a fresh token that works on any device on the same Wi-Fi. So I check the night's work from my phone over breakfast, or keep it open on a tablet while a batch runs.
+
+The dashboard only reads: nobody can start, stop or merge a run from it. Anyone on the network with the link can still see run names and logs, so I use `--lan` only at home, and never share the link.
 
 `sandwright mcp` is an MCP server over my runs, so I can ask Claude Code "what failed overnight, and why?", then `retry`, `continue` or `discard` that one run.
 
@@ -272,7 +310,7 @@ The projects never touch each other. Each run's worktree lives inside its own re
 
 ### One place to watch them all
 
-Every run, from every repo, writes a record to the same folder. So there's one dashboard for all my projects, not one per repo.
+Every run, from every repo, writes a record to the same folder. So the dashboard from Step 8 covers all my projects, not one repo.
 
 It groups runs by batch, shows each run's repo, and searches by repo name. In the morning, one page tells me what landed in the blog and what's stuck in agent-skills.
 
@@ -314,7 +352,7 @@ These are the next steps toward it:
 
 1. **A reviewer before every merge.** A second agent reads each run's diff, like `/hb:review` does for me, and sends it back when something is off. Checks catch broken code. A reviewer catches code that works but shouldn't merge.
 2. **Agents that can ask me.** Today an agent can't ask questions, so it makes the call and lists its open questions at the end. I want it to ask me mid-run, from my phone, and to take a note from me without stopping.
-3. **A continuous mode.** Instead of one batch a night, sandwright keeps picking up newly ready issues within a daily budget. Merging each run as it finishes means new runs start from merged work, so a chain like #42 then #44 moves on its own.
+3. **A continuous mode.** Instead of one batch a night, sandwright keeps picking up newly ready issues within a daily budget. Merging each run as it finishes means new runs start from merged work, so #44 follows #42 on its own.
 4. **Acting from my coding agent.** `sandwright mcp` is read-only today. Next, Claude Code or Codex can stop or retry a run for me, behind a confirmation.
 5. **More agents and sandboxes.** Claude Code is the only agent today, and Seatbelt and Bubblewrap the only sandboxes. Each new one is an adapter: other coding agents, and Sandcastle's Docker and cloud providers.
 
