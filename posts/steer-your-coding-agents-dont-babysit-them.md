@@ -1,5 +1,5 @@
 ---
-title: 'Orchestrating Coding Agents Across My Personal Projects'
+title: "Steer Your Coding Agents, Don't Babysit Them"
 date: '2026-12-06'
 excerpt: 'I was the doorman for my coding agents. Now I steer: I label issues agent-ready in the evening, agents work through them in parallel sandboxes overnight, and I review in the morning.'
 ---
