@@ -4,11 +4,13 @@ date: '2026-12-06'
 excerpt: 'I was the doorman for my coding agents. Now I steer: I label issues agent-ready in the evening, agents work through them in parallel sandboxes overnight, and I review in the morning.'
 ---
 
-I have more personal projects than evenings: this blog, [agent-skills](https://github.com/helderberto/agent-skills), and a few tools on the side. Coding agents should make that gap smaller. For a while, they didn't.
+In the evening, I label a few GitHub issues `agent-ready` across my personal projects. By morning, most of them are merged: written, tested and checked by coding agents that never asked me a thing.
 
-So I stopped watching them and started steering them. I decide what gets built, and I review what comes back. The agents do the work in between, without asking me for anything.
+Getting there changed my job. I stopped approving what my agents do, and started steering them. I decide what gets built, and I review what comes back.
 
-The loop that makes this work is [sandwright](https://github.com/helderberto/sandwright), a small tool I built to orchestrate agents across my projects.
+The loop behind it is [sandwright](https://github.com/helderberto/sandwright), a tool I built to orchestrate agents across my projects.
+
+This post covers why auto-accept wasn't enough, how sandwright, Sandcastle and my agent-skills fit together, one night of work step by step, and how it scales to every project I have.
 
 ## I was the doorman
 
