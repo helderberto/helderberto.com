@@ -50,7 +50,3 @@ Before that, I founded and ran a software company as CTO. Today I also interview
 **Tooling:** Git, Docker, npm workspaces, pnpm, GitHub Actions, Buildkite
 
 **AI:** Claude Code, Cursor, GitHub Copilot, spec-driven development
-
-## Let's Connect
-
-Find me on [LinkedIn](https://www.linkedin.com/in/helderberto/), [GitHub](https://github.com/helderberto), or reach out via [email](mailto:hello@helderberto.com).

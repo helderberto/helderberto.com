@@ -1,4 +1,5 @@
-import { getAboutContent } from '@/features/about';
+import { getAboutContent, getAboutFacts, releases } from '@/features/about';
+import { getAllPosts } from '@/features/posts';
 import { AboutView } from '@/views/about-view';
 import type { Metadata } from 'next';
 
@@ -10,6 +11,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function AboutPage() {
-  return <AboutView {...getAboutContent()} />;
+export default async function AboutPage() {
+  const { body } = getAboutContent();
+  const posts = await getAllPosts();
+
+  return <AboutView body={body} facts={getAboutFacts(posts)} releases={releases} />;
 }
