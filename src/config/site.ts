@@ -14,6 +14,8 @@ export const siteConfig = {
     name: 'Helder Burato Berto',
     email: 'hello@helderberto.com',
     role: 'Software Engineer',
+    tagline:
+      'I build with React, TypeScript, Node.js and coding agents, and write about my AI-assisted workflow, the skills I use with them, and the tools I build.',
   },
   social: {
     github: 'https://github.com/helderberto',

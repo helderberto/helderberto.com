@@ -1,3 +1,4 @@
+import { siteConfig } from '@/config/site';
 import { render, screen } from '@/lib/testing-library';
 import { describe, expect, it } from 'vitest';
 import { HomeView } from './home-view';
@@ -9,6 +10,12 @@ describe('HomeView', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Helder Burato Berto' }),
     ).toBeInTheDocument();
+  });
+
+  it('describes what the author builds and writes about', () => {
+    render(<HomeView posts={[]} />);
+
+    expect(screen.getByText(siteConfig.author.tagline)).toBeInTheDocument();
   });
 
   it('links to social profiles in a new tab', () => {
