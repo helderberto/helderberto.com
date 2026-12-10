@@ -1,6 +1,6 @@
-import { act, render, screen } from '@/lib/testing-library';
+import { act, render, screen, userEvent } from '@/lib/testing-library';
 import { describe, expect, it, vi } from 'vitest';
-import { TableOfContents } from './table-of-contents';
+import { TOC_LABEL, TableOfContents } from './table-of-contents';
 
 const headings = [
   { id: 'one', text: 'One' },
@@ -45,6 +45,46 @@ describe('TableOfContents', () => {
     );
     expect(screen.getByRole('link', { name: 'One' })).not.toHaveAttribute('aria-current');
     target.remove();
+  });
+
+  describe('disclosure', () => {
+    const stubWide = (matches: boolean) =>
+      vi.stubGlobal('matchMedia', () => ({
+        matches,
+        addEventListener() {},
+        removeEventListener() {},
+      }));
+
+    it('collapses behind its label on narrow screens and opens on demand', async () => {
+      stubWide(false);
+      const user = userEvent.setup();
+      render(<TableOfContents headings={headings} />);
+
+      const disclosure = screen.getByRole('group');
+      expect(disclosure).not.toHaveAttribute('open');
+
+      await user.click(screen.getByText(TOC_LABEL));
+      expect(disclosure).toHaveAttribute('open');
+    });
+
+    it('closes after choosing a section on narrow screens', async () => {
+      stubWide(false);
+      const user = userEvent.setup();
+      render(<TableOfContents headings={headings} />);
+      await user.click(screen.getByText(TOC_LABEL));
+
+      await user.click(screen.getByRole('link', { name: 'Two' }));
+
+      expect(screen.getByRole('group')).not.toHaveAttribute('open');
+    });
+
+    it('stays open as a sidebar on wide screens', () => {
+      stubWide(true);
+      render(<TableOfContents headings={headings} />);
+
+      expect(screen.getByRole('group')).toHaveAttribute('open');
+      expect(screen.getByText(TOC_LABEL)).toHaveAttribute('tabindex', '-1');
+    });
   });
 
   it('renders nothing below four headings', () => {

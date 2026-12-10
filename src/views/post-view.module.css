@@ -1,20 +1,31 @@
 .body {
-  display: flex;
-  flex-wrap: wrap;
   border-bottom: var(--hairline);
 }
 
-.body > nav {
-  flex: 1 1 12.5rem;
-}
-
 .article {
-  flex: 999 1 35rem;
   min-width: 0;
   max-width: var(--measure);
-  padding: var(--space-7) var(--space-gutter) var(--space-section);
+  padding: var(--space-7) var(--gutter) var(--space-section);
   font-size: var(--text-lg);
   line-height: var(--leading-article);
+}
+
+.body > nav + .article {
+  padding-top: var(--space-6);
+}
+
+@media (min-width: 64rem) {
+  .body:has(> nav) {
+    display: grid;
+    grid-template-columns: minmax(11rem, 15rem) minmax(0, var(--measure));
+    column-gap: clamp(2.5rem, 1rem + 3vw, 4.5rem);
+    align-items: start;
+    padding: var(--space-7) var(--gutter) 0;
+  }
+
+  .body > nav + .article {
+    padding: 0 0 var(--space-section);
+  }
 }
 
 .markdownContent,

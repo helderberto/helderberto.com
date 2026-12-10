@@ -1,17 +1,43 @@
 .toc {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-  align-self: flex-start;
-  padding: var(--space-7) clamp(1.25rem, 1rem + 1.2vw, 2rem);
+  padding: var(--space-6) var(--gutter) 0;
+}
+
+.disclosure {
+  border: var(--hairline);
+  border-radius: var(--radius-md);
 }
 
 .label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap);
+  padding: 0 var(--space-4);
+  list-style: none;
+  cursor: pointer;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--subtle);
+}
+
+.label::-webkit-details-marker {
+  display: none;
+}
+
+.label::after {
+  content: '+';
+  font-size: var(--text-sm);
+}
+
+.disclosure[open] > .label::after {
+  content: '−';
+}
+
+.track {
+  position: relative;
+  margin: 0 var(--space-4) var(--space-4);
 }
 
 .list {
@@ -37,10 +63,6 @@
 
 .link[aria-current='location'] {
   color: var(--text);
-}
-
-.track {
-  position: relative;
 }
 
 .marker {
@@ -69,5 +91,30 @@
   .toc {
     position: sticky;
     top: 5rem;
+    padding: 0;
+  }
+
+  .disclosure {
+    border: none;
+  }
+
+  /* Shown before hydration too, so the sidebar never pops in. */
+  .disclosure::details-content {
+    content-visibility: visible;
+  }
+
+  .label {
+    min-height: 0;
+    padding: 0 0 0.625rem;
+    cursor: default;
+  }
+
+  .disclosure > .label::after,
+  .disclosure[open] > .label::after {
+    content: none;
+  }
+
+  .track {
+    margin: 0;
   }
 }
