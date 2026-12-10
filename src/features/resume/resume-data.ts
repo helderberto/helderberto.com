@@ -3,7 +3,7 @@ import { experience } from './resume-experience';
 
 export const resume = {
   name: 'Helder Burato Berto',
-  headline: 'Senior Software Engineer, Frontend',
+  headline: 'Senior Software Engineer | React · TypeScript · Frontend Architecture',
   location: 'Braga, Portugal',
   phone: '+351 910 160 926',
   email: 'hello@helderberto.com',

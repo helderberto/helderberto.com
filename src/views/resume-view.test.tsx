@@ -15,6 +15,12 @@ describe('ResumeView', () => {
     ).toBeInTheDocument();
   });
 
+  it('shows the headline', () => {
+    render(<ResumeView />);
+
+    expect(screen.getByText(resumeData.resume.headline)).toBeInTheDocument();
+  });
+
   it('links to email and profiles', () => {
     render(<ResumeView />);
 
