@@ -1,5 +1,6 @@
 .explorer {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 }
 
@@ -25,8 +26,15 @@
   transform: translateY(-0.1875rem);
 }
 
+.scroller {
+  overflow-x: auto;
+  padding: 0.25rem;
+  margin: -0.25rem;
+}
+
 .track {
   position: relative;
+  min-width: 46rem;
 }
 
 .line {
@@ -65,14 +73,10 @@
 .rail {
   display: flex;
   gap: var(--space-1);
-  overflow-x: auto;
-  padding: 0.25rem;
-  margin: -0.25rem;
 }
 
 .tab {
   flex: 1 1 0;
-  min-width: 5.75rem;
   display: flex;
   flex-direction: column;
   align-items: center;

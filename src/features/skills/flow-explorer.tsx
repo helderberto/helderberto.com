@@ -110,31 +110,33 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
           <span aria-hidden="true">→</span>
         </button>
       </div>
-      <div className={styles.track}>
-        <div className={styles.line} aria-hidden="true">
-          <div className={styles.pulse} />
-        </div>
-        <div role="tablist" aria-label="Main flow" className={styles.rail}>
-          {steps.map((step, index) => (
-            <button
-              key={step.name}
-              ref={(node) => {
-                tabsRef.current[index] = node;
-              }}
-              type="button"
-              role="tab"
-              id={flowTabId(step.name)}
-              aria-selected={index === selected}
-              aria-controls={panelId(step.name)}
-              tabIndex={index === selected ? 0 : -1}
-              className={styles.tab}
-              onClick={() => select(index)}
-              onKeyDown={onKeyDown}
-            >
-              <span className={styles.dot} aria-hidden="true" data-done={index < selected} />
-              <span className={styles.name}>{step.name}</span>
-            </button>
-          ))}
+      <div className={styles.scroller}>
+        <div className={styles.track}>
+          <div className={styles.line} aria-hidden="true">
+            <div className={styles.pulse} />
+          </div>
+          <div role="tablist" aria-label="Main flow" className={styles.rail}>
+            {steps.map((step, index) => (
+              <button
+                key={step.name}
+                ref={(node) => {
+                  tabsRef.current[index] = node;
+                }}
+                type="button"
+                role="tab"
+                id={flowTabId(step.name)}
+                aria-selected={index === selected}
+                aria-controls={panelId(step.name)}
+                tabIndex={index === selected ? 0 : -1}
+                className={styles.tab}
+                onClick={() => select(index)}
+                onKeyDown={onKeyDown}
+              >
+                <span className={styles.dot} aria-hidden="true" data-done={index < selected} />
+                <span className={styles.name}>{step.name}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
       <div className={styles.panels}>
