@@ -1,27 +1,26 @@
+import { NAV_LINKS } from '@/components/nav-links';
 import { siteConfig } from '@/config/site';
-import {
-  Copy,
-  FileText,
-  Github,
-  Home,
-  Linkedin,
-  Monitor,
-  Moon,
-  Rss,
-  Sun,
-  Terminal,
-  User,
-  Wrench,
-} from '@/lib/lucide-react';
-import type { LucideIcon } from '@/lib/lucide-react';
+import { THEME_LABELS, THEME_OPTIONS, type ThemeOption } from '@/features/theme';
+import type { IconName } from '@/components/icon-shapes';
 import type { Post } from '@/types/post';
 import type { SkillLink } from '@/types/skills';
+
+export const PALETTE_GROUPS = {
+  recentPosts: 'Recent posts',
+  posts: 'Posts',
+  pages: 'Pages',
+  skills: 'Skills',
+  actions: 'Actions',
+} as const;
+
+export const RECENT_POSTS_COUNT = 3;
 
 export interface PaletteItem {
   id: string;
   group: string;
   label: string;
-  icon: LucideIcon;
+  icon: IconName;
+  meta?: string;
   run: () => void;
 }
 
@@ -29,116 +28,118 @@ interface PaletteItemsOptions {
   posts: Post[];
   skills: SkillLink[];
   query: string;
+  theme: ThemeOption;
   navigate: (href: string) => void;
-  setTheme: (theme: string) => void;
+  setTheme: (theme: ThemeOption) => void;
 }
 
-/** Every command, or only those whose label contains the query. */
+interface PageLink {
+  label: string;
+  icon: IconName;
+  href: string;
+}
+
+const NAV_ICONS: Record<string, IconName> = {
+  '/posts': 'posts',
+  '/projects': 'projects',
+  '/skills': 'skills',
+  '/about': 'about',
+};
+
+const formatMeta = (date: string) =>
+  new Date(date).toLocaleDateString('en-US', { day: '2-digit', month: 'short', timeZone: 'UTC' });
+
+const nextTheme = (theme: ThemeOption) =>
+  THEME_OPTIONS[(THEME_OPTIONS.indexOf(theme) + 1) % THEME_OPTIONS.length] ?? THEME_OPTIONS[0];
+
+/** Recent posts and every command, or only those whose label contains the query. */
 export function getPaletteItems({
   posts,
   skills,
   query,
+  theme,
   navigate,
   setTheme,
 }: PaletteItemsOptions): PaletteItem[] {
-  const navigation: PaletteItem[] = [
+  const normalized = query.trim().toLowerCase();
+  const toPostItem =
+    (group: string) =>
+    (post: Post): PaletteItem => ({
+      id: `post-${post.slug}`,
+      group,
+      label: post.title,
+      icon: 'posts',
+      meta: formatMeta(post.date),
+      run: () => navigate(`/posts/${post.slug}`),
+    });
+  const page = ({ label, icon, href }: PageLink): PaletteItem => ({
+    id: `page-${label.toLowerCase()}`,
+    group: PALETTE_GROUPS.pages,
+    label,
+    icon,
+    run: () => navigate(href),
+  });
+  const pages: PaletteItem[] = [
+    page({ label: 'Home', icon: 'home', href: '/' }),
+    ...NAV_LINKS.map(({ label, href }) => page({ label, icon: NAV_ICONS[href] ?? 'home', href })),
     {
-      id: 'nav-home',
-      group: 'Navigation',
-      label: 'Home',
-      icon: Home,
-      run: () => navigate('/'),
-    },
-    {
-      id: 'nav-about',
-      group: 'Navigation',
-      label: 'About',
-      icon: User,
-      run: () => navigate('/about'),
-    },
-    {
-      id: 'nav-skills',
-      group: 'Navigation',
-      label: 'Skills',
-      icon: Wrench,
-      run: () => navigate('/skills'),
+      id: 'page-resume',
+      group: PALETTE_GROUPS.pages,
+      label: 'Resume',
+      icon: 'resume',
+      run: () => window.location.assign(siteConfig.resumeUrl),
     },
   ];
-  const postItems: PaletteItem[] = posts.map((post) => ({
-    id: `post-${post.slug}`,
-    group: 'Posts',
-    label: post.title,
-    icon: FileText,
-    run: () => navigate(`/posts/${post.slug}`),
-  }));
   const skillItems: PaletteItem[] = skills.map((skill) => ({
     id: `skill-${skill.name}`,
-    group: 'Skills',
+    group: PALETTE_GROUPS.skills,
     label: skill.command ?? skill.name,
-    icon: Terminal,
+    icon: 'terminal',
     run: () => navigate(skill.href),
   }));
+  const next = nextTheme(theme);
   const actions: PaletteItem[] = [
     {
-      id: 'action-theme-light',
-      group: 'Actions',
-      label: 'Theme: Light',
-      icon: Sun,
-      run: () => setTheme('light'),
+      id: 'action-theme',
+      group: PALETTE_GROUPS.actions,
+      label: `Switch theme to ${THEME_LABELS[next]}`,
+      icon: 'theme',
+      run: () => setTheme(next),
     },
     {
-      id: 'action-theme-dark',
-      group: 'Actions',
-      label: 'Theme: Dark',
-      icon: Moon,
-      run: () => setTheme('dark'),
-    },
-    {
-      id: 'action-theme-system',
-      group: 'Actions',
-      label: 'Theme: System',
-      icon: Monitor,
-      run: () => setTheme('system'),
-    },
-    {
-      id: 'action-copy',
-      group: 'Actions',
-      label: 'Copy page URL',
-      icon: Copy,
+      id: 'action-copy-email',
+      group: PALETTE_GROUPS.actions,
+      label: 'Copy email address',
+      icon: 'copy',
       run: () => {
-        navigator.clipboard.writeText(window.location.href).catch(() => {});
+        navigator.clipboard.writeText(siteConfig.author.email).catch(() => {});
       },
     },
-  ];
-  const connect: PaletteItem[] = [
     {
-      id: 'connect-github',
-      group: 'Connect',
-      label: 'GitHub',
-      icon: Github,
+      id: 'action-github',
+      group: PALETTE_GROUPS.actions,
+      label: 'Open GitHub',
+      icon: 'external',
       run: () => window.open(siteConfig.social.github, '_blank', 'noopener'),
-    },
-    {
-      id: 'connect-linkedin',
-      group: 'Connect',
-      label: 'LinkedIn',
-      icon: Linkedin,
-      run: () => window.open(siteConfig.social.linkedin, '_blank', 'noopener'),
-    },
-    {
-      id: 'connect-rss',
-      group: 'Connect',
-      label: 'RSS feed',
-      icon: Rss,
-      run: () => window.open('/feed.xml', '_blank', 'noopener'),
     },
   ];
 
-  const normalized = query.trim().toLowerCase();
   if (!normalized) {
-    return [...navigation, ...postItems.slice(0, 5), ...actions, ...connect];
+    return [
+      ...posts.slice(0, RECENT_POSTS_COUNT).map(toPostItem(PALETTE_GROUPS.recentPosts)),
+      ...pages,
+      ...actions,
+    ];
   }
-  return [...navigation, ...postItems, ...skillItems, ...actions, ...connect].filter((item) =>
-    item.label.toLowerCase().includes(normalized),
-  );
+  const matches = (list: PaletteItem[]) =>
+    list.filter((item) => item.label.toLowerCase().includes(normalized));
+  const matchedPosts = matches(posts.map(toPostItem(PALETTE_GROUPS.posts)));
+  const matchedPages = matches(pages);
+  const pageLeads = matchedPages.some((item) => item.label.toLowerCase().startsWith(normalized));
+  return [
+    ...(pageLeads ? matchedPages : matchedPosts),
+    ...(pageLeads ? matchedPosts : matchedPages),
+    ...matches(skillItems),
+    ...matches(actions),
+  ];
 }

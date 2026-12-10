@@ -5,14 +5,25 @@ export interface InstallOption {
   guide?: string;
 }
 
+export const ANY_AGENT = 'Any Agent';
+
+export const HERO_AGENTS = [
+  'Claude Code',
+  'Codex',
+  'Gemini CLI',
+  'Grok',
+  'VS Code',
+  ANY_AGENT,
+] as const;
+
 const docs = 'https://github.com/helderberto/agent-skills/blob/main/docs';
 
-// Copied as is from the agent-skills README.
+// Copied as is from the agent-skills README, except Grok and VS Code: those come from the skills CLI docs.
 export const installOptions: InstallOption[] = [
   {
-    agent: 'Any agent, skills CLI',
+    agent: ANY_AGENT,
     commands: ['npx skills add helderberto/agent-skills'],
-    note: 'Installs into 70+ agents. Skills only, no subagents.',
+    note: 'Uses the skills CLI. Installs into 70+ agents. Skills only, no subagents.',
   },
   {
     agent: 'Claude Code',
@@ -55,6 +66,17 @@ export const installOptions: InstallOption[] = [
       'copilot plugin install hb@helderberto-skills',
     ],
     guide: `${docs}/copilot-setup.md`,
+  },
+  {
+    agent: 'Grok',
+    commands: ['npx skills add helderberto/agent-skills -a grok'],
+    note: 'Uses the skills CLI and installs into `.grok/skills/`. Skills only, no subagents.',
+  },
+  {
+    agent: 'VS Code',
+    commands: ['npx skills add helderberto/agent-skills -a github-copilot'],
+    note: 'Uses the skills CLI and installs into `.agents/skills/`, a project folder VS Code lists for skills.',
+    guide: 'https://code.visualstudio.com/docs/agents/reference/agent-skills-reference',
   },
   {
     agent: 'OpenCode',

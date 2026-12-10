@@ -1,9 +1,7 @@
-import { PageTransition } from '@/components';
-import { siteConfig } from '@/config/site';
-import { SearchPosts } from '@/features/posts';
-import { Github, Linkedin } from '@/lib/lucide-react';
+import { PageFrame, PageTransition } from '@/components';
+import { CareerGraph, FeatureCells, FeaturedSandwright, Hero } from '@/features/home';
+import { WritingList } from '@/features/posts';
 import type { Post } from '@/types/post';
-import styles from './home-view.module.css';
 
 interface HomeViewProps {
   posts: Post[];
@@ -12,35 +10,13 @@ interface HomeViewProps {
 export function HomeView({ posts }: HomeViewProps) {
   return (
     <PageTransition>
-      <section className={styles.hero}>
-        <h1 className={styles.heroTitle}>Helder Burato Berto</h1>
-        <p className={styles.heroRole}>{siteConfig.author.role}</p>
-        <p className={styles.heroTagline}>{siteConfig.author.tagline}</p>
-        <div className={styles.heroSocial}>
-          <a
-            href={siteConfig.social.github}
-            className={styles.socialLink}
-            aria-label="GitHub"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Github className={styles.socialIcon} aria-hidden="true" />
-          </a>
-          <a
-            href={siteConfig.social.linkedin}
-            className={styles.socialLink}
-            aria-label="LinkedIn"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Linkedin className={styles.socialIcon} aria-hidden="true" />
-          </a>
-        </div>
-      </section>
-
-      <section aria-label="Blog Posts">
-        <SearchPosts initialPosts={posts} />
-      </section>
+      <PageFrame corners>
+        <Hero latestPost={posts[0]} />
+        <FeatureCells />
+        <FeaturedSandwright />
+        <CareerGraph />
+        <WritingList posts={posts} />
+      </PageFrame>
     </PageTransition>
   );
 }

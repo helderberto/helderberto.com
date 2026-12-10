@@ -1,49 +1,47 @@
-import { siteConfig } from '@/config/site';
+import { CAREER_TITLE, FEATURES, HERO_HEADLINE, SANDWRIGHT } from '@/features/home';
 import { render, screen } from '@/lib/testing-library';
 import { describe, expect, it } from 'vitest';
 import { HomeView } from './home-view';
 
+const posts = [
+  { slug: 'newer', title: 'Newer Post', date: '2024-02-01', excerpt: '' },
+  { slug: 'hello', title: 'Hello World', date: '2024-01-01', excerpt: '' },
+];
+
 describe('HomeView', () => {
-  it('introduces the author', () => {
+  it('leads with the headline', () => {
     render(<HomeView posts={[]} />);
 
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Helder Burato Berto' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: HERO_HEADLINE })).toBeInTheDocument();
   });
 
-  it('describes what the author builds and writes about', () => {
+  it('shows the feature cells', () => {
     render(<HomeView posts={[]} />);
 
-    expect(screen.getByText(siteConfig.author.tagline)).toBeInTheDocument();
+    for (const { title } of FEATURES) {
+      expect(screen.getByRole('heading', { level: 2, name: title })).toBeInTheDocument();
+    }
   });
 
-  it('links to social profiles in a new tab', () => {
+  it('shows the career graph and featured sandwright', () => {
     render(<HomeView posts={[]} />);
 
-    const github = screen.getByRole('link', { name: 'GitHub' });
-    expect(github).toHaveAttribute('href', 'https://github.com/helderberto');
-    expect(github).toHaveAttribute('target', '_blank');
-    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+    expect(screen.getByRole('heading', { level: 2, name: CAREER_TITLE })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: SANDWRIGHT.title })).toBeInTheDocument();
+  });
+
+  it('announces the newest post in the hero', () => {
+    render(<HomeView posts={posts} />);
+
+    expect(screen.getByRole('link', { name: /new post: newer post/i })).toHaveAttribute(
       'href',
-      'https://www.linkedin.com/in/helderberto/',
+      '/posts/newer',
     );
   });
 
   it('lists posts', () => {
-    render(
-      <HomeView
-        posts={[
-          {
-            slug: 'hello',
-            title: 'Hello World',
-            date: '2024-01-01',
-            excerpt: '',
-          },
-        ]}
-      />,
-    );
+    render(<HomeView posts={posts} />);
 
-    expect(screen.getByRole('region', { name: 'Blog Posts' })).toHaveTextContent('Hello World');
+    expect(screen.getByRole('region', { name: 'Writing' })).toHaveTextContent('Hello World');
   });
 });

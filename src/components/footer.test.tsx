@@ -1,33 +1,78 @@
 import { render, screen, within } from '@/lib/testing-library';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Footer } from './footer';
+import { siteConfig } from '@/config/site';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { Footer, FOOTER_NOW } from './footer';
+import { NAV_LINKS } from './header';
 
 describe('Footer', () => {
-  afterEach(() => {
-    vi.useRealTimers();
+  it('is the page footer landmark', () => {
+    render(<Footer />);
+    expect(screen.getByRole('contentinfo')).toBeInTheDocument();
   });
 
-  it('shows the current year in the copyright', () => {
-    vi.useFakeTimers({ now: new Date('2031-06-01T00:00:00Z') });
+  it('links the wordmark home', () => {
     render(<Footer />);
-    expect(screen.getByText('© 2031 Helder Burato Berto')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'helderberto' })).toHaveAttribute('href', '/');
   });
 
-  it('links to site pages', () => {
+  it('says what is going on now', () => {
     render(<Footer />);
-    const nav = within(screen.getByRole('navigation', { name: 'Footer navigation' }));
-    expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
-    expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
-    expect(nav.getByRole('link', { name: 'Resume' })).toBeInTheDocument();
+    expect(screen.getByText(FOOTER_NOW)).toBeInTheDocument();
   });
 
-  it('opens social profiles in a new tab', () => {
+  it('hides the corner marks and top edge from assistive tech', () => {
     render(<Footer />);
-    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+    const decorations = screen.getByRole('contentinfo').querySelectorAll('[aria-hidden="true"]');
+    const plusMarks = Array.from(decorations).filter((node) => node.textContent === '+');
+    expect(plusMarks).toHaveLength(2);
+    expect(decorations.length).toBeGreaterThanOrEqual(6);
+  });
+
+  it('fills the logo hollow node with the surface behind it', () => {
+    const css = readFileSync(join(__dirname, 'footer.module.css'), 'utf8');
+    expect(css).toContain('--logo-hollow: var(--surface)');
+  });
+
+  it('lists the header links and the resume in the Site nav', () => {
+    render(<Footer />);
+    const site = within(screen.getByRole('navigation', { name: 'Site' }));
+    for (const { href, label } of NAV_LINKS) {
+      expect(site.getByRole('link', { name: label })).toHaveAttribute('href', href);
+    }
+    expect(site.getByRole('link', { name: 'Resume' })).toHaveAttribute(
       'href',
-      'https://github.com/helderberto',
+      siteConfig.resumeUrl,
     );
-    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('target', '_blank');
-    expect(screen.getByRole('link', { name: 'RSS feed' })).toHaveAttribute('href', '/feed.xml');
+  });
+
+  it('opens social profiles in a new tab under Elsewhere', () => {
+    render(<Footer />);
+    const elsewhere = within(screen.getByRole('navigation', { name: 'Elsewhere' }));
+    expect(elsewhere.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
+      'href',
+      siteConfig.social.github,
+    );
+    expect(elsewhere.getByRole('link', { name: 'GitHub' })).toHaveAttribute('target', '_blank');
+    expect(elsewhere.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+      'href',
+      siteConfig.social.linkedin,
+    );
+    expect(elsewhere.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('target', '_blank');
+    expect(elsewhere.getByRole('link', { name: 'RSS' })).toHaveAttribute('href', '/feed.xml');
+  });
+
+  it('offers the search button', () => {
+    render(<Footer />);
+    expect(screen.getByRole('button', { name: /search everything/i })).toBeInTheDocument();
+  });
+
+  it('links the email address', () => {
+    render(<Footer />);
+    expect(screen.getByRole('link', { name: siteConfig.author.email })).toHaveAttribute(
+      'href',
+      `mailto:${siteConfig.author.email}`,
+    );
   });
 });

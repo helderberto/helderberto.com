@@ -1,7 +1,13 @@
+import { fontVariableClassNames } from '@/config/fonts';
 import * as posts from '@/features/posts';
 import { render, screen, userEvent } from '@/lib/testing-library';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import RootLayout, { metadata, viewport } from './layout';
+
+vi.mock('next/font/google', () => {
+  const font = vi.fn(({ variable }: { variable: string }) => ({ variable: `class${variable}` }));
+  return { Geist: font, Geist_Mono: font, Sora: font };
+});
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/',
@@ -51,6 +57,14 @@ describe('RootLayout', () => {
     expect(document.documentElement).toHaveAttribute('lang', 'en');
   });
 
+  it('exposes the font variables on the document', async () => {
+    await renderLayout();
+
+    fontVariableClassNames.split(' ').forEach((className) => {
+      expect(document.documentElement).toHaveClass(className);
+    });
+  });
+
   it('offers a skip link to the main content', async () => {
     await renderLayout();
 
@@ -91,11 +105,8 @@ describe('RootLayout', () => {
     const user = userEvent.setup();
     await renderLayout();
 
-    await user.click(screen.getByRole('button', { name: 'Open command palette' }));
-    await user.type(
-      screen.getByRole('combobox', { name: 'Search commands and posts' }),
-      'to-tickets',
-    );
+    await user.click(screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ }));
+    await user.type(await screen.findByRole('combobox', { name: 'Search the site' }), 'to-tickets');
 
     expect(screen.getByRole('option', { name: '/hb:to-tickets' })).toBeInTheDocument();
   });
@@ -103,6 +114,7 @@ describe('RootLayout', () => {
   it('skips Vercel analytics outside Vercel', async () => {
     vi.stubEnv('VERCEL', '');
     await renderLayout();
+    await new Promise((resolve) => setTimeout(resolve));
 
     expect(screen.queryByText('Vercel Analytics')).not.toBeInTheDocument();
     expect(screen.queryByText('Vercel Speed Insights')).not.toBeInTheDocument();
@@ -112,8 +124,8 @@ describe('RootLayout', () => {
     vi.stubEnv('VERCEL', '1');
     await renderLayout();
 
-    expect(screen.getByText('Vercel Analytics')).toBeInTheDocument();
-    expect(screen.getByText('Vercel Speed Insights')).toBeInTheDocument();
+    expect(await screen.findByText('Vercel Analytics')).toBeInTheDocument();
+    expect(await screen.findByText('Vercel Speed Insights')).toBeInTheDocument();
   });
 });
 
@@ -127,8 +139,8 @@ describe('metadata', () => {
 
   it('sets theme colors for light and dark schemes', () => {
     expect(viewport.themeColor).toEqual([
-      { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
-      { media: '(prefers-color-scheme: dark)', color: '#0a0d12' },
+      { media: '(prefers-color-scheme: light)', color: '#eff1f5' },
+      { media: '(prefers-color-scheme: dark)', color: '#11111b' },
     ]);
   });
 });

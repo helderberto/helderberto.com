@@ -1,4 +1,4 @@
-import { JsonLd, PageTransition } from '@/components';
+import { JsonLd, PageFrame, PageTransition } from '@/components';
 import { MarkdownContent } from '@/features/markdown';
 import {
   Comments,
@@ -24,18 +24,31 @@ export function PostView({ post, headings, older, newer, jsonLd }: PostViewProps
     <>
       <ReadingProgress />
       <PageTransition>
-        <article className={styles.article} aria-labelledby="post-title">
+        <PageFrame>
           <JsonLd data={jsonLd} />
-          <PostHeader title={post.title} date={post.date} readingTime={post.readingTime} />
-          <TableOfContents headings={headings} />
-          <div className={`${styles.content} ${styles.markdownContent}`}>
-            <MarkdownContent content={post.content!} />
+          <PostHeader
+            title={post.title}
+            date={post.date}
+            excerpt={post.excerpt}
+            tags={post.tags}
+            readingTime={post.readingTime}
+          />
+          <div className={styles.body}>
+            <TableOfContents headings={headings} />
+            <article className={styles.article} aria-labelledby="post-title">
+              <div className={styles.markdownContent}>
+                <MarkdownContent content={post.content!} />
+              </div>
+            </article>
           </div>
           <PostNavigation previous={older} next={newer} />
-          <section aria-label="Comments" className={styles.comments}>
+          <section aria-labelledby="discussion-title" className={styles.discussion}>
+            <h2 id="discussion-title" className={styles.discussionLabel}>
+              Discussion
+            </h2>
             <Comments />
           </section>
-        </article>
+        </PageFrame>
       </PageTransition>
     </>
   );

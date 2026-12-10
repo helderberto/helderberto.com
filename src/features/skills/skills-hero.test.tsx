@@ -1,51 +1,46 @@
 import { render, screen } from '@/lib/testing-library';
 import { describe, expect, it } from 'vitest';
+import { ANY_AGENT, HERO_AGENTS, installOptions } from './install-options';
+import { SKILLS_HEADING, SKILLS_LEDE } from './skills-content';
 import { SkillsHero } from './skills-hero';
 
 function renderHero() {
-  render(
-    <SkillsHero
-      skillCount={43}
-      agentCount={4}
-      installCommand="npx skills add helderberto/agent-skills"
-    />,
-  );
+  render(<SkillsHero skillCount={43} agentCount={4} />);
 }
 
 describe('SkillsHero', () => {
-  it('says what it is and for whom', () => {
+  it('leads with the page heading', () => {
     renderHero();
 
-    expect(
-      screen.getByRole('heading', {
-        level: 1,
-        name: 'Agent skills: my SDLC toolbelt for AI coding agents',
-      }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(SKILLS_HEADING);
+    expect(screen.getByText(SKILLS_LEDE)).toBeInTheDocument();
   });
 
   it('states the counts from the catalog', () => {
     renderHero();
 
-    expect(screen.getByText('43 skills, 4 subagents')).toBeInTheDocument();
+    expect(screen.getByText('agent-skills · 43 skills · 4 agents')).toBeInTheDocument();
   });
 
-  it('offers the install command and a way into the flow', () => {
+  it('offers install tabs for the hero agents, Claude Code selected first', () => {
     renderHero();
 
-    expect(screen.getByText('npx skills add helderberto/agent-skills')).toHaveRole('code');
-    expect(screen.getByRole('button', { name: 'Copy install command' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Walk the flow' })).toHaveAttribute('href', '#flow');
+    const claude = installOptions.find((option) => option.agent === HERO_AGENTS[0]);
+    expect(screen.getByRole('tablist', { name: 'Install for' })).toBeInTheDocument();
+    expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([...HERO_AGENTS]);
+    expect(screen.getByRole('tab', { selected: true })).toHaveTextContent(HERO_AGENTS[0]);
+    expect(screen.getByText(claude?.commands[0] ?? '')).toHaveRole('code');
   });
 
-  it('shows a session from the walkthrough after the actions', () => {
+  it('puts the any-agent option in the hero tabs', () => {
     renderHero();
 
-    const session = screen.getByRole('figure', {
-      name: 'A session, from docs/workflow.md',
-    });
-    const cta = screen.getByRole('link', { name: 'Walk the flow' });
-    expect(session).toHaveTextContent('Next: /hb:to-spec dark-mode');
-    expect(cta.compareDocumentPosition(session) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole('tab', { name: ANY_AGENT })).toBeInTheDocument();
+  });
+
+  it('links to every other install option', () => {
+    renderHero();
+
+    expect(screen.getByRole('link', { name: 'More agents' })).toHaveAttribute('href', '#install');
   });
 });

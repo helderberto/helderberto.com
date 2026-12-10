@@ -2,6 +2,7 @@ import { sharedOpenGraph, sharedTwitter } from '@/config/shared-metadata';
 import { siteConfig } from '@/config/site';
 import { getHeadings } from '@/features/markdown';
 import { getAllPosts, getPostBySlug } from '@/features/posts';
+import { SHARE_SIZE } from '@/features/share-image';
 import { PostView } from '@/views/post-view';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -42,6 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.date,
       authors: [siteConfig.name],
       url,
+      images: [{ url: `${url}/opengraph-image`, ...SHARE_SIZE, alt: post.title }],
     },
     twitter: {
       card: sharedTwitter.card,

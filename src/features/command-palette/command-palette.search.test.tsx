@@ -1,11 +1,17 @@
+import { NAV_LINKS } from '@/components/nav-links';
 import { screen } from '@/lib/testing-library';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { openPalette, selectedOption } from './command-palette.test-utils';
+import { THEME_LABELS } from '@/features/theme';
+import { openPalette, posts, selectedOption } from './command-palette.test-utils';
+import { RECENT_POSTS_COUNT } from './palette-items';
+
+const FIRST_POST = posts[0]?.title ?? '';
+const ALL_ITEMS = RECENT_POSTS_COUNT + NAV_LINKS.length + 2 + 3;
 
 const push = vi.hoisted(() => vi.fn());
 const setTheme = vi.hoisted(() => vi.fn());
 
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push }), usePathname: () => '/' }));
 vi.mock('next-themes', () => ({
   useTheme: () => ({ setTheme, themes: [] }),
 }));
@@ -37,7 +43,7 @@ describe('CommandPalette search and selection', () => {
       const { user, input } = await openPalette();
       await user.keyboard('{ArrowDown}');
       await user.type(input, 'o');
-      expect(selectedOption()).toHaveTextContent('Home');
+      expect(selectedOption()).toHaveTextContent(FIRST_POST);
     });
   });
 
@@ -45,43 +51,43 @@ describe('CommandPalette search and selection', () => {
     it('moves down and wraps to the first option', async () => {
       const { user, input } = await openPalette();
       await user.keyboard('{ArrowDown}');
-      expect(selectedOption()).toHaveTextContent('About');
-      expect(input).toHaveAttribute('aria-activedescendant', 'nav-about');
-      await user.keyboard('{ArrowDown>14/}');
-      expect(selectedOption()).toHaveTextContent('Home');
+      expect(selectedOption()).toHaveTextContent(posts[1]?.title ?? '');
+      expect(input).toHaveAttribute('aria-activedescendant', `post-${posts[1]?.slug}`);
+      await user.keyboard(`{ArrowDown>${ALL_ITEMS - 1}/}`);
+      expect(selectedOption()).toHaveTextContent(FIRST_POST);
     });
 
     it('moves up and wraps to the last option', async () => {
       const { user } = await openPalette();
       await user.keyboard('{ArrowUp}');
-      expect(selectedOption()).toHaveTextContent('RSS feed');
+      expect(selectedOption()).toHaveTextContent('Open GitHub');
     });
 
     it('scrolls the active option into view', async () => {
       const scrollIntoView = vi.spyOn(Element.prototype, 'scrollIntoView');
       const { user } = await openPalette();
       await user.keyboard('{ArrowDown}');
-      expect(scrollIntoView.mock.contexts.at(-1)).toHaveTextContent('About');
+      expect(scrollIntoView.mock.contexts.at(-1)).toHaveTextContent(posts[1]?.title ?? '');
     });
 
     it('runs the active option on Enter and closes', async () => {
       const { user, dialog } = await openPalette();
-      await user.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}{Enter}');
-      expect(push).toHaveBeenCalledWith('/posts/post-1');
+      await user.keyboard(`{ArrowDown>${RECENT_POSTS_COUNT}/}{Enter}`);
+      expect(push).toHaveBeenCalledWith('/');
       expect(dialog).not.toHaveAttribute('open');
     });
 
     it('activates the option under the mouse', async () => {
       const { user } = await openPalette();
-      await user.hover(screen.getByRole('option', { name: 'GitHub' }));
-      expect(selectedOption()).toHaveTextContent('GitHub');
+      await user.hover(screen.getByRole('option', { name: 'Open GitHub' }));
+      expect(selectedOption()).toHaveTextContent('Open GitHub');
     });
   });
 
   describe('selecting', () => {
     it('runs the clicked option and closes', async () => {
       const { user, dialog } = await openPalette();
-      await user.click(screen.getByRole('option', { name: 'Post 3' }));
+      await user.click(screen.getByRole('option', { name: /Post 3/ }));
       expect(push).toHaveBeenCalledWith('/posts/post-3');
       expect(dialog).not.toHaveAttribute('open');
     });
@@ -94,10 +100,13 @@ describe('CommandPalette search and selection', () => {
       expect(dialog).not.toHaveAttribute('open');
     });
 
-    it('applies a theme from the list', async () => {
-      const { user } = await openPalette();
-      await user.click(screen.getByRole('option', { name: 'Theme: Dark' }));
-      expect(setTheme).toHaveBeenCalledWith('dark');
+    it('switches to the next theme from the list', async () => {
+      const { user, dialog } = await openPalette();
+      await user.click(
+        screen.getByRole('option', { name: `Switch theme to ${THEME_LABELS.light}` }),
+      );
+      expect(setTheme).toHaveBeenCalledWith('light');
+      expect(dialog).not.toHaveAttribute('open');
     });
   });
 });

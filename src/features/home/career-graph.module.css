@@ -1,0 +1,166 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  border-bottom: var(--hairline);
+  padding: clamp(3rem, 2rem + 3vw, 4.5rem) var(--space-gutter) clamp(2.5rem, 2rem + 2vw, 3.5rem);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.04em;
+}
+
+.command {
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+/* The graph keeps a readable size and scrolls inside this box on narrow screens. */
+.scroller {
+  overflow-x: auto;
+}
+
+@media (max-width: 39.9375rem) {
+  .scroller {
+    display: none;
+  }
+}
+
+.stage {
+  position: relative;
+  min-width: 44rem;
+}
+
+.commit {
+  position: absolute;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -0.75rem 0 0 -0.75rem;
+  border-radius: 50%;
+}
+
+.graph {
+  display: block;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.line {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.hollow {
+  fill: var(--bg);
+  stroke-width: 3.5;
+}
+
+.solid {
+  stroke: none;
+}
+
+.peach {
+  stroke: var(--peach);
+}
+
+.brand {
+  stroke: var(--brand);
+}
+
+.brand2 {
+  stroke: var(--brand-2);
+}
+
+.success {
+  stroke: var(--success);
+}
+
+.solid.peach {
+  fill: var(--peach);
+}
+
+.solid.brand {
+  fill: var(--brand);
+}
+
+.solid.brand2 {
+  fill: var(--brand-2);
+}
+
+.solid.success {
+  fill: var(--success);
+}
+
+.label {
+  fill: var(--text);
+  transition: fill var(--duration-fast) var(--ease-standard);
+}
+
+.label[data-active='true'] {
+  fill: color-mix(in srgb, var(--brand-2) 55%, var(--text));
+  font-weight: var(--weight-semibold);
+}
+
+.year {
+  fill: var(--subtle);
+}
+
+.branch {
+  fill: var(--text);
+  font-weight: var(--weight-medium);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .graph[data-reveal] .line {
+    stroke-dasharray: 1;
+  }
+
+  .graph[data-reveal='armed'] .line {
+    stroke-dashoffset: 1;
+  }
+
+  .graph[data-reveal='armed'] .dot {
+    transform: scale(0);
+  }
+
+  .graph[data-reveal='played'] .line {
+    animation: draw calc(var(--span) * var(--duration-draw)) linear backwards;
+    animation-delay: calc(var(--p) * var(--duration-draw));
+  }
+
+  .graph[data-reveal='played'] .dot {
+    animation: pop var(--duration-pop) var(--ease-out) backwards;
+    animation-delay: calc(var(--p) * var(--duration-draw));
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}

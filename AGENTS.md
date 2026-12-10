@@ -7,7 +7,7 @@ Personal blog. Next.js 16 App Router, React 19, TypeScript, CSS Modules. Deploye
 Run before every commit. All must pass with no warnings in the output.
 
 ```bash
-npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build
+npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build && npm run check:share
 ```
 
 Coverage below 80% on lines, functions, branches or statements fails `test:coverage`. CI (`.github/workflows/ci.yml`) runs the same steps on every PR and push to `main`. Vercel deploys previews itself.
@@ -82,7 +82,9 @@ Vitest, React Testing Library and jsdom, with v8 coverage. `vitest.config.mts` e
 - Plain CSS: CSS Modules per component, global tokens in `globals.css`. No CSS-in-JS or utility frameworks.
 - Prefer CSS over JS. Add client JS only when CSS can't do it.
 - Respect `prefers-reduced-motion`.
-- Fonts are the system stack (`--font-sans`). Don't add web fonts.
+- Tokens come from `assets/brand/colors/tokens.css`: Catppuccin Latte in `:root`, Mocha in `.dark`. Use the type, spacing, radius, layout and motion tokens (`--text-*`, `--space-*`, `--radius-*`, `--duration-*`) and `clamp()` for fluid headings and section spacing. Legacy names (`--background`, `--foreground`, `--primary`, `--border`, `--muted-foreground`) alias them; prefer the new names in new code. `--muted` is a text colour, not a background: use `--raised`.
+- Fonts are self-hosted through `next/font/google` in `src/config/fonts.ts`: Geist (`--font-sans`), Geist Mono (`--font-mono`), Sora 600 for the wordmark only (`--font-brand`). Use the variables, never a font name. Don't add other web fonts.
+- Appearance is System, Light or Dark through `next-themes` (class on `<html>`, system default). Use `THEME_OPTIONS` and `useThemeOption` from `@/features/theme`.
 - Use semantic HTML first and ARIA as a last resort. Keep focus visible, and make everything keyboard reachable.
 - For UI changes, compare the built `out/` HTML against a baseline build (text, meta, JSON-LD). Every difference must be intended.
 

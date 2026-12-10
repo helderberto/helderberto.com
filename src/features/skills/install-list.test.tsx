@@ -7,7 +7,7 @@ describe('InstallList', () => {
   it('lists each agent with its exact install commands', () => {
     render(<InstallList options={installOptions} />);
 
-    expect(screen.getAllByRole('term')).toHaveLength(9);
+    expect(screen.getAllByRole('term')).toHaveLength(installOptions.length);
     expect(screen.getAllByRole('term')[1]).toHaveTextContent('Claude Code');
     expect(screen.getAllByRole('definition')[1]).toHaveTextContent(
       '/plugin marketplace add helderberto/agent-skills /plugin install hb@helderberto-skills',

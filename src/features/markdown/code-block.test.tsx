@@ -1,7 +1,14 @@
-import { act, render, screen, userEvent } from '@/lib/testing-library';
+import { act, render, screen, userEvent, waitFor } from '@/lib/testing-library';
 import { Prism } from '@/lib/prismjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CodeBlock } from './code-block';
+
+const ANNOUNCEMENT_MS = 2000;
+
+// shouldAdvanceTime lets real time leak into the fake clock, so measure from it.
+const advanceClockTo = (target: number) => {
+  act(() => vi.advanceTimersByTime(Math.max(0, target - Date.now())));
+};
 
 function renderBlock() {
   const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
@@ -32,13 +39,19 @@ describe('CodeBlock', () => {
       expect(screen.getByRole('button', { name: 'Copy code' })).toBeInTheDocument();
     });
 
-    it('labels and highlights lang- blocks', () => {
+    it('labels and highlights lang- blocks once Prism has loaded', async () => {
       const highlight = vi.spyOn(Prism, 'highlightElement');
       render(<CodeBlock className="lang-ts">const a = 1;</CodeBlock>);
       const code = screen.getByRole('code');
       expect(code).toHaveClass('language-ts');
       expect(screen.getByText('ts')).toBeInTheDocument();
-      expect(highlight).toHaveBeenCalledWith(code);
+      expect(highlight).not.toHaveBeenCalled();
+      await waitFor(() => expect(highlight).toHaveBeenCalledWith(code));
+    });
+
+    it('shows a visible Copy label on the button', () => {
+      render(<CodeBlock className="lang-ts">const a = 1;</CodeBlock>);
+      expect(screen.getByRole('button', { name: 'Copy code' })).toHaveTextContent('Copy');
     });
 
     it('keeps language- blocks unlabeled', () => {
@@ -62,25 +75,38 @@ describe('CodeBlock', () => {
       await user.click(copyButton);
       expect(writeText).toHaveBeenCalledWith('const a = 1;');
       expect(status).toHaveTextContent('Copied');
+      expect(copyButton).toHaveAttribute('data-copied', 'true');
+    });
+
+    it('turns the button back into Copy after two seconds', async () => {
+      const { user, copyButton } = renderBlock();
+      expect(copyButton).not.toHaveAttribute('data-copied');
+      await user.click(copyButton);
+      act(() => vi.advanceTimersByTime(2000));
+      expect(copyButton).not.toHaveAttribute('data-copied');
     });
 
     it('clears the announcement after two seconds', async () => {
       const { user, copyButton, status } = renderBlock();
+      const clickedAt = Date.now();
       await user.click(copyButton);
-      act(() => vi.advanceTimersByTime(1500));
+      const copiedBy = Date.now();
+      advanceClockTo(clickedAt + ANNOUNCEMENT_MS - 500);
       expect(status).toHaveTextContent('Copied');
-      act(() => vi.advanceTimersByTime(500));
+      advanceClockTo(copiedBy + ANNOUNCEMENT_MS);
       expect(status).toBeEmptyDOMElement();
     });
 
     it('restarts the timer on repeated copies', async () => {
       const { user, copyButton, status } = renderBlock();
       await user.click(copyButton);
-      act(() => vi.advanceTimersByTime(1500));
+      advanceClockTo(Date.now() + ANNOUNCEMENT_MS - 500);
+      const clickedAgainAt = Date.now();
       await user.click(copyButton);
-      act(() => vi.advanceTimersByTime(1500));
+      const copiedAgainBy = Date.now();
+      advanceClockTo(clickedAgainAt + ANNOUNCEMENT_MS - 500);
       expect(status).toHaveTextContent('Copied');
-      act(() => vi.advanceTimersByTime(600));
+      advanceClockTo(copiedAgainBy + ANNOUNCEMENT_MS);
       expect(status).toBeEmptyDOMElement();
     });
 

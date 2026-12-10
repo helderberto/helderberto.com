@@ -1,7 +1,5 @@
 'use client';
 
-import { Prism } from '@/lib/prismjs';
-import { Check, Copy } from '@/lib/lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import styles from './code-block.module.css';
 
@@ -16,9 +14,19 @@ export function CodeBlock({ children, className }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (codeRef.current && codeRef.current.parentElement) {
-      Prism.highlightElement(codeRef.current);
+    const code = codeRef.current;
+    if (!code || !code.parentElement) {
+      return;
     }
+    const controller = new AbortController();
+    import('@/lib/prismjs').then(({ Prism }) => {
+      if (!controller.signal.aborted) {
+        Prism.highlightElement(code);
+      }
+    });
+    return () => {
+      controller.abort();
+    };
   }, [children]);
 
   useEffect(() => () => clearTimeout(resetTimerRef.current), []);
@@ -48,8 +56,17 @@ export function CodeBlock({ children, className }: CodeBlockProps) {
     <div className={styles.codeBlockContainer}>
       <div className={styles.toolbar}>
         {label && <span className={styles.codeLabel}>{label}</span>}
-        <button type="button" className={styles.copyButton} aria-label="Copy code" onClick={copy}>
-          {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+        <button
+          type="button"
+          className={styles.copyButton}
+          aria-label="Copy code"
+          data-copied={copied ? 'true' : undefined}
+          onClick={copy}
+        >
+          <span className={styles.copyLabel}>Copy</span>
+          <span className={styles.copyCheck} aria-hidden="true">
+            ✓
+          </span>
         </button>
         <span role="status" className="sr-only">
           {copied ? 'Copied' : ''}

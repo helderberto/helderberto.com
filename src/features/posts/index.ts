@@ -1,7 +1,11 @@
 export { Comments } from './comments';
+export { FeaturedPost } from './featured-post';
 export { PostHeader } from './post-header';
 export { PostNavigation } from './post-navigation';
+export { formatPostDate } from './format-post-date';
 export { getAllPosts, getPostBySlug } from './posts';
+export { PostsIndex } from './posts-index';
 export { ReadingProgress } from './reading-progress';
 export { SearchPosts } from './search-posts';
 export { TableOfContents } from './table-of-contents';
+export { WritingList } from './writing-list';

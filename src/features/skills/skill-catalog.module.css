@@ -31,9 +31,32 @@
 
 .card {
   padding: 0.25rem var(--spacing-responsive-sm) var(--spacing-responsive-sm);
-  border: 0.0625rem solid var(--border);
+  border: 0.0625rem solid var(--line-strong);
   border-radius: var(--radius-lg);
   background: var(--surface);
+}
+
+.card {
+  transition:
+    border-color var(--duration-fast),
+    background-color var(--duration-fast),
+    box-shadow var(--duration-fast);
+}
+
+.card[data-lit='true'] {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 12%, var(--surface));
+  box-shadow: 0 0 1.5rem color-mix(in srgb, var(--brand) 20%, transparent);
+}
+
+.lit {
+  padding: 0.0625rem 0.5rem;
+  border: 0.0625rem solid var(--brand);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--brand) 12%, var(--surface));
+  color: var(--text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
 }
 
 .card:target {
@@ -62,7 +85,7 @@
   padding: 0.0625rem 0.5rem;
   border: 0.0625rem solid var(--border);
   border-radius: 62rem;
-  background: var(--muted);
+  background: var(--raised);
   color: var(--muted-foreground);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);

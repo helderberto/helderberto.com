@@ -1,8 +1,9 @@
 import { render, screen, within } from '@/lib/testing-library';
+import { siteConfig } from '@/config/site';
 import { useTheme } from '@/lib/next-themes';
 import { usePathname } from 'next/navigation';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { Header } from './header';
+import { Header, NAV_LINKS } from './header';
 
 vi.mock('next/navigation', () => ({
   usePathname: vi.fn(),
@@ -28,28 +29,29 @@ function mainNav() {
 }
 
 describe('Header', () => {
-  it('links the logo home', () => {
+  it('links the logo and wordmark home', () => {
     renderAt('/');
-    expect(screen.getAllByRole('link', { name: 'Home' })[0]).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'helderberto' })).toHaveAttribute('href', '/');
   });
 
-  it('marks Home as the current page on /', () => {
+  it('links only to routes that exist', () => {
     renderAt('/');
-    expect(mainNav().getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page');
-    expect(mainNav().getByRole('link', { name: 'About' })).not.toHaveAttribute('aria-current');
+    const links = mainNav().getAllByRole('link');
+
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(
+      NAV_LINKS.map(({ href }) => href),
+    );
   });
 
-  it('marks About as the current page on /about', () => {
-    renderAt('/about');
-    expect(mainNav().getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
-    expect(mainNav().getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
-  });
+  it.each(NAV_LINKS)('marks $label as the current page on $href', ({ href, label }) => {
+    renderAt(href);
+    const current = mainNav()
+      .getAllByRole('link')
+      .filter((link) => link.hasAttribute('aria-current'));
 
-  it('marks Skills as the current page on /skills', () => {
-    renderAt('/skills');
-    expect(mainNav().getByRole('link', { name: 'Skills' })).toHaveAttribute('href', '/skills');
-    expect(mainNav().getByRole('link', { name: 'Skills' })).toHaveAttribute('aria-current', 'page');
-    expect(mainNav().getByRole('link', { name: 'About' })).not.toHaveAttribute('aria-current');
+    expect(current).toHaveLength(1);
+    expect(current[0]).toHaveAccessibleName(label);
+    expect(current[0]).toHaveAttribute('aria-current', 'page');
   });
 
   it('marks nothing current on a post page', () => {
@@ -61,9 +63,22 @@ describe('Header', () => {
     ).toHaveLength(0);
   });
 
-  it('offers the command palette and theme toggle', () => {
+  it('links the resume', () => {
     renderAt('/');
-    expect(screen.getByRole('button', { name: 'Open command palette' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Theme:/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Resume' })).toHaveAttribute(
+      'href',
+      siteConfig.resumeUrl,
+    );
+  });
+
+  it('offers the command palette and the appearance control', () => {
+    renderAt('/');
+    expect(screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ })).toBeInTheDocument();
+    expect(screen.getByRole('radiogroup', { name: 'Appearance' })).toBeInTheDocument();
+  });
+
+  it('offers the mobile menu button', () => {
+    renderAt('/');
+    expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'false');
   });
 });
