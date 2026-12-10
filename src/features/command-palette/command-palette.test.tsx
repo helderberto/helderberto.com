@@ -62,9 +62,12 @@ describe('CommandPalette', () => {
       expect(trigger).toHaveAccessibleName(trigger.textContent ?? '');
     });
 
-    it('keeps the dialog out of the page until it is first needed', () => {
+    it('mounts the dialog closed once the page is idle, so the first open is instant', async () => {
       renderPalette();
       expect(screen.queryByRole('dialog', { hidden: true })).not.toBeInTheDocument();
+
+      const dialog = await screen.findByRole('dialog', { hidden: true });
+      expect(dialog).not.toHaveAttribute('open');
     });
 
     it('shows group headings and the five latest posts', async () => {
@@ -125,7 +128,7 @@ describe('CommandPalette', () => {
       vi.stubGlobal('navigator', { platform });
       const { user } = renderPalette();
       await user.keyboard(shortcut);
-      expect(screen.queryByRole('dialog', { hidden: true })).not.toBeInTheDocument();
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
     it('leaves the browser default alone for keys it does not handle', () => {
@@ -151,7 +154,7 @@ describe('CommandPalette', () => {
         window.dispatchEvent(event);
       });
       expect(event.defaultPrevented).toBe(false);
-      expect(screen.queryByRole('dialog', { hidden: true })).not.toBeInTheDocument();
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
     it('announces the shortcut of the platform on the trigger', () => {
@@ -166,7 +169,7 @@ describe('CommandPalette', () => {
     it('ignores k without a modifier', async () => {
       const { user } = renderPalette();
       await user.keyboard('k');
-      expect(screen.queryByRole('dialog', { hidden: true })).not.toBeInTheDocument();
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
     it('opens from the exported open event, once, even before it has loaded', async () => {
