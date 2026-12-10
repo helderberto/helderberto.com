@@ -8,9 +8,12 @@ import { useEffect, useState } from 'react';
 import styles from './command-palette.module.css';
 import { OPEN_COMMAND_PALETTE_EVENT, openCommandPalette } from './open-command-palette';
 import { isPaletteShortcut } from './palette-shortcut';
+import { preloadWhenIdle } from './preload-when-idle';
 import { usePaletteShortcut } from './use-palette-shortcut';
 
-const PaletteDialog = dynamic(() => import('./palette-dialog').then((mod) => mod.PaletteDialog), {
+const loadPaletteDialog = () => import('./palette-dialog');
+
+const PaletteDialog = dynamic(() => loadPaletteDialog().then((mod) => mod.PaletteDialog), {
   ssr: false,
 });
 
@@ -24,6 +27,8 @@ export function CommandPalette({ posts, skills }: CommandPaletteProps) {
   const [open, setOpen] = useState(false);
   const keys = usePaletteShortcut();
   const { apple } = keys;
+
+  useEffect(() => preloadWhenIdle({ preload: loadPaletteDialog }), []);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
