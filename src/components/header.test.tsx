@@ -76,4 +76,9 @@ describe('Header', () => {
     expect(screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ })).toBeInTheDocument();
     expect(screen.getByRole('radiogroup', { name: 'Appearance' })).toBeInTheDocument();
   });
+
+  it('offers the mobile menu button', () => {
+    renderAt('/');
+    expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'false');
+  });
 });

@@ -229,6 +229,12 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 
+@media (max-width: 39.9375rem) {
+  body:has(#menu) {
+    overflow: hidden;
+  }
+}
+
 body {
   background: var(--background);
   background-image:

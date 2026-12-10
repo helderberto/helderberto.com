@@ -7,14 +7,11 @@ import { siteConfig } from '@/config/site';
 import { CommandPalette } from '@/features/command-palette';
 import { AppearanceControl } from '@/features/theme';
 import { Logo, Wordmark } from './logo';
+import { MobileMenu } from './mobile-menu';
+import { NAV_LINKS } from './nav-links';
 import styles from './header.module.css';
 
-export const NAV_LINKS = [
-  { href: '/posts', label: 'Posts' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/skills', label: 'Skills' },
-  { href: '/about', label: 'About' },
-];
+export { NAV_LINKS };
 
 interface HeaderProps {
   posts: Post[];
@@ -54,6 +51,7 @@ export const Header = ({ posts, skills }: HeaderProps) => {
           <a href={siteConfig.resumeUrl} className={styles.resume}>
             Resume
           </a>
+          <MobileMenu />
         </div>
       </div>
     </header>
