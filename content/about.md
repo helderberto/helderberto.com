@@ -2,21 +2,23 @@
 
 I'm a Senior Software Engineer with 15+ years building web products, from frontend architecture to the APIs, pipelines and tooling around it.
 
-Today I lead frontend architecture work at [PagerDuty](https://www.pagerduty.com/) and build with coding agents in the loop.
+Today I lead frontend architecture, CI and monorepo tooling at [PagerDuty](https://www.pagerduty.com/), and I build with coding agents in the loop.
 
 ## At PagerDuty
 
 I'm on the Frontend Architecture Strategy team, where I set the frontend standards and UI patterns that product teams across the org build on. The apps I work on are used by thousands of teams.
 
+I created and maintain our frontend monorepo on npm workspaces, along with its tooling, CI pipelines in Buildkite and GitHub Actions, and the developer experience for engineers across the company.
+
 I lead cross-team changes end to end. I wrote the company guidelines for TypeScript adoption, the Vite migration, local storage and source maps, and moved the incident list and timeline from Ember and Backbone to React.
 
-I helped found the internal design system and brought visual regression testing to a business-critical app. I also mentor SDE II and III engineers on architecture and technical strategy.
+I brought visual regression testing to a business-critical app. I also mentor SDE II and III engineers on architecture and technical strategy.
 
 ## Beyond Frontend
 
 My work goes past the UI. At FARFETCH, I built a back-office platform end to end, from micro-frontend React modules to a NestJS backend-for-frontend that wrapped REST services in GraphQL.
 
-I also work on CI pipelines in Buildkite and GitHub Actions, and write Node.js scripts for tooling and automation.
+I also write Node.js scripts for tooling and automation.
 
 ## How I Build Now
 
@@ -45,7 +47,7 @@ Before that, I founded and ran a software company as CTO. Today I also interview
 
 **Styling:** CSS Modules, CSS-in-JS, Styled Components
 
-**Tooling:** Git, Docker, GitHub Actions, Buildkite
+**Tooling:** Git, Docker, npm workspaces, GitHub Actions, Buildkite
 
 **AI:** Claude Code, Cursor, GitHub Copilot, spec-driven development
 
