@@ -9,6 +9,7 @@
   color: var(--muted);
   font-size: var(--text-sm);
   font-family: inherit;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     border-color var(--duration-fast) var(--ease-standard),
@@ -42,6 +43,12 @@
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 63.9375rem) {
+  .kbd {
+    display: none;
   }
 }
 

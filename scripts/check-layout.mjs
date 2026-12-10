@@ -72,6 +72,14 @@ const measure = () => {
     h1: h1 ? rect(h1).left : null,
     footerLogo: rect(document.querySelector('footer a')).left,
   };
+  const trigger = document.querySelector('header button[aria-label="Open command palette"]');
+  const hint = trigger?.querySelector('kbd');
+  const hintVisible = hint && getComputedStyle(hint).display !== 'none';
+  const triggerWrapped = Boolean(
+    trigger &&
+    (rect(trigger).height > 44 ||
+      (hintVisible && rect(hint).height > px(getComputedStyle(hint).fontSize) * 1.9)),
+  );
   const lines = [headerInner, frame, footerInner].map((el) =>
     el ? [rect(el).left, rect(el).right] : null,
   );
@@ -94,6 +102,7 @@ const measure = () => {
     overflow: root.scrollWidth - root.clientWidth,
     edges,
     lines,
+    triggerWrapped,
     headings,
     wide,
     measurePx,
@@ -113,6 +122,7 @@ const problemsOf = (result) => {
     result.overflow > 0 && `horizontal scroll by ${result.overflow}px`,
     (!near(headerLogo, footerLogo) || (h1 !== null && !near(headerLogo, h1))) &&
       `left edges differ: logo ${headerLogo}, h1 ${h1}, footer ${footerLogo}`,
+    result.triggerWrapped && 'search trigger wraps onto two lines',
     lineMismatch && `frame lines differ: ${JSON.stringify(result.lines)}`,
     ...result.headings
       .filter((heading) => !near(heading.left, headerLogo))
