@@ -1,6 +1,5 @@
 'use client';
 
-import { Prism } from '@/lib/prismjs';
 import { useEffect, useRef, useState } from 'react';
 import styles from './code-block.module.css';
 
@@ -15,9 +14,19 @@ export function CodeBlock({ children, className }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (codeRef.current && codeRef.current.parentElement) {
-      Prism.highlightElement(codeRef.current);
+    const code = codeRef.current;
+    if (!code || !code.parentElement) {
+      return;
     }
+    const controller = new AbortController();
+    import('@/lib/prismjs').then(({ Prism }) => {
+      if (!controller.signal.aborted) {
+        Prism.highlightElement(code);
+      }
+    });
+    return () => {
+      controller.abort();
+    };
   }, [children]);
 
   useEffect(() => () => clearTimeout(resetTimerRef.current), []);

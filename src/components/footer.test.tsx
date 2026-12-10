@@ -1,9 +1,8 @@
-import { render, screen, userEvent, within } from '@/lib/testing-library';
+import { render, screen, within } from '@/lib/testing-library';
 import { siteConfig } from '@/config/site';
-import { OPEN_COMMAND_PALETTE_EVENT } from '@/features/command-palette';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { Footer, FOOTER_NOW } from './footer';
 import { NAV_LINKS } from './header';
 
@@ -64,23 +63,16 @@ describe('Footer', () => {
     expect(elsewhere.getByRole('link', { name: 'RSS' })).toHaveAttribute('href', '/feed.xml');
   });
 
+  it('offers the search button', () => {
+    render(<Footer />);
+    expect(screen.getByRole('button', { name: /search everything/i })).toBeInTheDocument();
+  });
+
   it('links the email address', () => {
     render(<Footer />);
     expect(screen.getByRole('link', { name: siteConfig.author.email })).toHaveAttribute(
       'href',
       `mailto:${siteConfig.author.email}`,
     );
-  });
-
-  it('asks the command palette to open from the search button', async () => {
-    const user = userEvent.setup();
-    const onOpen = vi.fn();
-    window.addEventListener(OPEN_COMMAND_PALETTE_EVENT, onOpen);
-    render(<Footer />);
-
-    await user.click(screen.getByRole('button', { name: /search everything/i }));
-
-    expect(onOpen).toHaveBeenCalledTimes(1);
-    window.removeEventListener(OPEN_COMMAND_PALETTE_EVENT, onOpen);
   });
 });

@@ -1,12 +1,11 @@
-'use client';
 import type { Post } from '@/types/post';
 import type { SkillLink } from '@/types/skills';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { siteConfig } from '@/config/site';
 import { CommandPalette } from '@/features/command-palette';
 import { AppearanceControl } from '@/features/theme';
 import { Logo, Wordmark } from './logo';
+import { MainNav } from './main-nav';
 import { MobileMenu } from './mobile-menu';
 import { NAV_LINKS } from './nav-links';
 import styles from './header.module.css';
@@ -19,8 +18,6 @@ interface HeaderProps {
 }
 
 export const Header = ({ posts, skills }: HeaderProps) => {
-  const pathname = usePathname();
-
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
@@ -30,18 +27,7 @@ export const Header = ({ posts, skills }: HeaderProps) => {
         </Link>
 
         <div className={styles.right}>
-          <nav className={styles.nav} aria-label="Main navigation">
-            {NAV_LINKS.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                className={styles.link}
-                aria-current={pathname === href ? 'page' : undefined}
-              >
-                {label}
-              </Link>
-            ))}
-          </nav>
+          <MainNav links={NAV_LINKS} />
           <div className={styles.palette}>
             <CommandPalette posts={posts} skills={skills} />
           </div>

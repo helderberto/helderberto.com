@@ -1,8 +1,7 @@
-'use client';
 import Link from 'next/link';
 import { siteConfig } from '@/config/site';
-import { openCommandPalette } from '@/features/command-palette';
 import { NAV_LINKS } from './header';
+import { FooterSearchButton } from './footer-search-button';
 import { Logo, Wordmark } from './logo';
 import styles from './footer.module.css';
 
@@ -75,14 +74,7 @@ export function Footer() {
             >
               {siteConfig.author.email}
             </a>
-            <button
-              type="button"
-              className={styles.search}
-              aria-keyshortcuts="Meta+K Control+K"
-              onClick={openCommandPalette}
-            >
-              Search everything <kbd className={styles.kbd}>⌘K</kbd>
-            </button>
+            <FooterSearchButton />
           </div>
         </div>
       </div>
