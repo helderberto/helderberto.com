@@ -51,13 +51,13 @@ describe('PostView', () => {
   it('shows a table of contents for posts with enough sections', () => {
     renderView({ headings });
 
-    expect(screen.getByRole('navigation', { name: 'Table of contents' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'On this page' })).toBeInTheDocument();
   });
 
   it('hides the table of contents for short posts', () => {
     renderView();
 
-    expect(screen.queryByRole('navigation', { name: 'Table of contents' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'On this page' })).not.toBeInTheDocument();
   });
 
   it('has a comments section', () => {
