@@ -97,4 +97,10 @@ describe('ResumeView', () => {
 
     expect(screen.getByRole('button', { name: 'Print / Save as PDF' })).toBeInTheDocument();
   });
+
+  it('leaves home navigation to the site header', () => {
+    render(<ResumeView />);
+
+    expect(screen.queryByRole('link', { name: /← helderberto\.com/ })).not.toBeInTheDocument();
+  });
 });
