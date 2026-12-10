@@ -5,6 +5,7 @@ describe('formatPostDate', () => {
   it.each([
     ['short', 'Jan 01, 2024'],
     ['long', 'January 1, 2024'],
+    ['monthDay', 'Jan 01'],
   ] as const)('formats the %s style', (style, expected) => {
     expect(formatPostDate('2024-01-01', style)).toBe(expected);
   });
