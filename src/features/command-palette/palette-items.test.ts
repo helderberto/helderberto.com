@@ -1,3 +1,4 @@
+import { NAV_LINKS } from '@/components/nav-links';
 import { siteConfig } from '@/config/site';
 import { THEME_LABELS, THEME_OPTIONS, type ThemeOption } from '@/features/theme';
 import { assert, describe, expect, it, vi } from 'vitest';
@@ -19,13 +20,19 @@ const skills = [
   },
 ];
 
-const PAGE_LABELS = ['Home', 'Projects', 'Skills', 'About', 'Resume'];
+const PAGE_LABELS = ['Home', ...NAV_LINKS.map(({ label }) => label), 'Resume'];
 const switchLabel = (theme: ThemeOption) => `Switch theme to ${THEME_LABELS[theme]}`;
 
-function items({ query = '', theme = 'system' }: { query?: string; theme?: ThemeOption } = {}) {
+interface ItemsOptions {
+  query?: string;
+  theme?: ThemeOption;
+  postList?: typeof posts;
+}
+
+function items({ query = '', theme = 'system', postList = posts }: ItemsOptions = {}) {
   const navigate = vi.fn();
   const setTheme = vi.fn();
-  const list = getPaletteItems({ posts, skills, query, navigate, theme, setTheme });
+  const list = getPaletteItems({ posts: postList, skills, query, navigate, theme, setTheme });
   const find = (label: string) => {
     const item = list.find((candidate) => candidate.label === label);
     assert(item);
@@ -97,7 +104,8 @@ describe('getPaletteItems', () => {
     });
 
     it('returns every matching post, not just the recent ones', () => {
-      expect(items({ query: 'post' }).labels).toHaveLength(posts.length);
+      const postLabels = posts.map((post) => post.title);
+      expect(items({ query: 'post' }).labels).toEqual(expect.arrayContaining(postLabels));
     });
 
     it('finds a skill by name, labeled with its command', () => {
@@ -112,6 +120,22 @@ describe('getPaletteItems', () => {
       expect(items({ query: 'theme' }).labels).toEqual([switchLabel('light')]);
     });
 
+    it('ranks a page whose label starts with the query above posts', () => {
+      const readme = {
+        slug: 'readme',
+        title: 'Structuring a Better README for Your Projects',
+        date: '2024-01-05',
+        excerpt: '',
+      };
+      const { list, labels } = items({ query: 'proj', postList: [readme, ...posts] });
+      expect(labels).toEqual(['Projects', readme.title]);
+      expect(list[0]?.group).toBe(PALETTE_GROUPS.pages);
+    });
+
+    it('keeps posts first when no page label starts with the query', () => {
+      expect(items({ query: 'ost 1' }).labels).toEqual(['Post 1']);
+    });
+
     it('returns nothing when no label matches', () => {
       expect(items({ query: 'zzz' }).labels).toEqual([]);
     });
@@ -120,9 +144,7 @@ describe('getPaletteItems', () => {
   describe('running', () => {
     it.each([
       ['Home', '/'],
-      ['Projects', '/projects'],
-      ['About', '/about'],
-      ['Skills', '/skills'],
+      ...NAV_LINKS.map(({ label, href }) => [label, href]),
       ['Post 3', '/posts/post-3'],
     ])('navigates to %s', (label, path) => {
       const { run, navigate } = items({ query: label });

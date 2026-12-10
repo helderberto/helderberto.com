@@ -9,7 +9,7 @@
       "count": 1
     }
   },
-  "src/features/command-palette/palette-dialog.tsx": {
+  "src/features/command-palette/use-navigate-and-focus.ts": {
     "no-restricted-syntax": {
       "count": 1
     }

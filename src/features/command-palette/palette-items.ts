@@ -1,3 +1,4 @@
+import { NAV_LINKS } from '@/components/nav-links';
 import { siteConfig } from '@/config/site';
 import { THEME_LABELS, THEME_OPTIONS, type ThemeOption } from '@/features/theme';
 import type { IconName } from '@/components/icon-shapes';
@@ -38,6 +39,13 @@ interface PageLink {
   href: string;
 }
 
+const NAV_ICONS: Record<string, IconName> = {
+  '/posts': 'posts',
+  '/projects': 'projects',
+  '/skills': 'skills',
+  '/about': 'about',
+};
+
 const formatMeta = (date: string) =>
   new Date(date).toLocaleDateString('en-US', { day: '2-digit', month: 'short', timeZone: 'UTC' });
 
@@ -73,9 +81,7 @@ export function getPaletteItems({
   });
   const pages: PaletteItem[] = [
     page({ label: 'Home', icon: 'home', href: '/' }),
-    page({ label: 'Projects', icon: 'projects', href: '/projects' }),
-    page({ label: 'Skills', icon: 'skills', href: '/skills' }),
-    page({ label: 'About', icon: 'about', href: '/about' }),
+    ...NAV_LINKS.map(({ label, href }) => page({ label, icon: NAV_ICONS[href] ?? 'home', href })),
     {
       id: 'page-resume',
       group: PALETTE_GROUPS.pages,
@@ -125,10 +131,15 @@ export function getPaletteItems({
       ...actions,
     ];
   }
+  const matches = (list: PaletteItem[]) =>
+    list.filter((item) => item.label.toLowerCase().includes(normalized));
+  const matchedPosts = matches(posts.map(toPostItem(PALETTE_GROUPS.posts)));
+  const matchedPages = matches(pages);
+  const pageLeads = matchedPages.some((item) => item.label.toLowerCase().startsWith(normalized));
   return [
-    ...posts.map(toPostItem(PALETTE_GROUPS.posts)),
-    ...pages,
-    ...skillItems,
-    ...actions,
-  ].filter((item) => item.label.toLowerCase().includes(normalized));
+    ...(pageLeads ? matchedPages : matchedPosts),
+    ...(pageLeads ? matchedPosts : matchedPages),
+    ...matches(skillItems),
+    ...matches(actions),
+  ];
 }

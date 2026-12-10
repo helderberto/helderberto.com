@@ -1,6 +1,6 @@
 import { render, screen, userEvent, within } from '@/lib/testing-library';
 import { assert, describe, expect, it } from 'vitest';
-import { EMPTY_MESSAGE, FILTER_LABEL, PostsIndex } from './posts-index';
+import { EMPTY_MESSAGE, FILTER_LABEL, FILTER_SHORTCUT, PostsIndex } from './posts-index';
 
 const posts = [
   { slug: 'react', title: 'React Hooks', date: '2024-05-10', excerpt: '' },
@@ -52,5 +52,33 @@ describe('PostsIndex', () => {
 
     expect(screen.getByText(EMPTY_MESSAGE)).toBeInTheDocument();
     expect(screen.queryAllByRole('link')).toHaveLength(0);
+  });
+
+  describe('filter shortcut', () => {
+    it('hints the shortcut next to the filter', () => {
+      renderIndex();
+      expect(screen.getByText(FILTER_SHORTCUT)).toBeInTheDocument();
+      expect(screen.queryByText('⌘K')).not.toBeInTheDocument();
+    });
+
+    it('focuses the filter when the key is pressed outside a text field', async () => {
+      const { user, input } = renderIndex();
+      await user.keyboard(FILTER_SHORTCUT);
+      expect(input).toHaveFocus();
+      expect(input).toHaveValue('');
+    });
+
+    it('types the key normally while a text field has focus', async () => {
+      const { user, input } = renderIndex();
+      await user.click(input);
+      await user.keyboard(`a${FILTER_SHORTCUT}b`);
+      expect(input).toHaveValue(`a${FILTER_SHORTCUT}b`);
+    });
+
+    it('leaves the key alone when a modifier is held', async () => {
+      const { user, input } = renderIndex();
+      await user.keyboard(`{Control>}${FILTER_SHORTCUT}{/Control}`);
+      expect(input).not.toHaveFocus();
+    });
   });
 });

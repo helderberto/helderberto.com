@@ -5,11 +5,11 @@ import { Logo } from '@/components/logo';
 import { useThemeOption } from '@/features/theme';
 import type { Post } from '@/types/post';
 import type { SkillLink } from '@/types/skills';
-import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import styles from './command-palette.module.css';
 import { getPaletteItems, type PaletteItem } from './palette-items';
 import { PaletteList } from './palette-list';
+import { useNavigateAndFocus } from './use-navigate-and-focus';
 
 interface PaletteDialogProps {
   posts: Post[];
@@ -23,7 +23,7 @@ export function PaletteDialog({ posts, skills, open, onOpenChange }: PaletteDial
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const [wasOpen, setWasOpen] = useState(open);
-  const router = useRouter();
+  const navigate = useNavigateAndFocus();
   const { theme, setTheme } = useThemeOption();
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
@@ -42,10 +42,10 @@ export function PaletteDialog({ posts, skills, open, onOpenChange }: PaletteDial
         skills,
         query,
         theme,
-        navigate: (href) => router.push(href),
+        navigate,
         setTheme,
       }),
-    [posts, skills, query, theme, router, setTheme],
+    [posts, skills, query, theme, navigate, setTheme],
   );
 
   useEffect(() => {

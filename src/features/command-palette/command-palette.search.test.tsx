@@ -1,3 +1,4 @@
+import { NAV_LINKS } from '@/components/nav-links';
 import { screen } from '@/lib/testing-library';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { THEME_LABELS } from '@/features/theme';
@@ -5,12 +6,12 @@ import { openPalette, posts, selectedOption } from './command-palette.test-utils
 import { RECENT_POSTS_COUNT } from './palette-items';
 
 const FIRST_POST = posts[0]?.title ?? '';
-const ALL_ITEMS = RECENT_POSTS_COUNT + 5 + 3;
+const ALL_ITEMS = RECENT_POSTS_COUNT + NAV_LINKS.length + 2 + 3;
 
 const push = vi.hoisted(() => vi.fn());
 const setTheme = vi.hoisted(() => vi.fn());
 
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push }), usePathname: () => '/' }));
 vi.mock('next-themes', () => ({
   useTheme: () => ({ setTheme, themes: [] }),
 }));

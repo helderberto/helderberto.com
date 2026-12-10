@@ -1,10 +1,11 @@
 import { act, screen, waitFor, type UserEvent } from '@/lib/testing-library';
+import { NAV_LINKS } from '@/components/nav-links';
 import { renderToString } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CommandPalette } from './command-palette';
 import { PALETTE_GROUPS, RECENT_POSTS_COUNT } from './palette-items';
 
-const PAGES_COUNT = 5;
+const PAGES_COUNT = NAV_LINKS.length + 2;
 const ACTIONS_COUNT = 3;
 import { OPEN_COMMAND_PALETTE_EVENT } from './open-command-palette';
 import {
@@ -20,7 +21,7 @@ import {
 const push = vi.hoisted(() => vi.fn());
 const setTheme = vi.hoisted(() => vi.fn());
 
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push }), usePathname: () => '/' }));
 vi.mock('next-themes', () => ({
   useTheme: () => ({ setTheme, themes: [] }),
 }));
@@ -83,7 +84,11 @@ describe('CommandPalette', () => {
       expect(selectedOption()).toHaveTextContent(FIRST_POST);
     });
 
-    it.each(['{Meta>}k{/Meta}', '{Control>}K{/Control}'])('toggles with %s', async (shortcut) => {
+    it.each([
+      ['MacIntel', '{Meta>}k{/Meta}'],
+      ['Win32', '{Control>}K{/Control}'],
+    ])('toggles on %s with %s', async (platform, shortcut) => {
+      vi.stubGlobal('navigator', { platform });
       const { user } = renderPalette();
       await user.keyboard(shortcut);
       const { dialog } = await findPalette();
@@ -99,6 +104,7 @@ describe('CommandPalette', () => {
     });
 
     it('returns focus to the element focused before the shortcut', async () => {
+      vi.stubGlobal('navigator', { platform: 'MacIntel' });
       const { user } = renderPalette();
       const trigger = screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ });
       trigger.focus();
@@ -108,6 +114,53 @@ describe('CommandPalette', () => {
       await user.keyboard('{Meta>}k{/Meta}');
       expect(dialog).not.toHaveAttribute('open');
       expect(trigger).toHaveFocus();
+    });
+
+    it.each([
+      ['MacIntel', '{Control>}k{/Control}'],
+      ['Win32', '{Meta>}k{/Meta}'],
+      ['MacIntel', '{Meta>}{Shift>}k{/Shift}{/Meta}'],
+      ['Win32', '{Control>}{Alt>}k{/Alt}{/Control}'],
+    ])('ignores the wrong shortcut on %s: %s', async (platform, shortcut) => {
+      vi.stubGlobal('navigator', { platform });
+      const { user } = renderPalette();
+      await user.keyboard(shortcut);
+      expect(screen.queryByRole('dialog', { hidden: true })).not.toBeInTheDocument();
+    });
+
+    it('leaves the browser default alone for keys it does not handle', () => {
+      vi.stubGlobal('navigator', { platform: 'MacIntel' });
+      renderPalette();
+      const event = new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, cancelable: true });
+      act(() => {
+        window.dispatchEvent(event);
+      });
+      expect(event.defaultPrevented).toBe(false);
+    });
+
+    it('ignores the shortcut while composing', () => {
+      vi.stubGlobal('navigator', { platform: 'MacIntel' });
+      renderPalette();
+      const event = new KeyboardEvent('keydown', {
+        key: 'k',
+        metaKey: true,
+        isComposing: true,
+        cancelable: true,
+      });
+      act(() => {
+        window.dispatchEvent(event);
+      });
+      expect(event.defaultPrevented).toBe(false);
+      expect(screen.queryByRole('dialog', { hidden: true })).not.toBeInTheDocument();
+    });
+
+    it('announces the shortcut of the platform on the trigger', () => {
+      vi.stubGlobal('navigator', { platform: 'Win32' });
+      renderPalette();
+      expect(screen.getByRole('button', { name: /^Search/ })).toHaveAttribute(
+        'aria-keyshortcuts',
+        'Control+K',
+      );
     });
 
     it('ignores k without a modifier', async () => {
@@ -127,6 +180,7 @@ describe('CommandPalette', () => {
     });
 
     it('reopens after the browser closes it on Escape', async () => {
+      vi.stubGlobal('navigator', { platform: 'MacIntel' });
       const { user, dialog } = await openPalette();
       act(() => dialog.close());
       await user.keyboard('{Meta>}k{/Meta}');
