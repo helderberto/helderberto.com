@@ -1,0 +1,20 @@
+.mark {
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--brand);
+  stroke-linecap: round;
+}
+
+.hollow {
+  fill: var(--bg);
+}
+
+.solid {
+  fill: var(--brand);
+}
+
+.wordmark {
+  font-family: var(--font-brand);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wordmark);
+}
