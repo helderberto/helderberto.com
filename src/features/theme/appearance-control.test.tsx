@@ -100,4 +100,31 @@ describe('AppearanceControl', () => {
     await user.tab();
     expect(screen.getByRole('button', { name: 'After' })).toHaveFocus();
   });
+
+  describe('labelled', () => {
+    it('shows each option name as visible text', () => {
+      mockTheme('light');
+      render(<AppearanceControl labelled />);
+
+      THEME_OPTIONS.forEach((option) => {
+        expect(screen.getByText(THEME_LABELS[option])).not.toHaveClass('sr-only');
+      });
+    });
+
+    it('names the group by the given label id', () => {
+      mockTheme('light');
+      render(
+        <>
+          <span id="appearance-label">Appearance</span>
+          <AppearanceControl labelled labelId="appearance-label" name="appearance-menu" />
+        </>,
+      );
+
+      expect(screen.getByRole('radiogroup', { name: 'Appearance' })).toBeInTheDocument();
+      expect(screen.getByRole('radio', { name: 'Dark' })).toHaveAttribute(
+        'name',
+        'appearance-menu',
+      );
+    });
+  });
 });
