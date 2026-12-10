@@ -13,9 +13,10 @@ const post: Post = {
   slug: 'middle',
   title: 'Middle Post',
   date: '2024-02-01',
-  excerpt: '',
   content: 'Hello body',
   readingTime: '1 min read',
+  excerpt: 'A short lede',
+  tags: ['agents', 'workflow'],
 };
 
 const headings = ['One', 'Two', 'Three', 'Four'].map((text) => ({
@@ -60,9 +61,26 @@ describe('PostView', () => {
     expect(screen.queryByRole('navigation', { name: 'On this page' })).not.toBeInTheDocument();
   });
 
-  it('has a comments section', () => {
+  it('has a discussion section for comments', () => {
     renderView();
 
-    expect(screen.getByRole('region', { name: 'Comments' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Discussion' })).toBeInTheDocument();
+  });
+
+  it('shows the excerpt and tags in the header', () => {
+    renderView();
+
+    expect(screen.getByText('A short lede')).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Tags' })).toHaveTextContent('agents');
+  });
+
+  it('links to the previous post', () => {
+    const older = { ...post, slug: 'older', title: 'Older Post' };
+    renderView({ older });
+
+    expect(screen.getByRole('link', { name: /Older Post/ })).toHaveAttribute(
+      'href',
+      '/posts/older',
+    );
   });
 });
