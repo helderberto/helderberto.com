@@ -7,7 +7,12 @@ export const FONT_VARIABLES = {
 } as const;
 
 const sans = Geist({ subsets: ['latin'], display: 'swap', variable: '--font-geist' });
-const mono = Geist_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-geist-mono' });
+const mono = Geist_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-geist-mono',
+});
 const brand = Sora({
   subsets: ['latin'],
   display: 'swap',
