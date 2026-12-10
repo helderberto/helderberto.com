@@ -5,8 +5,8 @@ import { MarkdownContent } from './markdown-content';
 
 describe('MarkdownContent', () => {
   it('renders fenced code as a single labeled code block', () => {
-    const { container } = render(<MarkdownContent content={'```js\nconst a = 1;\n```'} />);
-    expect(container.querySelectorAll('pre')).toHaveLength(1);
+    render(<MarkdownContent content={'```js\nconst a = 1;\n```'} />);
+    expect(document.querySelectorAll('pre')).toHaveLength(1);
     expect(screen.getByText('js')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Copy code' })).toBeInTheDocument();
   });

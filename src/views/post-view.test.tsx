@@ -38,10 +38,10 @@ describe('PostView', () => {
   });
 
   it('embeds the structured data', () => {
-    const { container } = renderView();
+    renderView();
 
     // JSON-LD lives in a script tag, which has no accessible role.
-    const script = container.querySelector('script[type="application/ld+json"]');
+    const script = document.querySelector('script[type="application/ld+json"]');
     assert(script?.textContent);
     expect(JSON.parse(script.textContent)).toEqual({
       headline: 'Middle Post',

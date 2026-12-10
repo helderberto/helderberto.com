@@ -27,7 +27,13 @@ export function PaletteList({ items, activeIndex, onSelect, onActivate }: Palett
               role="option"
               aria-selected={index === activeIndex}
               className={styles.option}
+              tabIndex={-1}
               onClick={() => onSelect(item)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') {
+                  onSelect(item);
+                }
+              }}
               onMouseMove={() => onActivate(index)}
             >
               <Icon className={styles.optionIcon} aria-hidden="true" />

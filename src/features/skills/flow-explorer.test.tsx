@@ -4,7 +4,7 @@ import { FlowExplorer } from './flow-explorer';
 import { flowSteps } from './flow-steps';
 import { onRamps } from './on-ramps';
 
-function renderExplorer() {
+function setupExplorer() {
   const user = userEvent.setup();
   render(<FlowExplorer steps={flowSteps} onRamps={onRamps} />);
   return user;
@@ -32,14 +32,14 @@ describe('FlowExplorer', () => {
     it('selects the step the url hash links to', () => {
       history.replaceState(null, '', '/skills#flow-tab-review');
 
-      renderExplorer();
+      setupExplorer();
 
       expect(screen.getByRole('tab', { selected: true })).toHaveAccessibleName(/review/);
       expect(shownPanelTitle()).toBe('/hb:review');
     });
 
     it('lists the eight steps as tabs with triage selected', () => {
-      renderExplorer();
+      setupExplorer();
 
       const tabs = screen.getAllByRole('tab');
       expect(tabs).toHaveLength(8);
@@ -48,14 +48,14 @@ describe('FlowExplorer', () => {
     });
 
     it('ships every panel in the html, hiding the inactive ones', () => {
-      renderExplorer();
+      setupExplorer();
 
       expect(screen.getAllByRole('tabpanel', { hidden: true })).toHaveLength(8);
       expect(screen.getAllByRole('tabpanel')).toHaveLength(1);
     });
 
     it('hides inactive panels until find in page reaches them', () => {
-      renderExplorer();
+      setupExplorer();
 
       const inactive = screen
         .getAllByRole('tabpanel', { hidden: true })
@@ -69,7 +69,7 @@ describe('FlowExplorer', () => {
     });
 
     it('keeps only the selected tab in the tab order', () => {
-      renderExplorer();
+      setupExplorer();
 
       const tabIndexes = screen.getAllByRole('tab').map((tab) => tab.getAttribute('tabindex'));
       expect(tabIndexes).toEqual(['0', ...Array(7).fill('-1')]);
@@ -78,7 +78,7 @@ describe('FlowExplorer', () => {
 
   describe('user interactions', () => {
     it('shows a step when its tab is clicked', async () => {
-      const user = renderExplorer();
+      const user = setupExplorer();
 
       await user.click(screen.getByRole('tab', { name: /build/ }));
 
@@ -87,7 +87,7 @@ describe('FlowExplorer', () => {
     });
 
     it('moves the selection and focus with the arrow keys', async () => {
-      const user = renderExplorer();
+      const user = setupExplorer();
 
       await user.click(screen.getByRole('tab', { name: /triage/ }));
       await user.keyboard('{ArrowRight}');
@@ -103,7 +103,7 @@ describe('FlowExplorer', () => {
     });
 
     it('writes the selected step to the url hash', async () => {
-      const user = renderExplorer();
+      const user = setupExplorer();
 
       await user.click(screen.getByRole('tab', { name: /triage/ }));
       await user.keyboard('{ArrowRight}');
@@ -112,7 +112,7 @@ describe('FlowExplorer', () => {
     });
 
     it('selects the step a changed hash links to', async () => {
-      renderExplorer();
+      setupExplorer();
 
       window.location.hash = '#flow-tab-to-pr';
 
@@ -121,7 +121,7 @@ describe('FlowExplorer', () => {
     });
 
     it('selects the step whose panel find in page reveals', () => {
-      renderExplorer();
+      setupExplorer();
       const panel = panelOf('review');
 
       act(() => {
@@ -134,7 +134,7 @@ describe('FlowExplorer', () => {
     });
 
     it('wraps around at either end', async () => {
-      const user = renderExplorer();
+      const user = setupExplorer();
 
       await user.click(screen.getByRole('tab', { name: /triage/ }));
       await user.keyboard('{ArrowLeft}');
@@ -145,7 +145,7 @@ describe('FlowExplorer', () => {
     });
 
     it('jumps to the first and last step with Home and End', async () => {
-      const user = renderExplorer();
+      const user = setupExplorer();
 
       await user.click(screen.getByRole('tab', { name: /review/ }));
       await user.keyboard('{End}');
@@ -158,7 +158,7 @@ describe('FlowExplorer', () => {
     });
 
     it('selects the step an on-ramp merges at', async () => {
-      const user = renderExplorer();
+      const user = setupExplorer();
 
       const [link] = screen.getAllByRole('link', { name: 'Merges at review' });
       assert(link);
@@ -171,7 +171,7 @@ describe('FlowExplorer', () => {
 
   describe('edge cases', () => {
     it('keeps the selection when the hash links elsewhere', async () => {
-      const user = renderExplorer();
+      const user = setupExplorer();
 
       await user.click(screen.getByRole('tab', { name: /build/ }));
       window.location.hash = '#tdd';
@@ -181,7 +181,7 @@ describe('FlowExplorer', () => {
     });
 
     it('ignores other keys', async () => {
-      const user = renderExplorer();
+      const user = setupExplorer();
 
       await user.click(screen.getByRole('tab', { name: /grill/ }));
       await user.keyboard('a');

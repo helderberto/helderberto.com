@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Post detail v2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Sora:wght@600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}
+.enter{animation:enter .7s cubic-bezier(.16,1,.3,1) both}
+.lift{transition:transform .25s cubic-bezier(.2,0,0,1)}.lift:hover{transform:translateY(-3px)}
+.draw{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}.draw:hover{background-size:100% 1px}
+.fade{transition:background-color .25s,color .25s,border-color .25s,box-shadow .25s}
+@keyframes grow{from{width:0}}.progress{animation:grow 1.2s cubic-bezier(.16,1,.3,1) both}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="background: {{t.bg}}; color: {{t.text}}; font-family: Geist, system-ui, sans-serif; min-height: 3300px">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 3vw, 32px); height: 68px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px">
+<a href="#" style="display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -0.02em"><svg width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="{{a}}" stroke-width="7" stroke-linecap="round" aria-hidden="true"><path d="M18 14 V50"/><path d="M18 36 A14 14 0 0 1 46 36 V50"/><circle cx="18" cy="12" r="5.5" fill="{{t.bg}}"/><circle cx="18" cy="52" r="5.5" fill="{{a}}"/><circle cx="46" cy="52" r="5.5" fill="{{a}}"/></svg><span style="font-family: Sora, Geist, sans-serif">helderberto</span></a>
+<div style="display: flex; gap: clamp(14px, 2vw, 26px); font-size: 14px; flex-wrap: wrap; align-items: center"><a href="#" aria-current="page" style="color: {{t.text}}">Posts</a><a href="#" style="color: {{t.sub}}">Projects</a><a href="#" style="color: {{t.sub}}">Skills</a><a href="#" style="color: {{t.sub}}">About</a>
+<button type="button" aria-label="Open command palette" aria-keyshortcuts="Meta+K Control+K" style="font-family: 'Geist Mono', monospace; font-size: 12px; color: {{t.sub}}; background: none; border: 1px solid {{t.line2}}; border-radius: 6px; padding: 5px 8px; cursor: pointer">⌘K</button>
+<div role="radiogroup" aria-label="Appearance" style="display: flex; gap: 2px; padding: 3px; border: 1px solid {{t.line2}}; border-radius: 9px"><button type="button" role="radio" aria-checked="true" aria-label="System" style="display: flex; padding: 6px; border: none; border-radius: 6px; cursor: pointer; color: {{t.text}}; background: {{t.line2}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></button><button type="button" role="radio" aria-checked="false" aria-label="Light" style="display: flex; padding: 6px; border: none; border-radius: 6px; cursor: pointer; color: {{t.dim}}; background: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m4.9 19.1 1.4-1.4"/><path d="m17.7 6.3 1.4-1.4"/></svg></button><button type="button" role="radio" aria-checked="false" aria-label="Dark" style="display: flex; padding: 6px; border: none; border-radius: 6px; cursor: pointer; color: {{t.dim}}; background: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg></button></div>
+</div>
+</nav>
+<div aria-hidden="true" style="position: sticky; top: 0; z-index: 2; height: 3px; background: {{t.line}}"><div class="progress" style="height: 3px; width: 46%; background: linear-gradient(90deg, {{a}}, {{t.mauve}})"></div></div>
+<div style="border-bottom: 1px solid {{t.line}}">
+<header class="enter" style="max-width: 1200px; margin: 0 auto; border-left: 1px solid {{t.line}}; border-right: 1px solid {{t.line}}; box-sizing: border-box; background-image: radial-gradient(ellipse 45% 70% at 15% 0%, {{glow}}, transparent 70%), radial-gradient(ellipse 40% 60% at 45% 0%, {{t.mauve}}22, transparent 70%), linear-gradient({{t.grid}} 1px, transparent 1px), linear-gradient(90deg, {{t.grid}} 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px; padding: clamp(64px, 9vw, 112px) clamp(20px, 5vw, 72px) clamp(48px, 6vw, 72px); display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-family: 'Geist Mono', monospace; font-size: 12px"><a href="#" class="draw" style="color: {{t.sub}}">← Writing</a><span style="color: {{t.line2}}">/</span><span style="color: {{a}}">agents</span><span style="color: {{a}}">workflow</span></div>
+<h1 style="margin: 0; font-size: clamp(40px, 6.4vw, 88px); line-height: .98; letter-spacing: -0.058em; font-weight: 600; max-width: 1000px; text-wrap: balance">Steer Your Coding Agents, Don't Babysit Them</h1>
+<p style="margin: 0; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.5; color: {{t.sub}}; max-width: 720px">I was the doorman for my coding agents. Now I steer: I label issues agent-ready in the evening, agents work through them in parallel sandboxes overnight, and I review in the morning.</p>
+<div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+<span style="display: flex; padding: 6px; border-radius: 12px; background: {{t.panel}}; border: 1px solid {{t.line2}}"><svg width="40" height="40" viewBox="0 0 64 64" fill="none" stroke="{{a}}" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M18 14 V50"/><path d="M18 36 A14 14 0 0 1 46 36 V50"/><circle cx="18" cy="12" r="5.5" fill="{{t.panel}}"/><circle cx="18" cy="52" r="5.5" fill="{{a}}"/><circle cx="46" cy="52" r="5.5" fill="{{a}}"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Helder Burato Berto</span><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: {{t.dim}}"><time datetime="2026-12-06">Dec 6, 2026</time></span></span>
+<button type="button" class="lift" style="margin-left: auto; cursor: pointer; display: flex; align-items: center; gap: 8px; border: 1px solid {{t.line2}}; background: none; color: {{t.text}}; border-radius: 10px; padding: 10px 14px; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy link</button>
+</div>
+</header>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; border-left: 1px solid {{t.line}}; border-right: 1px solid {{t.line}}; box-sizing: border-box; display: flex; flex-wrap: wrap; border-bottom: 1px solid {{t.line}}">
+<nav aria-label="On this page" style="flex: 1 1 200px; padding: 48px clamp(20px, 2.5vw, 32px); display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .06em; color: {{t.dim}}">ON THIS PAGE</span><div style="height: 10px"></div><a href="#" style="display: block; padding: 7px 0 7px 12px; font-size: 14px; line-height: 1.4; border-left: 2px solid {{t.line2}}; color: {{t.sub}}">I was the doorman</a><a href="#" style="display: block; padding: 7px 0 7px 26px; font-size: 14px; line-height: 1.4; border-left: 2px solid {{t.line2}}; color: {{t.sub}}">Why auto-accept wasn't enough</a><a href="#" style="display: block; padding: 7px 0 7px 26px; font-size: 14px; line-height: 1.4; border-left: 2px solid {{t.line2}}; color: {{t.sub}}">Automated, or safe</a><a href="#" aria-current="location" style="display: block; padding: 7px 0 7px 12px; font-size: 14px; line-height: 1.4; border-left: 2px solid {{a}}; color: {{t.text}}">Three layers, three jobs</a><a href="#" style="display: block; padding: 7px 0 7px 12px; font-size: 14px; line-height: 1.4; border-left: 2px solid {{t.line2}}; color: {{t.sub}}">From an idea to merged code</a></nav>
+<article style="flex: 999 1 560px; min-width: 0; max-width: 720px; padding: 48px clamp(20px, 4vw, 56px) 80px; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-size: 18px; line-height: 1.8">In the evening, I label a few GitHub issues <code style="font-family: 'Geist Mono', monospace; font-size: .88em; background: {{t.panel}}; border: 1px solid {{t.line2}}; border-radius: 6px; padding: 1px 6px">agent-ready</code> across my personal projects. By morning, most of them are merged: written, tested and checked by coding agents that never asked me a thing.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.8">Getting there changed my job. I stopped approving what my agents do, and started steering them. I decide what gets built, and I review what comes back.</p>
+<h2 id="layers" style="margin: 28px 0 0; font-size: clamp(26px, 2.8vw, 32px); letter-spacing: -0.035em; font-weight: 600; scroll-margin-top: 96px">Three layers, three jobs</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.8">sandwright doesn't do this alone. It sits between two other pieces, and each one has a single job:</p>
+<div style="overflow-x: auto; border: 1px solid {{t.line2}}; border-radius: 12px"><table style="width: 100%; border-collapse: collapse; font-size: 15px"><thead><tr style="background: {{t.panel}}; text-align: left"><th scope="col" style="padding: 12px 16px; border-bottom: 1px solid {{t.line2}}">Layer</th><th scope="col" style="padding: 12px 16px; border-bottom: 1px solid {{t.line2}}">Its job</th></tr></thead><tbody><tr><td style="padding: 12px 16px; border-bottom: 1px solid {{t.line}}; font-family: 'Geist Mono', monospace; font-size: 14px; color: {{a}}">agent-skills</td><td style="padding: 12px 16px; border-bottom: 1px solid {{t.line}}; color: {{t.sub}}"><strong>How</strong> to work: my workflow, written as skills the agent loads</td></tr><tr><td style="padding: 12px 16px; border-bottom: 1px solid {{t.line}}; font-family: 'Geist Mono', monospace; font-size: 14px; color: {{a}}">sandwright</td><td style="padding: 12px 16px; border-bottom: 1px solid {{t.line}}; color: {{t.sub}}"><strong>What</strong> runs and <strong>when</strong>: picks tasks, runs them in parallel, merges</td></tr><tr><td style="padding: 12px 16px; border-bottom: 1px solid {{t.line}}; font-family: 'Geist Mono', monospace; font-size: 14px; color: {{a}}">Sandcastle</td><td style="padding: 12px 16px; border-bottom: 1px solid {{t.line}}; color: {{t.sub}}"><strong>Where</strong> it runs: a sandbox, a git worktree and a branch for each agent</td></tr></tbody></table></div>
+<figure style="margin: 8px 0; padding: 28px; border: 1px solid {{t.line2}}; border-radius: 16px; background-image: radial-gradient({{t.grid}} 1px, transparent 1px); background-size: 16px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px" role="img" aria-label="I plan with agent-skills and write agent-ready issues. sandwright picks them and starts one agent per issue inside a Sandcastle sandbox, with my skills loaded. sandwright checks each branch. Work that passes is merged and comes back to me. Work that fails goes back to the agent.">
+<div style="border: 1px solid {{t.line2}}; background: {{t.panel}}; border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.45; text-align: center"><strong>Me, with agent-skills</strong><br>plan and write issues</div><div style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{t.dim}}"><span>agent-ready issues</span><span aria-hidden="true" style="color: {{a}}">↓</span></div><div style="border: 1px solid {{a}}; background: {{t.panel}}; border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.45; text-align: center"><strong>sandwright</strong><br>picks the ready ones</div><div style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{t.dim}}"><span>one agent each</span><span aria-hidden="true" style="color: {{a}}">↓</span></div><div style="border: 1px solid {{t.line2}}; background: {{t.panel}}; border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.45; text-align: center"><strong>Sandcastle sandbox</strong><br>agent + my skills</div><div style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{t.dim}}"><span>its branch</span><span aria-hidden="true" style="color: {{a}}">↓</span></div><div style="border: 1px solid {{a}}; background: {{t.panel}}; border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.45; text-align: center"><strong>sandwright</strong><br>checks pass?</div>
+<div style="display: flex; gap: 24px; font-family: 'Geist Mono', monospace; font-size: 12px"><span style="color: {{t.green}}">yes → merged, back to me</span><span style="color: {{t.dim}}">no → back to the sandbox</span></div>
+</figure>
+<p style="margin: 0; font-size: 18px; line-height: 1.8">The name comes from Sandcastle, too. A <em>wright</em> is a maker, like a shipwright or a playwright. A sandwright builds in sand: the sand is Sandcastle, and the builders are the agents.</p>
+<h2 id="steps" style="margin: 28px 0 0; font-size: clamp(26px, 2.8vw, 32px); letter-spacing: -0.035em; font-weight: 600; scroll-margin-top: 96px">From an idea to merged code</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.8">Here's the whole loop with one feature: a dark mode toggle for this blog. I plan in the evening, the agents work overnight, and I review in the morning.</p>
+<div style="border: 1px solid #313244; border-radius: 12px; overflow: hidden; background: #1e1e2e">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 16px; border-bottom: 1px solid #313244; font-family: 'Geist Mono', monospace; font-size: 12px; color: #a6adc8"><span>plaintext</span><button type="button" aria-label="Copy code" style="cursor: pointer; border: 1px solid #45475a; background: none; color: #cdd6f4; border-radius: 7px; padding: 5px 9px; font-size: 12px">Copy</button></div>
+<div style="padding: 16px 18px; font-family: 'Geist Mono', monospace; font-size: 14px; line-height: 1.8; color: #cdd6f4"><div><span style="color: #cba6f7">/hb:grill</span> dark mode</div><div><span style="color: #cba6f7">/hb:to-spec</span> dark-mode</div><div><span style="color: #cba6f7">/hb:to-tickets</span> dark-mode</div></div>
+</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.8"><code style="font-family: 'Geist Mono', monospace; font-size: .88em; background: {{t.panel}}; border: 1px solid {{t.line2}}; border-radius: 6px; padding: 1px 6px">/hb:grill</code> interviews me until the plan has no open questions. <code style="font-family: 'Geist Mono', monospace; font-size: .88em; background: {{t.panel}}; border: 1px solid {{t.line2}}; border-radius: 6px; padding: 1px 6px">/hb:to-spec</code> writes the spec as a GitHub issue. <code style="font-family: 'Geist Mono', monospace; font-size: .88em; background: {{t.panel}}; border: 1px solid {{t.line2}}; border-radius: 6px; padding: 1px 6px">/hb:to-tickets</code> slices the spec into small sub-issues, each one a thin slice an agent can finish in one sitting.</p>
+</article>
+<aside aria-label="Related" style="flex: 1 1 240px; padding: 48px clamp(20px, 2.5vw, 32px); display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .06em; color: {{t.dim}}">BUILT IN THIS POST</span>
+<a href="#" class="lift" style="border: 1px solid {{t.line2}}; background: {{t.panel}}; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; background-image: radial-gradient(ellipse 80% 70% at 100% 0%, {{glow}}, transparent 70%)"><span style="font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 500">sandwright</span><span style="font-size: 14px; line-height: 1.55; color: {{t.sub}}">Run coding agents in parallel, each in its own sandbox. Lands what passes.</span><span style="font-size: 13px; color: {{a}}">View on GitHub ↗</span></a>
+<a href="#" class="lift" style="border: 1px solid {{t.line2}}; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 500">agent-skills</span><span style="font-size: 14px; line-height: 1.55; color: {{t.sub}}">The workflow the agents load.</span><span style="font-size: 13px; color: {{a}}">See the skills →</span></a>
+</aside>
+</div>
+<section style="max-width: 1200px; margin: 0 auto; border-left: 1px solid {{t.line}}; border-right: 1px solid {{t.line}}; box-sizing: border-box; border-bottom: 1px solid {{t.line}}; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr))">
+<a href="#" class="lift" style="padding: 40px clamp(20px, 4vw, 56px); border-right: 1px solid {{t.line}}; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: {{t.dim}}">← PREVIOUS</span><span style="font-size: 22px; font-weight: 600; letter-spacing: -0.03em">Debugging in the Agentic Era</span></a>
+<div style="padding: 40px clamp(20px, 4vw, 56px); display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: {{t.dim}}">DISCUSSION</span><span style="font-size: 16px; color: {{t.sub}}">Comments from GitHub Discussions load here.</span></div>
+</section>
+<footer style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 8vw, 96px) clamp(20px, 4vw, 48px) 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
+<p style="margin: 0; font-size: clamp(56px, 10vw, 120px); line-height: 0.9; letter-spacing: -0.06em; font-weight: 600; background: linear-gradient(100deg, {{t.text}} 25%, {{a}} 70%, {{t.mauve}}); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: Sora, Geist, sans-serif; padding-bottom: .08em">helderberto</p>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-family: 'Geist Mono', monospace; font-size: 13px; color: {{t.dim}}">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{t.green}}"></span>Now: Braga, Portugal · PagerDuty · building sandwright</span>
+<div style="display: flex; gap: 24px; flex-wrap: wrap"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">RSS</a><a href="#" style="color: {{t.text}}">hello@helderberto.com</a></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"flavor":{"editor":"enum","options":["mocha","latte"],"default":"mocha"},"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+
+renderVals() {
+const themes = {
+mocha: { bg: '#11111b', panel: '#181825', line: '#26263a', line2: '#313244', grid: '#191927', text: '#cdd6f4', sub: '#a6adc8', dim: '#7f849c', ghost: '#1e1e2e', brand: '#ff5c8a', mauve: '#cba6f7', peach: '#fab387', green: '#a6e3a1', blue: '#89b4fa', sky: '#89dceb', yellow: '#f9e2af' },
+latte: { bg: '#eff1f5', panel: '#e6e9ef', line: '#d4d8e1', line2: '#bcc0cc', grid: '#e4e7ee', text: '#4c4f69', sub: '#5c5f77', dim: '#65687e', ghost: '#dce0e8', brand: '#d20f39', mauve: '#8839ef', peach: '#fe640b', green: '#40a02b', blue: '#1e66f5', sky: '#04a5e5', yellow: '#df8e1d' }
+};
+const t = themes[this.props.flavor] ?? themes.mocha;
+const a = t.brand;
+const glow = a + '24';
+return { t, a, glow };
+}
+}
+</script>
+</body>
+</html>

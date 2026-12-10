@@ -1,0 +1,94 @@
+/* Catppuccin Mocha (dark) and Latte (light), with coral and mauve as the brand pair. */
+:root,
+[data-theme='light'] {
+  --bg: #eff1f5;
+  --surface: #e6e9ef;
+  --raised: #dce0e8;
+  --line: #d4d8e1;
+  --line-strong: #bcc0cc;
+  --text: #4c4f69;
+  --muted: #5c5f77;
+  --subtle: #65687e;
+  --brand: #d20f39;
+  --brand-2: #8839ef;
+  --success: #40a02b;
+  --warning: #df8e1d;
+  --info: #1e66f5;
+  --peach: #fe640b;
+}
+
+[data-theme='dark'] {
+  --bg: #11111b;
+  --surface: #181825;
+  --raised: #1e1e2e;
+  --line: #26263a;
+  --line-strong: #313244;
+  --text: #cdd6f4;
+  --muted: #a6adc8;
+  --subtle: #7f849c;
+  --brand: #ff5c8a;
+  --brand-2: #cba6f7;
+  --success: #a6e3a1;
+  --warning: #f9e2af;
+  --info: #89b4fa;
+  --peach: #fab387;
+}
+
+/* Type, spacing, radius and layout. rem only; 1rem = 16px. */
+:root {
+  --font-sans: 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --font-brand: 'Sora', 'Geist', sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-lede: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-h2: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  --text-h1: clamp(2.5rem, 1.4rem + 4.6vw, 5rem);
+  --text-display: clamp(2.75rem, 1.4rem + 5.6vw, 5.25rem);
+  --text-wordmark: clamp(3.5rem, 1.5rem + 8vw, 7.5rem);
+
+  --leading-tight: 1;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+  --leading-article: 1.8;
+  --tracking-display: -0.05em;
+  --tracking-heading: -0.035em;
+  --tracking-wordmark: -0.04em;
+  --tracking-label: 0.06em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-section: clamp(3.5rem, 2rem + 5vw, 6rem);
+  --space-gutter: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1rem;
+  --radius-pill: 62.5rem;
+
+  --page-max: 75rem;
+  --measure: 45rem;
+  --grid-cell: 4rem;
+  --hairline: 0.0625rem solid var(--line);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 200ms;
+  --duration-enter: 700ms;
+}

@@ -3,7 +3,7 @@ import { assert, describe, expect, it, vi } from 'vitest';
 import { OnRampList } from './on-ramp-list';
 import { onRamps } from './on-ramps';
 
-function renderList() {
+function setupList() {
   const onSelectStep = vi.fn();
   render(
     <OnRampList
@@ -17,7 +17,7 @@ function renderList() {
 
 describe('OnRampList', () => {
   it('lists each on-ramp with its command and where it merges', () => {
-    renderList();
+    setupList();
 
     expect(screen.getByRole('heading', { level: 3, name: 'On-ramps' })).toBeInTheDocument();
     expect(screen.getAllByRole('listitem')).toHaveLength(6);
@@ -30,7 +30,7 @@ describe('OnRampList', () => {
 
   it('selects the step an on-ramp merges at', async () => {
     const user = userEvent.setup();
-    const onSelectStep = renderList();
+    const onSelectStep = setupList();
 
     const [link] = screen.getAllByRole('link', { name: 'Merges at triage' });
     assert(link);

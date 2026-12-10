@@ -85,7 +85,7 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
 
   return (
     <div className={styles.explorer}>
-      <div role="tablist" aria-label="Main flow" className={styles.rail} onKeyDown={onKeyDown}>
+      <div role="tablist" aria-label="Main flow" className={styles.rail}>
         {steps.map((step, index) => (
           <button
             key={step.name}
@@ -100,6 +100,7 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
             tabIndex={index === selected ? 0 : -1}
             className={styles.tab}
             onClick={() => select(index)}
+            onKeyDown={onKeyDown}
           >
             <span className={styles.number} aria-hidden="true">
               {String(index + 1).padStart(2, '0')}

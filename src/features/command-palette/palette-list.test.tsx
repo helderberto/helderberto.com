@@ -57,6 +57,26 @@ describe('PaletteList', () => {
       expect(onSelect).toHaveBeenCalledWith(items[1]);
     });
 
+    it('selects a focused item with Enter', async () => {
+      const user = userEvent.setup();
+      const { onSelect } = renderList();
+
+      screen.getByRole('option', { name: 'Post B' }).focus();
+      await user.keyboard('{Enter}');
+
+      expect(onSelect).toHaveBeenCalledWith(items[2]);
+    });
+
+    it('ignores other keys on a focused item', async () => {
+      const user = userEvent.setup();
+      const { onSelect } = renderList();
+
+      screen.getByRole('option', { name: 'Post B' }).focus();
+      await user.keyboard('a');
+
+      expect(onSelect).not.toHaveBeenCalled();
+    });
+
     it('activates the item under the mouse', async () => {
       const user = userEvent.setup();
       const { onActivate } = renderList();
