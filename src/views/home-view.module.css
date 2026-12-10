@@ -10,7 +10,3 @@
   margin: 0 auto;
   border-inline: var(--hairline);
 }
-
-.writing {
-  padding: var(--space-section) var(--space-gutter);
-}
