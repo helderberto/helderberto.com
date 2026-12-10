@@ -1,6 +1,6 @@
 import { render, screen } from '@/lib/testing-library';
 import { describe, expect, it } from 'vitest';
-import { installOptions } from './install-options';
+import { ANY_AGENT, HERO_AGENTS, installOptions } from './install-options';
 import { SkillsHero } from './skills-hero';
 
 function renderHero() {
@@ -22,12 +22,20 @@ describe('SkillsHero', () => {
     expect(screen.getByText('agent-skills · 43 skills · 4 agents')).toBeInTheDocument();
   });
 
-  it('offers install tabs and the command of the first agent', () => {
+  it('offers install tabs for the hero agents, Claude Code selected first', () => {
     renderHero();
 
+    const claude = installOptions.find((option) => option.agent === HERO_AGENTS[0]);
     expect(screen.getByRole('tablist', { name: 'Install for' })).toBeInTheDocument();
-    expect(screen.getByText(installOptions[0]?.commands[0] ?? '')).toHaveRole('code');
-    expect(screen.getByRole('button', { name: 'Copy install command' })).toBeInTheDocument();
+    expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([...HERO_AGENTS]);
+    expect(screen.getByRole('tab', { selected: true })).toHaveTextContent(HERO_AGENTS[0]);
+    expect(screen.getByText(claude?.commands[0] ?? '')).toHaveRole('code');
+  });
+
+  it('puts the any-agent option in the hero tabs', () => {
+    renderHero();
+
+    expect(screen.getByRole('tab', { name: ANY_AGENT })).toBeInTheDocument();
   });
 
   it('links to every other install option', () => {

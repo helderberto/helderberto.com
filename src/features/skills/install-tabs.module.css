@@ -9,13 +9,13 @@
 }
 
 .tabs {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
   gap: var(--space-1);
   padding: var(--space-1);
 }
 
 .tab {
-  flex: 1;
   min-height: 2.75rem;
   padding: var(--space-2);
   border: none;

@@ -1,5 +1,6 @@
 import { PageFrame, PageTransition } from '@/components';
 import {
+  ANY_AGENT,
   FlowDiagrams,
   FlowExplorer,
   FlowSelectionProvider,
@@ -20,7 +21,8 @@ interface SkillsViewProps {
   diagrams: string[];
 }
 
-const installCommand = installOptions[0]?.commands[0] ?? '';
+const installCommand =
+  installOptions.find((option) => option.agent === ANY_AGENT)?.commands[0] ?? '';
 
 export function SkillsView({ catalog, diagrams }: SkillsViewProps) {
   const [review = '', build = ''] = diagrams;
