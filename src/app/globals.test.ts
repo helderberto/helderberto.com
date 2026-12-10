@@ -93,3 +93,9 @@ describe('menu token values', () => {
     expect(globals.light['--shade']).toBe('rgb(76 79 105 / 0.25)');
   });
 });
+
+describe('menu scroll lock', () => {
+  it('locks the body scroll while the mobile menu is open', () => {
+    expect(read('src/app/globals.css')).toMatch(/body:has\(#menu\)\s*{\s*overflow:\s*hidden/);
+  });
+});

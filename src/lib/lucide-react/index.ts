@@ -7,6 +7,7 @@ export {
   Home,
   Link as LinkIcon,
   Linkedin,
+  Menu,
   Monitor,
   Moon,
   Rss,
@@ -15,5 +16,6 @@ export {
   Terminal,
   User,
   Wrench,
+  X,
 } from 'lucide-react';
 export type { LucideIcon } from 'lucide-react';

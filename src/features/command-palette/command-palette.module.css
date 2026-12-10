@@ -45,6 +45,21 @@
   }
 }
 
+@media (max-width: 39.9375rem) {
+  .trigger {
+    justify-content: center;
+    width: var(--tap);
+    height: var(--tap);
+    padding: 0;
+    background: var(--bg);
+  }
+
+  .triggerLabel,
+  .kbd {
+    display: none;
+  }
+}
+
 .kbd {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
