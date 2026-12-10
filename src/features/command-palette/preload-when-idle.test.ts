@@ -1,4 +1,3 @@
-import { describe, expect, it, vi } from 'vitest';
 import { preloadWhenIdle } from './preload-when-idle';
 
 const fakeWindow = (readyState: DocumentReadyState) => {

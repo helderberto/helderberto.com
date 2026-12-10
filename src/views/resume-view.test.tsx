@@ -1,6 +1,5 @@
 import * as resumeData from '@/features/resume';
 import { render, screen } from '@/lib/testing-library';
-import { assert, describe, expect, it, vi } from 'vitest';
 import { ResumeView } from './resume-view';
 
 const FARFETCH_TECH =

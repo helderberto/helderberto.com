@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { LANGUAGE_COLORS, languageColor } from './language-color';
 
 describe('languageColor', () => {

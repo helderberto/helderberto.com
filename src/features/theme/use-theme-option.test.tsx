@@ -1,7 +1,6 @@
 import { renderHook, act } from '@/lib/testing-library';
 import { useTheme } from '@/lib/next-themes';
 import { renderToString } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_THEME } from './theme-options';
 import { useThemeOption } from './use-theme-option';
 

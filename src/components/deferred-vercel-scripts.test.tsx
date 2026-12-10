@@ -1,5 +1,4 @@
 import { act, render, screen } from '@/lib/testing-library';
-import { describe, expect, it, vi } from 'vitest';
 import { DeferredVercelScripts } from './deferred-vercel-scripts';
 
 vi.mock('@vercel/analytics/react', () => ({

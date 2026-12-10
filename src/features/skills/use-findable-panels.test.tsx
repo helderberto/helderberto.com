@@ -1,6 +1,5 @@
 import { act, render, screen } from '@/lib/testing-library';
 import { useState } from 'react';
-import { describe, expect, it } from 'vitest';
 import { useFindablePanels } from './use-findable-panels';
 
 function Panels() {

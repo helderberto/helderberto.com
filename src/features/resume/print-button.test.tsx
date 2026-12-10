@@ -1,5 +1,4 @@
 import { render, screen, userEvent } from '@/lib/testing-library';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { PrintButton } from './print-button';
 
 const PAGE_TITLE = 'Resume | Helder Burato Berto';

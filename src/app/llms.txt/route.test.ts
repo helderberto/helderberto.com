@@ -3,7 +3,6 @@ import { aboutLede } from '@/features/about/about-copy';
 import * as posts from '@/features/posts';
 import { PROJECTS_LEDE } from '@/features/projects/projects-content';
 import { SKILLS_LEDE } from '@/features/skills/skills-content';
-import { describe, expect, it, vi } from 'vitest';
 import { GET } from './route';
 
 describe('GET /llms.txt', () => {

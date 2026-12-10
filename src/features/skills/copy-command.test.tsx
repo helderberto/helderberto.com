@@ -1,5 +1,4 @@
 import { act, render, screen, userEvent } from '@/lib/testing-library';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CopyCommand } from './copy-command';
 
 const command = 'npx skills add helderberto/agent-skills';

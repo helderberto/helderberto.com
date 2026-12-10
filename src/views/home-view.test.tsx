@@ -1,6 +1,5 @@
 import { CAREER_TITLE, FEATURES, HERO_HEADLINE, SANDWRIGHT } from '@/features/home';
 import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { HomeView } from './home-view';
 
 const posts = [

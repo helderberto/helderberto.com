@@ -1,5 +1,4 @@
 import { render, screen, userEvent, within } from '@/lib/testing-library';
-import { describe, expect, it, vi } from 'vitest';
 import type { PaletteItem } from './palette-items';
 import { PaletteList } from './palette-list';
 

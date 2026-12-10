@@ -1,5 +1,4 @@
 import type { SkillAgentDto, SkillDto, SkillsCatalogDto } from '@/types/skills';
-import { describe, expect, it } from 'vitest';
 import { toSkillsCatalog } from './catalog-mapper';
 
 const skillDto: SkillDto = {

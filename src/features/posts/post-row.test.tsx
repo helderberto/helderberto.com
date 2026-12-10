@@ -1,5 +1,4 @@
 import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { PostRow } from './post-row';
 
 const post = { slug: 'hello', title: 'Hello World', date: '2024-03-04', excerpt: '' };

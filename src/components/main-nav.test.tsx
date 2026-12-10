@@ -1,6 +1,5 @@
 import { render, screen } from '@/lib/testing-library';
 import { usePathname } from 'next/navigation';
-import { describe, expect, it, vi } from 'vitest';
 import { MainNav } from './main-nav';
 
 vi.mock('next/navigation', () => ({ usePathname: vi.fn() }));

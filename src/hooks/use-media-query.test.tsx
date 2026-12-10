@@ -1,5 +1,4 @@
 import { act, renderHook } from '@/lib/testing-library';
-import { describe, expect, it, vi } from 'vitest';
 import { useMediaQuery } from './use-media-query';
 
 const stubMatchMedia = (initial: boolean) => {

@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { SAFE_AREA, SHARE_COLORS, SHARE_SIZE, TITLE_MAX_WIDTH } from './share-tokens';
 
 describe('share tokens', () => {

@@ -1,7 +1,6 @@
 import { Giscus } from '@/lib/giscus';
 import { act, render, waitFor } from '@/lib/testing-library';
 import { useTheme } from '@/lib/next-themes';
-import { describe, expect, it, vi } from 'vitest';
 import { Comments, COMMENTS_ROOT_MARGIN } from './comments';
 
 vi.mock('@giscus/react', () => ({ default: vi.fn(() => null) }));

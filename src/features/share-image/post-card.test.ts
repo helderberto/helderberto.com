@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { postCard } from './post-card';
 
 describe('postCard', () => {

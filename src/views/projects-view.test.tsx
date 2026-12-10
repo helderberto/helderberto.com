@@ -1,7 +1,6 @@
 import { FEATURED_NAMES } from '@/features/projects';
 import { render, screen } from '@/lib/testing-library';
 import type { Project } from '@/types/project';
-import { describe, expect, it } from 'vitest';
 import { ProjectsView } from './projects-view';
 
 const make = (name: string): Project => ({

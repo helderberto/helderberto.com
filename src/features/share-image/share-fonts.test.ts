@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { loadShareFonts, SHARE_FONT_FILES } from './share-fonts';
 
 describe('loadShareFonts', () => {

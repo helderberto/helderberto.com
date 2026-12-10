@@ -1,7 +1,6 @@
 import { act, screen, waitFor, type UserEvent } from '@/lib/testing-library';
 import { NAV_LINKS } from '@/components/nav-links';
 import { renderToString } from 'react-dom/server';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CommandPalette } from './command-palette';
 import { PALETTE_GROUPS, RECENT_POSTS_COUNT } from './palette-items';
 

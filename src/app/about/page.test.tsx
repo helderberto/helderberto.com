@@ -1,7 +1,6 @@
 import { aboutHeadline } from '@/features/about';
 import * as posts from '@/features/posts';
 import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it, vi } from 'vitest';
 import AboutPage, { metadata } from './page';
 
 describe('AboutPage', () => {

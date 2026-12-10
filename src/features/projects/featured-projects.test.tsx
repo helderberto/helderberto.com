@@ -1,6 +1,5 @@
 import { render, screen } from '@/lib/testing-library';
 import type { Project } from '@/types/project';
-import { describe, expect, it } from 'vitest';
 import { FeaturedProjects } from './featured-projects';
 import { GROVE_SESSIONS, SANDWRIGHT_COMMAND, SANDWRIGHT_LANES } from './illustrative-data';
 

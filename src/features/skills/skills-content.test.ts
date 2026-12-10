@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { SKILLS_HEADING, SKILLS_LEDE } from './skills-content';
 
 describe('skills content', () => {

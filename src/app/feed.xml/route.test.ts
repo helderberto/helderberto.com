@@ -1,5 +1,4 @@
 import * as posts from '@/features/posts';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GET } from './route';
 
 describe('GET /feed.xml', () => {

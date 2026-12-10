@@ -1,6 +1,5 @@
 import { OPEN_COMMAND_PALETTE_EVENT, shortcutKeys } from '@/features/command-palette';
 import { render, screen, userEvent } from '@/lib/testing-library';
-import { describe, expect, it, vi } from 'vitest';
 import { ExploreButton } from './explore-button';
 
 describe('ExploreButton', () => {

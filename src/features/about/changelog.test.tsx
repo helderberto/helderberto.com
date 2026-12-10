@@ -1,5 +1,4 @@
 import { render, screen, within } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { releases } from './career';
 import { Changelog } from './changelog';
 

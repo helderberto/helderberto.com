@@ -1,6 +1,5 @@
 import { render, screen } from '@/lib/testing-library';
 import * as posts from '@/features/posts';
-import { describe, expect, it, vi } from 'vitest';
 import PostsPage, { metadata } from './page';
 
 describe('PostsPage', () => {

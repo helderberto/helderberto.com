@@ -4,7 +4,6 @@ import { useTheme } from '@/lib/next-themes';
 import { usePathname } from 'next/navigation';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { DESKTOP_QUERY, MENU_ID, MobileMenu } from './mobile-menu';
 import { NAV_LINKS } from './nav-links';
 

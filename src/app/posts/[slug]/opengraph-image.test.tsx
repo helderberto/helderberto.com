@@ -2,7 +2,6 @@ import { siteConfig } from '@/config/site';
 import * as posts from '@/features/posts';
 import { SHARE_CONTENT_TYPE, SHARE_SIZE } from '@/features/share-image';
 import type { ReactElement } from 'react';
-import { assert, describe, expect, it, vi } from 'vitest';
 import Image, { alt, contentType, generateStaticParams, size } from './opengraph-image';
 
 const { ImageResponse } = vi.hoisted(() => ({

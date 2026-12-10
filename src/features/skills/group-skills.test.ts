@@ -1,5 +1,4 @@
 import type { Skill } from '@/types/skills';
-import { describe, expect, it } from 'vitest';
 import { groupSkills } from './group-skills';
 
 function skill(name: string, group: string): Skill {

@@ -1,6 +1,5 @@
 import { render, screen, within } from '@/lib/testing-library';
 import type { Post } from '@/types/post';
-import { describe, expect, it, vi } from 'vitest';
 import { WRITING_INTRO, WRITING_LIMIT, WritingList } from './writing-list';
 
 const makePost = (index: number): Post => ({

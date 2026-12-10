@@ -1,5 +1,4 @@
 import { render, screen, userEvent, within } from '@/lib/testing-library';
-import { assert, describe, expect, it } from 'vitest';
 import { EMPTY_MESSAGE, FILTER_LABEL, FILTER_SHORTCUT, PostsIndex } from './posts-index';
 
 const posts = [

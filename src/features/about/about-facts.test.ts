@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { getAboutFacts } from './about-facts';
 
 const posts = [{ date: '2026-03-24' }, { date: '2019-06-16' }, { date: '2021-01-02' }];

@@ -1,5 +1,4 @@
 import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { EmptyState } from './empty-state';
 
 describe('EmptyState', () => {

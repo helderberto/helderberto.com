@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { ANY_AGENT, HERO_AGENTS, installOptions } from './install-options';
 
 describe('installOptions', () => {

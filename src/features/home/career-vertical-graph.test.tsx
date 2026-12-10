@@ -1,6 +1,5 @@
 import { REVEAL_ATTRIBUTE } from '@/hooks/use-reveal-once';
 import { act, render, screen, userEvent } from '@/lib/testing-library';
-import { describe, expect, it, vi } from 'vitest';
 import {
   CAREER_AGENTS_LABEL,
   CAREER_COMPANIES,

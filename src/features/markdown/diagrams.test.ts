@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
 import { diagramHash, diagramsDirectory, mermaidBlocks } from './diagrams';
 
 const sourceDirectories = ['posts', 'content'].map((dir) => path.join(process.cwd(), dir));

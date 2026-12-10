@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { detailedExperience, earlierExperience } from './resume-data';
 
 describe('resume experience', () => {

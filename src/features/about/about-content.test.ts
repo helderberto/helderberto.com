@@ -1,5 +1,4 @@
 import fs from 'fs';
-import { describe, expect, it, vi } from 'vitest';
 import { getAboutContent } from './about-content';
 
 describe('getAboutContent', () => {

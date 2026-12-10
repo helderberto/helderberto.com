@@ -1,5 +1,4 @@
 import { render, screen, userEvent } from '@/lib/testing-library';
-import { assert, describe, expect, it, vi } from 'vitest';
 import { OnRampList } from './on-ramp-list';
 import { onRamps } from './on-ramps';
 

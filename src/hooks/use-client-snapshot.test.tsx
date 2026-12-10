@@ -1,6 +1,5 @@
 import { render, renderHook, screen } from '@/lib/testing-library';
 import { renderToString } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
 import { useClientSnapshot } from './use-client-snapshot';
 
 function Platform() {

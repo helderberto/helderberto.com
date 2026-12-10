@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { TITLE_MIN_SIZE, TITLE_STEPS } from './share-tokens';
 import { titleSize } from './title-size';
 

@@ -1,6 +1,5 @@
 import { NAV_LINKS } from '@/components/nav-links';
 import { screen } from '@/lib/testing-library';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { THEME_LABELS } from '@/features/theme';
 import { openPalette, posts, selectedOption } from './command-palette.test-utils';
 import { RECENT_POSTS_COUNT } from './palette-items';

@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
 import { metadata } from './layout';
 
 vi.mock('next/font/google', () => {

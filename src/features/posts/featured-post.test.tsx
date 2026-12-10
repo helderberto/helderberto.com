@@ -1,5 +1,4 @@
 import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { FEATURED_LABEL, FeaturedPost } from './featured-post';
 
 const post = {

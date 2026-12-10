@@ -1,5 +1,4 @@
 import * as posts from '@/features/posts';
-import { describe, expect, it, vi } from 'vitest';
 import sitemap from './sitemap';
 
 describe('sitemap', () => {

@@ -1,6 +1,5 @@
 import { siteConfig } from '@/config/site';
 import { render, screen, within } from '@/lib/testing-library';
-import { describe, expect, it, vi } from 'vitest';
 import { PostHeader } from './post-header';
 
 const base = { title: 'Hello', date: '2024-01-01' };

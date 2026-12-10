@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { CAREER_DOTS, CAREER_LINES, CAREER_YEARS } from './career-data';
 import { VERTICAL_GRAPH, verticalLines, verticalRows } from './career-vertical';
 

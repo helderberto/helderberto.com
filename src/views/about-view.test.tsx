@@ -1,7 +1,6 @@
 import { siteConfig } from '@/config/site';
 import { aboutHeadline, aboutLede, releases } from '@/features/about';
 import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { AboutView } from './about-view';
 
 const facts = [
