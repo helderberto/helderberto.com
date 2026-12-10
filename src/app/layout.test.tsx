@@ -1,6 +1,7 @@
 import { fontVariableClassNames } from '@/config/fonts';
 import * as posts from '@/features/posts';
 import { render, screen, userEvent } from '@/lib/testing-library';
+import { SYNC_THEME_SCRIPT } from '@/features/theme';
 import RootLayout, { metadata, viewport } from './layout';
 
 vi.mock('next/font/google', () => {
@@ -76,6 +77,12 @@ describe('RootLayout', () => {
     expect(
       document.querySelector('link[rel="alternate"][type="application/rss+xml"]'),
     ).toHaveAttribute('href', '/feed.xml');
+  });
+
+  it('restores the theme shared across subdomains before the page paints', async () => {
+    await renderLayout();
+
+    expect(document.head.querySelector('script')).toHaveTextContent(SYNC_THEME_SCRIPT);
   });
 
   it('emits Person and WebSite structured data', async () => {

@@ -8,3 +8,4 @@ export {
   type ThemeOption,
 } from './theme-options';
 export { useThemeOption } from './use-theme-option';
+export { SYNC_THEME_SCRIPT } from './theme-cookie';
