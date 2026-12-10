@@ -52,6 +52,13 @@ describe('CommandPalette', () => {
       expect(server).toHaveTextContent('⌘ K');
     });
 
+    it('names the trigger by its visible text', () => {
+      renderPalette();
+      const trigger = screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ });
+      expect(trigger).not.toHaveAttribute('aria-label');
+      expect(trigger).toHaveAccessibleName(trigger.textContent ?? '');
+    });
+
     it('starts closed', () => {
       const { dialog } = renderPalette();
       expect(dialog).not.toHaveAttribute('open');
@@ -85,12 +92,12 @@ describe('CommandPalette', () => {
     it('returns focus to the trigger on close', async () => {
       const { dialog } = await openPalette();
       act(() => dialog.close());
-      expect(screen.getByRole('button', { name: 'Open command palette' })).toHaveFocus();
+      expect(screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ })).toHaveFocus();
     });
 
     it('returns focus to the element focused before the shortcut', async () => {
       const { user, dialog } = renderPalette();
-      const trigger = screen.getByRole('button', { name: 'Open command palette' });
+      const trigger = screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ });
       trigger.focus();
       await user.keyboard('{Meta>}k{/Meta}');
       await user.keyboard('{Meta>}k{/Meta}');
@@ -124,7 +131,7 @@ describe('CommandPalette', () => {
       [
         'the trigger button',
         (user: UserEvent) =>
-          user.click(screen.getByRole('button', { name: 'Open command palette' })),
+          user.click(screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ })),
       ],
     ])('resets search and selection when reopened via %s', async (_, reopen) => {
       const { user, input, dialog } = await openPalette();

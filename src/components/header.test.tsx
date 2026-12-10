@@ -73,7 +73,7 @@ describe('Header', () => {
 
   it('offers the command palette and the appearance control', () => {
     renderAt('/');
-    expect(screen.getByRole('button', { name: 'Open command palette' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ })).toBeInTheDocument();
     expect(screen.getByRole('radiogroup', { name: 'Appearance' })).toBeInTheDocument();
   });
 });

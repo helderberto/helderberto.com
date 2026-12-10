@@ -25,7 +25,7 @@ export function renderPalette() {
 
 export async function openPalette() {
   const view = renderPalette();
-  await view.user.click(screen.getByRole('button', { name: 'Open command palette' }));
+  await view.user.click(screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ }));
   await view.user.click(view.input);
   return view;
 }

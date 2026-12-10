@@ -105,7 +105,7 @@ describe('RootLayout', () => {
     const user = userEvent.setup();
     await renderLayout();
 
-    await user.click(screen.getByRole('button', { name: 'Open command palette' }));
+    await user.click(screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ }));
     await user.type(screen.getByRole('combobox', { name: 'Search the site' }), 'to-tickets');
 
     expect(screen.getByRole('option', { name: '/hb:to-tickets' })).toBeInTheDocument();

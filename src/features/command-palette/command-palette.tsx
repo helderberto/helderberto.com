@@ -136,14 +136,9 @@ export function CommandPalette({ posts, skills }: CommandPaletteProps) {
 
   return (
     <>
-      <button
-        type="button"
-        className={styles.trigger}
-        onClick={openPalette}
-        aria-label="Open command palette"
-      >
+      <button type="button" className={styles.trigger} onClick={openPalette}>
         <Icon name="search" size={1} className={styles.triggerIcon} />
-        <span className={styles.triggerLabel}>Search</span>
+        <span className={styles.triggerLabel}>Search</span>{' '}
         <kbd className={styles.kbd}>{modifierKey} K</kbd>
       </button>
 
