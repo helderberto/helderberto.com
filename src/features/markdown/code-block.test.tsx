@@ -1,4 +1,4 @@
-import { act, render, screen, userEvent } from '@/lib/testing-library';
+import { act, render, screen, userEvent, waitFor } from '@/lib/testing-library';
 import { Prism } from '@/lib/prismjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CodeBlock } from './code-block';
@@ -39,13 +39,14 @@ describe('CodeBlock', () => {
       expect(screen.getByRole('button', { name: 'Copy code' })).toBeInTheDocument();
     });
 
-    it('labels and highlights lang- blocks', () => {
+    it('labels and highlights lang- blocks once Prism has loaded', async () => {
       const highlight = vi.spyOn(Prism, 'highlightElement');
       render(<CodeBlock className="lang-ts">const a = 1;</CodeBlock>);
       const code = screen.getByRole('code');
       expect(code).toHaveClass('language-ts');
       expect(screen.getByText('ts')).toBeInTheDocument();
-      expect(highlight).toHaveBeenCalledWith(code);
+      expect(highlight).not.toHaveBeenCalled();
+      await waitFor(() => expect(highlight).toHaveBeenCalledWith(code));
     });
 
     it('shows a visible Copy label on the button', () => {
