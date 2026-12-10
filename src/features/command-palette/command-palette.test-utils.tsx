@@ -13,10 +13,13 @@ export const skills = [{ name: 'grill', command: '/hb:grill', href: '/skills#flo
 export function renderPalette() {
   const user = userEvent.setup();
   render(<CommandPalette posts={posts} skills={skills} />);
+  return { user };
+}
+
+export async function findPalette() {
   return {
-    user,
-    dialog: screen.getByRole<HTMLDialogElement>('dialog', { hidden: true }),
-    input: screen.getByRole('combobox', {
+    dialog: await screen.findByRole<HTMLDialogElement>('dialog', { hidden: true }),
+    input: await screen.findByRole('combobox', {
       name: 'Search the site',
       hidden: true,
     }),
@@ -24,10 +27,11 @@ export function renderPalette() {
 }
 
 export async function openPalette() {
-  const view = renderPalette();
-  await view.user.click(screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ }));
-  await view.user.click(view.input);
-  return view;
+  const { user } = renderPalette();
+  await user.click(screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ }));
+  const palette = await findPalette();
+  await user.click(palette.input);
+  return { user, ...palette };
 }
 
 export function optionLabels() {

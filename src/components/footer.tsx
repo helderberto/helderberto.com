@@ -1,15 +1,12 @@
 'use client';
 import Link from 'next/link';
 import { siteConfig } from '@/config/site';
+import { openCommandPalette } from '@/features/command-palette';
 import { NAV_LINKS } from './header';
 import { Logo, Wordmark } from './logo';
 import styles from './footer.module.css';
 
 export const FOOTER_NOW = 'Now: Braga, Portugal · PagerDuty · building sandwright';
-
-const openCommandPalette = () => {
-  window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }));
-};
 
 export function Footer() {
   return (
