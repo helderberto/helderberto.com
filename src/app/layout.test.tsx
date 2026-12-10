@@ -105,8 +105,8 @@ describe('RootLayout', () => {
     const user = userEvent.setup();
     await renderLayout();
 
-    await user.click(screen.getByRole('button', { name: 'Open command palette' }));
-    await user.type(screen.getByRole('combobox', { name: 'Search the site' }), 'to-tickets');
+    await user.click(screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ }));
+    await user.type(await screen.findByRole('combobox', { name: 'Search the site' }), 'to-tickets');
 
     expect(screen.getByRole('option', { name: '/hb:to-tickets' })).toBeInTheDocument();
   });
@@ -114,6 +114,7 @@ describe('RootLayout', () => {
   it('skips Vercel analytics outside Vercel', async () => {
     vi.stubEnv('VERCEL', '');
     await renderLayout();
+    await new Promise((resolve) => setTimeout(resolve));
 
     expect(screen.queryByText('Vercel Analytics')).not.toBeInTheDocument();
     expect(screen.queryByText('Vercel Speed Insights')).not.toBeInTheDocument();
@@ -123,8 +124,8 @@ describe('RootLayout', () => {
     vi.stubEnv('VERCEL', '1');
     await renderLayout();
 
-    expect(screen.getByText('Vercel Analytics')).toBeInTheDocument();
-    expect(screen.getByText('Vercel Speed Insights')).toBeInTheDocument();
+    expect(await screen.findByText('Vercel Analytics')).toBeInTheDocument();
+    expect(await screen.findByText('Vercel Speed Insights')).toBeInTheDocument();
   });
 });
 

@@ -1,10 +1,9 @@
-import { Footer, Header, JsonLd } from '@/components';
+import { DeferredVercelScripts, Footer, Header, JsonLd } from '@/components';
 import { fontVariableClassNames } from '@/config/fonts';
 import { DEFAULT_THEME, ThemeProvider } from '@/features/theme';
 import { siteConfig } from '@/config/site';
 import { getAllPosts } from '@/features/posts';
 import { getSkillsCatalog, toSkillLinks } from '@/features/skills';
-import { Analytics, SpeedInsights } from '@/lib/vercel';
 import type { Metadata, Viewport } from 'next';
 import { sharedOpenGraph, sharedTwitter } from '@/config/shared-metadata';
 import './globals.css';
@@ -84,8 +83,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </main>
           <Footer />
         </ThemeProvider>
-        {process.env.VERCEL && <Analytics />}
-        {process.env.VERCEL && <SpeedInsights />}
+        {process.env.VERCEL && <DeferredVercelScripts />}
       </body>
     </html>
   );

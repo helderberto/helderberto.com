@@ -1,3 +1,4 @@
+export { DeferredVercelScripts } from './deferred-vercel-scripts';
 export { EmptyState } from './empty-state';
 export { Footer } from './footer';
 export { Header } from './header';

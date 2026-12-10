@@ -9,7 +9,7 @@
       "count": 1
     }
   },
-  "src/features/command-palette/command-palette.tsx": {
+  "src/features/command-palette/palette-dialog.tsx": {
     "no-restricted-syntax": {
       "count": 1
     }

@@ -1,4 +1,4 @@
-import { act, screen, type UserEvent } from '@/lib/testing-library';
+import { act, screen, waitFor, type UserEvent } from '@/lib/testing-library';
 import { renderToString } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CommandPalette } from './command-palette';
@@ -6,7 +6,9 @@ import { PALETTE_GROUPS, RECENT_POSTS_COUNT } from './palette-items';
 
 const PAGES_COUNT = 5;
 const ACTIONS_COUNT = 3;
+import { OPEN_COMMAND_PALETTE_EVENT } from './open-command-palette';
 import {
+  findPalette,
   openPalette,
   optionLabels,
   posts,
@@ -52,9 +54,16 @@ describe('CommandPalette', () => {
       expect(server).toHaveTextContent('⌘ K');
     });
 
-    it('starts closed', () => {
-      const { dialog } = renderPalette();
-      expect(dialog).not.toHaveAttribute('open');
+    it('names the trigger by its visible text', () => {
+      renderPalette();
+      const trigger = screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ });
+      expect(trigger).not.toHaveAttribute('aria-label');
+      expect(trigger).toHaveAccessibleName(trigger.textContent ?? '');
+    });
+
+    it('keeps the dialog out of the page until it is first needed', () => {
+      renderPalette();
+      expect(screen.queryByRole('dialog', { hidden: true })).not.toBeInTheDocument();
     });
 
     it('shows group headings and the five latest posts', async () => {
@@ -75,9 +84,10 @@ describe('CommandPalette', () => {
     });
 
     it.each(['{Meta>}k{/Meta}', '{Control>}K{/Control}'])('toggles with %s', async (shortcut) => {
-      const { user, dialog } = renderPalette();
+      const { user } = renderPalette();
       await user.keyboard(shortcut);
-      expect(dialog).toHaveAttribute('open');
+      const { dialog } = await findPalette();
+      await waitFor(() => expect(dialog).toHaveAttribute('open'));
       await user.keyboard(shortcut);
       expect(dialog).not.toHaveAttribute('open');
     });
@@ -85,23 +95,35 @@ describe('CommandPalette', () => {
     it('returns focus to the trigger on close', async () => {
       const { dialog } = await openPalette();
       act(() => dialog.close());
-      expect(screen.getByRole('button', { name: 'Open command palette' })).toHaveFocus();
+      expect(screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ })).toHaveFocus();
     });
 
     it('returns focus to the element focused before the shortcut', async () => {
-      const { user, dialog } = renderPalette();
-      const trigger = screen.getByRole('button', { name: 'Open command palette' });
+      const { user } = renderPalette();
+      const trigger = screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ });
       trigger.focus();
       await user.keyboard('{Meta>}k{/Meta}');
+      const { dialog } = await findPalette();
+      await waitFor(() => expect(dialog).toHaveAttribute('open'));
       await user.keyboard('{Meta>}k{/Meta}');
       expect(dialog).not.toHaveAttribute('open');
       expect(trigger).toHaveFocus();
     });
 
     it('ignores k without a modifier', async () => {
-      const { user, dialog } = renderPalette();
+      const { user } = renderPalette();
       await user.keyboard('k');
-      expect(dialog).not.toHaveAttribute('open');
+      expect(screen.queryByRole('dialog', { hidden: true })).not.toBeInTheDocument();
+    });
+
+    it('opens from the exported open event, once, even before it has loaded', async () => {
+      renderPalette();
+      act(() => {
+        window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT));
+        window.dispatchEvent(new Event(OPEN_COMMAND_PALETTE_EVENT));
+      });
+      const { dialog } = await findPalette();
+      await waitFor(() => expect(dialog).toHaveAttribute('open'));
     });
 
     it('reopens after the browser closes it on Escape', async () => {
@@ -124,7 +146,7 @@ describe('CommandPalette', () => {
       [
         'the trigger button',
         (user: UserEvent) =>
-          user.click(screen.getByRole('button', { name: 'Open command palette' })),
+          user.click(screen.getByRole('button', { name: /^Search (⌘|Ctrl) K$/ })),
       ],
     ])('resets search and selection when reopened via %s', async (_, reopen) => {
       const { user, input, dialog } = await openPalette();

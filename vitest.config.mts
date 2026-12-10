@@ -9,6 +9,7 @@ export default mergeConfig(
     resolve: { tsconfigPaths: true },
     test: {
       exclude: [...configDefaults.exclude, '.claude/**'],
+      setupFiles: ['./vitest.setup.ts'],
       coverage: {
         include: ['src/**/*.{ts,tsx}'],
         exclude: ['src/**/*.test.{ts,tsx}', 'src/**/*.d.ts'],

@@ -69,11 +69,15 @@
 }
 
 .selected {
-  background: var(--line-strong);
+  background: color-mix(in srgb, var(--line-strong) 30%, var(--surface));
 }
 
 .age {
   color: var(--subtle);
+}
+
+.selected .age {
+  color: var(--muted);
 }
 
 .caret {

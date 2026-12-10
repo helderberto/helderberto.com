@@ -3,6 +3,13 @@ import { Prism } from '@/lib/prismjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CodeBlock } from './code-block';
 
+const ANNOUNCEMENT_MS = 2000;
+
+// shouldAdvanceTime lets real time leak into the fake clock, so measure from it.
+const advanceClockTo = (target: number) => {
+  act(() => vi.advanceTimersByTime(Math.max(0, target - Date.now())));
+};
+
 function renderBlock() {
   const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
   const writeText = vi.fn<(text: string) => Promise<void>>();
@@ -72,21 +79,25 @@ describe('CodeBlock', () => {
 
     it('clears the announcement after two seconds', async () => {
       const { user, copyButton, status } = renderBlock();
+      const clickedAt = Date.now();
       await user.click(copyButton);
-      act(() => vi.advanceTimersByTime(1500));
+      const copiedBy = Date.now();
+      advanceClockTo(clickedAt + ANNOUNCEMENT_MS - 500);
       expect(status).toHaveTextContent('Copied');
-      act(() => vi.advanceTimersByTime(500));
+      advanceClockTo(copiedBy + ANNOUNCEMENT_MS);
       expect(status).toBeEmptyDOMElement();
     });
 
     it('restarts the timer on repeated copies', async () => {
       const { user, copyButton, status } = renderBlock();
       await user.click(copyButton);
-      act(() => vi.advanceTimersByTime(1500));
+      advanceClockTo(Date.now() + ANNOUNCEMENT_MS - 500);
+      const clickedAgainAt = Date.now();
       await user.click(copyButton);
-      act(() => vi.advanceTimersByTime(1500));
+      const copiedAgainBy = Date.now();
+      advanceClockTo(clickedAgainAt + ANNOUNCEMENT_MS - 500);
       expect(status).toHaveTextContent('Copied');
-      act(() => vi.advanceTimersByTime(600));
+      advanceClockTo(copiedAgainBy + ANNOUNCEMENT_MS);
       expect(status).toBeEmptyDOMElement();
     });
 
