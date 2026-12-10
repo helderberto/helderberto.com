@@ -15,6 +15,16 @@ describe('ResumeView', () => {
     ).toBeInTheDocument();
   });
 
+  it('shows the headline', () => {
+    render(<ResumeView />);
+
+    expect(
+      screen.getByText(
+        'Senior Software Engineer | React · TypeScript · Frontend Architecture',
+      ),
+    ).toBeInTheDocument();
+  });
+
   it('links to email and profiles', () => {
     render(<ResumeView />);
 
