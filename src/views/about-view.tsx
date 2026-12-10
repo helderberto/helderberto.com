@@ -1,4 +1,4 @@
-import { PageTransition } from '@/components';
+import { PageFrame, PageHero, PageTransition } from '@/components';
 import { siteConfig } from '@/config/site';
 import { aboutHeadline, aboutLede, Changelog, demoteHeadings, Facts } from '@/features/about';
 import type { AboutFact, Release } from '@/features/about';
@@ -15,12 +15,8 @@ interface AboutViewProps {
 export function AboutView({ body, facts, releases }: Readonly<AboutViewProps>) {
   return (
     <PageTransition>
-      <div className={styles.frame}>
-        <section className={styles.hero}>
-          <span className={styles.kicker}>About</span>
-          <h1 className={styles.headline}>{aboutHeadline}</h1>
-          <p className={styles.lede}>{aboutLede}</p>
-        </section>
+      <PageFrame>
+        <PageHero eyebrow="About" title={aboutHeadline} lede={aboutLede} />
         <Facts facts={facts} />
         <Changelog releases={releases} />
         <section className={styles.detail} aria-labelledby="detail-title">
@@ -53,7 +49,7 @@ export function AboutView({ body, facts, releases }: Readonly<AboutViewProps>) {
             </a>
           </div>
         </section>
-      </div>
+      </PageFrame>
     </PageTransition>
   );
 }

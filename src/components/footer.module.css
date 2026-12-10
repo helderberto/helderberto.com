@@ -8,7 +8,7 @@
   position: relative;
   max-width: var(--page-max);
   margin: 0 auto;
-  padding: var(--space-section) var(--space-gutter) var(--space-7);
+  padding: var(--space-section) var(--gutter) var(--space-7);
   border-right: var(--hairline);
   border-left: var(--hairline);
 }
@@ -23,6 +23,13 @@
   font-size: 0.8125rem;
   line-height: 0.8125rem;
   text-align: center;
+}
+
+/* Below the frame width the corners would poke past the viewport. */
+@media (max-width: 75rem) {
+  .plus {
+    display: none;
+  }
 }
 
 .plusLeft {

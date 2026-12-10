@@ -1,4 +1,4 @@
-import { JsonLd, PageTransition } from '@/components';
+import { JsonLd, PageFrame, PageTransition } from '@/components';
 import { MarkdownContent } from '@/features/markdown';
 import {
   Comments,
@@ -24,7 +24,7 @@ export function PostView({ post, headings, older, newer, jsonLd }: PostViewProps
     <>
       <ReadingProgress />
       <PageTransition>
-        <div className={styles.page}>
+        <PageFrame>
           <JsonLd data={jsonLd} />
           <PostHeader
             title={post.title}
@@ -48,7 +48,7 @@ export function PostView({ post, headings, older, newer, jsonLd }: PostViewProps
             </h2>
             <Comments />
           </section>
-        </div>
+        </PageFrame>
       </PageTransition>
     </>
   );

@@ -1,0 +1,105 @@
+.hero {
+  --glow-brand: 14%;
+  --glow-brand-2: 13%;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(26.25rem, 100%), 1fr));
+  gap: var(--space-6);
+  align-items: end;
+  padding: var(--hero-padding-block) var(--gutter);
+  border-bottom: var(--hairline);
+  background-image:
+    radial-gradient(
+      ellipse 70% 60% at 25% 0%,
+      color-mix(in srgb, var(--brand) var(--glow-brand), transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 80% 0%,
+      color-mix(in srgb, var(--brand-2) var(--glow-brand-2), transparent),
+      transparent 70%
+    ),
+    linear-gradient(var(--line) 0.0625rem, transparent 0.0625rem),
+    linear-gradient(90deg, var(--line) 0.0625rem, transparent 0.0625rem);
+  background-size:
+    100% 100%,
+    100% 100%,
+    var(--grid-cell) var(--grid-cell),
+    var(--grid-cell) var(--grid-cell);
+  background-position:
+    0 0,
+    0 0,
+    -0.0625rem -0.0625rem,
+    -0.0625rem -0.0625rem;
+}
+
+:global(.dark) .hero {
+  --glow-brand: 18%;
+  --glow-brand-2: 16%;
+}
+
+.centered {
+  grid-template-columns: minmax(0, 1fr);
+  text-align: center;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.centered .intro {
+  align-items: center;
+}
+
+.centered .title {
+  align-self: stretch;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+.title {
+  font-size: var(--text-h1);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  color: var(--text);
+}
+
+.display {
+  font-size: var(--text-display);
+}
+
+.lede {
+  max-width: var(--measure);
+  color: var(--muted);
+  font-size: var(--text-lede);
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.centered .actions {
+  justify-content: center;
+}
+
+.aside {
+  min-width: 0;
+}
