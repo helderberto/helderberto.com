@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Footer options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Sora:wght@600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none;color:inherit}
+.u{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .25s cubic-bezier(.2,0,0,1)}
+.u:hover{background-size:100% 1px}
+@media (prefers-reduced-motion: reduce){.u{transition:none}}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1500px; box-sizing: border-box; background: {{t.bg}}; color: {{t.text}}; font-family: Geist, system-ui, sans-serif; padding: 72px 120px 96px; display: flex; flex-direction: column; gap: 72px">
+
+<header style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<h1 style="margin: 0; font-size: 44px; line-height: 1.05; letter-spacing: -0.04em; font-weight: 600">Footer, quieter</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: {{t.sub}}">Three replacements for the 120px gradient wordmark. Each keeps the Now line, the links and the email, and sits under the last section of a page.</p>
+</header>
+
+<section aria-labelledby="opt-a" style="display: flex; flex-direction: column; gap: 20px">
+<h2 id="opt-a" style="margin: 0; font-size: 15px; font-weight: 500; color: {{t.sub}}">A. Commit line <span style="color: {{a}}">· recommended</span></h2>
+<div style="max-width: 1200px; border: 1px solid {{t.line}}; border-radius: 14px; overflow: hidden">
+<div style="padding: 20px 48px; border-bottom: 1px solid {{t.line}}; display: grid; grid-template-columns: 110px 1fr; gap: 20px; font-size: 18px; font-weight: 500; color: {{t.sub}}"><span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: {{t.dim}}; padding-top: 3px">Jun 16, 2019</span>What is a Pure Function?</div>
+<footer style="padding: 0 48px 40px">
+<svg width="100%" height="40" viewBox="0 0 1104 40" preserveAspectRatio="none" aria-hidden="true" style="display: block"><defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="{{t.line2}}"/><stop offset=".78" stop-color="{{t.line2}}"/><stop offset=".9" stop-color="{{a}}"/><stop offset="1" stop-color="{{t.mauve}}"/></linearGradient></defs><path d="M0 20 H1090" stroke="url(#ga)" stroke-width="2" fill="none"/></svg>
+<div style="display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 32px; padding-top: 8px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<a href="#" style="display: inline-flex; align-items: center; gap: 10px; font-family: Sora, Geist, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: -0.04em; align-self: flex-start">
+<svg width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="{{a}}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 14 V50"/><path d="M18 36 A14 14 0 0 1 46 36 V50"/><circle cx="18" cy="12" r="5.5" fill="{{t.bg}}"/><circle cx="18" cy="52" r="5.5" fill="{{a}}"/><circle cx="46" cy="52" r="5.5" fill="{{a}}"/></svg>helderberto</a>
+<p style="margin: 0; display: flex; align-items: center; gap: 8px; font-family: 'Geist Mono', monospace; font-size: 13px; line-height: 1.6; color: {{t.dim}}"><span style="flex: none; width: 7px; height: 7px; border-radius: 50%; background: {{t.green}}"></span>Now: Braga, Portugal · PagerDuty · building sandwright</p>
+</div>
+<nav aria-label="Site" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: {{t.sub}}">
+<span style="font-size: 13px; color: {{t.dim}}">Site</span>
+<a class="u" href="#" style="align-self: flex-start">Posts</a><a class="u" href="#" style="align-self: flex-start">Projects</a><a class="u" href="#" style="align-self: flex-start">Skills</a><a class="u" href="#" style="align-self: flex-start">About</a><a class="u" href="#" style="align-self: flex-start">Resume</a>
+</nav>
+<nav aria-label="Elsewhere" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: {{t.sub}}">
+<span style="font-size: 13px; color: {{t.dim}}">Elsewhere</span>
+<a class="u" href="#" style="align-self: flex-start">GitHub</a><a class="u" href="#" style="align-self: flex-start">LinkedIn</a><a class="u" href="#" style="align-self: flex-start">RSS</a>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<span style="font-size: 13px; color: {{t.dim}}">Say hello</span>
+<a class="u" href="#" style="align-self: flex-start; color: {{t.text}}">hello@helderberto.com</a>
+<button type="button" aria-keyshortcuts="Meta+K Control+K" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: {{t.sub}}; cursor: pointer">Search everything <kbd style="font-family: 'Geist Mono', monospace; font-size: 12px; color: {{t.sub}}; border: 1px solid {{t.line2}}; border-radius: 6px; padding: 2px 7px">⌘K</kbd></button>
+</div>
+</div>
+</footer>
+</div>
+</section>
+
+<section aria-labelledby="opt-b" style="display: flex; flex-direction: column; gap: 20px">
+<h2 id="opt-b" style="margin: 0; font-size: 15px; font-weight: 500; color: {{t.sub}}">B. Sign-off</h2>
+<div style="max-width: 1200px; border: 1px solid {{t.line}}; border-radius: 14px; overflow: hidden">
+<div style="padding: 20px 48px; border-bottom: 1px solid {{t.line}}; display: grid; grid-template-columns: 110px 1fr; gap: 20px; font-size: 18px; font-weight: 500; color: {{t.sub}}"><span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: {{t.dim}}; padding-top: 3px">Jun 16, 2019</span>What is a Pure Function?</div>
+<footer style="padding: 48px 48px 36px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 32px; line-height: 1.1; letter-spacing: -0.035em; font-weight: 600">Thanks for reading.</p>
+<p style="margin: 0; font-size: 32px; line-height: 1.1; letter-spacing: -0.035em; font-weight: 600; color: {{t.sub}}">Say hello at <a href="#" style="color: {{t.text}}; border-bottom: 2px solid {{a}}">hello@helderberto.com</a></p>
+</div>
+<svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="{{a}}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M18 14 V50"/><path d="M18 36 A14 14 0 0 1 46 36 V50"/><circle cx="18" cy="12" r="5.5" fill="{{t.bg}}"/><circle cx="18" cy="52" r="5.5" fill="{{a}}"/><circle cx="46" cy="52" r="5.5" fill="{{a}}"/></svg>
+</div>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-top: 20px; border-top: 1px solid {{t.line}}; font-family: 'Geist Mono', monospace; font-size: 13px; color: {{t.dim}}">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{t.green}}"></span>Now: Braga, Portugal · PagerDuty · building sandwright</span>
+<nav aria-label="Elsewhere" style="display: flex; gap: 24px; flex-wrap: wrap"><a class="u" href="#">GitHub</a><a class="u" href="#">LinkedIn</a><a class="u" href="#">RSS</a></nav>
+</div>
+</footer>
+</div>
+</section>
+
+<section aria-labelledby="opt-c" style="display: flex; flex-direction: column; gap: 20px">
+<h2 id="opt-c" style="margin: 0; font-size: 15px; font-weight: 500; color: {{t.sub}}">C. Status line</h2>
+<div style="max-width: 1200px; border: 1px solid {{t.line}}; border-radius: 14px; overflow: hidden">
+<div style="padding: 20px 48px; border-bottom: 1px solid {{t.line}}; display: grid; grid-template-columns: 110px 1fr; gap: 20px; font-size: 18px; font-weight: 500; color: {{t.sub}}"><span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: {{t.dim}}; padding-top: 3px">Jun 16, 2019</span>What is a Pure Function?</div>
+<footer style="padding: 24px 48px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; font-family: 'Geist Mono', monospace; font-size: 13px; color: {{t.dim}}">
+<div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap">
+<a href="#" style="display: inline-flex; align-items: center; gap: 8px; font-family: Sora, Geist, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: -0.04em; color: {{t.text}}"><svg width="18" height="18" viewBox="0 0 64 64" fill="none" stroke="{{a}}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 14 V50"/><path d="M18 36 A14 14 0 0 1 46 36 V50"/><circle cx="18" cy="12" r="5.5" fill="{{t.bg}}"/><circle cx="18" cy="52" r="5.5" fill="{{a}}"/><circle cx="46" cy="52" r="5.5" fill="{{a}}"/></svg>helderberto</a>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{t.green}}"></span>Now: Braga, Portugal · PagerDuty · building sandwright</span>
+</div>
+<nav aria-label="Elsewhere" style="display: flex; gap: 24px; flex-wrap: wrap"><a class="u" href="#">GitHub</a><a class="u" href="#">LinkedIn</a><a class="u" href="#">RSS</a><a class="u" href="#" style="color: {{t.text}}">hello@helderberto.com</a></nav>
+</footer>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"flavor":{"editor":"enum","options":["mocha","latte"],"default":"mocha"},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+renderVals() {
+const themes = {
+mocha: { bg: '#11111b', line: '#26263a', line2: '#313244', text: '#cdd6f4', sub: '#a6adc8', dim: '#7f849c', mauve: '#cba6f7', green: '#a6e3a1', brand: '#ff5c8a' },
+latte: { bg: '#eff1f5', line: '#d4d8e1', line2: '#bcc0cc', text: '#4c4f69', sub: '#5c5f77', dim: '#65687e', mauve: '#8839ef', green: '#40a02b', brand: '#d20f39' }
+};
+const t = themes[this.props.flavor] ?? themes.mocha;
+return { t, a: t.brand };
+}
+}
+</script>
+</body>
+</html>
