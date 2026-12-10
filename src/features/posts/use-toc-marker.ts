@@ -18,7 +18,7 @@ export function useTocMarker(active?: string) {
     }
 
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || FALLBACK_REM;
-    nav.style.setProperty('--marker-y', `${link.offsetTop}px`);
+    nav.style.setProperty('--marker-y', `${link.offsetTop / rem}rem`);
     nav.style.setProperty('--marker-scale', String(link.offsetHeight / rem));
     nav.dataset.marker = nav.dataset.marker ? 'moved' : 'placed';
   }, [active]);
