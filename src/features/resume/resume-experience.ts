@@ -12,6 +12,7 @@ export const experience = [
         period: 'Jul. 2024 - Present',
         bullets: [
           'Define frontend technology standards and UI building patterns on the Frontend Architecture Strategy Team, adopted by product teams across the Frontend Platform org.',
+          'Created and maintain the frontend monorepo on npm workspaces, owning its tooling, Buildkite and GitHub Actions CI pipelines, and developer experience for engineers across the company.',
           'Authored the cross-company guidelines for TypeScript adoption, Vite migration, local storage, and source-map handling.',
           'Migrated high-complexity legacy surfaces from Ember and Backbone to React, including the incident timeline and the incident list, one of the highest-traffic pages in the product.',
           'Introduced visual regression testing to a business-critical frontend application, catching breaking UI changes before they reach customers.',
@@ -35,6 +36,7 @@ export const experience = [
       'Cypress',
       'Vitest',
       'Jest',
+      'npm workspaces',
       'CI/CD',
     ],
   },
