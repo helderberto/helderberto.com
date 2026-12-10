@@ -8,10 +8,16 @@
   margin-left: 0.375em;
   color: var(--muted-foreground);
   opacity: 0;
-  transition: opacity 0.15s ease;
+  transition: opacity var(--duration-fast) var(--ease-standard);
 }
 
 .heading:hover .anchor::after,
-.anchor:focus-visible::after {
+.heading:has(:focus-visible) .anchor::after {
   opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anchor::after {
+    transition: none;
+  }
 }

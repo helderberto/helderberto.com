@@ -35,6 +35,7 @@
 }
 
 .row {
+  composes: underline from './row-underline.module.css';
   display: grid;
   grid-template-columns: 4.25rem 1fr 1.5rem;
   gap: var(--space-4);
@@ -63,12 +64,14 @@
   transition: transform var(--duration-fast) var(--ease-standard);
 }
 
-.row:hover .arrow {
+.row:hover .arrow,
+.row:focus-visible .arrow {
   transform: translateX(0.25rem);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .row:hover .arrow {
+  .row:hover .arrow,
+  .row:focus-visible .arrow {
     transform: none;
   }
 }

@@ -47,8 +47,17 @@ export function CodeBlock({ children, className }: CodeBlockProps) {
     <div className={styles.codeBlockContainer}>
       <div className={styles.toolbar}>
         {label && <span className={styles.codeLabel}>{label}</span>}
-        <button type="button" className={styles.copyButton} aria-label="Copy code" onClick={copy}>
-          {copied ? 'Copied' : 'Copy'}
+        <button
+          type="button"
+          className={styles.copyButton}
+          aria-label="Copy code"
+          data-copied={copied ? 'true' : undefined}
+          onClick={copy}
+        >
+          <span className={styles.copyLabel}>Copy</span>
+          <span className={styles.copyCheck} aria-hidden="true">
+            ✓
+          </span>
         </button>
         <span role="status" className="sr-only">
           {copied ? 'Copied' : ''}

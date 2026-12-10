@@ -1,4 +1,5 @@
 .row {
+  composes: underline from './row-underline.module.css';
   display: grid;
   grid-template-columns: 4.5rem 1fr 1.25rem;
   gap: 1.125rem;
@@ -34,13 +35,6 @@
 .row:focus-visible .arrow {
   opacity: 1;
   transform: none;
-}
-
-.row:hover .title,
-.row:focus-visible .title {
-  text-decoration: underline;
-  text-underline-offset: 0.3125rem;
-  text-decoration-thickness: 0.0625rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

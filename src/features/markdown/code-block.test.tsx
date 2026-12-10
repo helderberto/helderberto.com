@@ -74,7 +74,15 @@ describe('CodeBlock', () => {
       await user.click(copyButton);
       expect(writeText).toHaveBeenCalledWith('const a = 1;');
       expect(status).toHaveTextContent('Copied');
-      expect(copyButton).toHaveTextContent('Copied');
+      expect(copyButton).toHaveAttribute('data-copied', 'true');
+    });
+
+    it('turns the button back into Copy after two seconds', async () => {
+      const { user, copyButton } = renderBlock();
+      expect(copyButton).not.toHaveAttribute('data-copied');
+      await user.click(copyButton);
+      act(() => vi.advanceTimersByTime(2000));
+      expect(copyButton).not.toHaveAttribute('data-copied');
     });
 
     it('clears the announcement after two seconds', async () => {
