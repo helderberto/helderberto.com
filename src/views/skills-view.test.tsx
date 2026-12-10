@@ -1,6 +1,5 @@
 import { ANY_AGENT, getSkillsCatalog, getSkillsDiagrams, installOptions } from '@/features/skills';
 import { render, screen, userEvent, within } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { SkillsView } from './skills-view';
 
 function renderView() {

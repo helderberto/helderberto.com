@@ -1,6 +1,5 @@
 import { render, screen } from '@/lib/testing-library';
 import fs from 'node:fs';
-import { describe, expect, it, vi } from 'vitest';
 import { MarkdownContent } from './markdown-content';
 
 describe('MarkdownContent', () => {

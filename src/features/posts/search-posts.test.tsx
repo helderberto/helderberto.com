@@ -1,5 +1,4 @@
 import { render, screen, userEvent, within } from '@/lib/testing-library';
-import { assert, describe, expect, it, vi } from 'vitest';
 import { SearchPosts } from './search-posts';
 
 const posts = [

@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { getHeadings } from './headings';
 
 describe('getHeadings', () => {

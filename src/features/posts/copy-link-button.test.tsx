@@ -1,5 +1,4 @@
 import { act, render, screen, userEvent } from '@/lib/testing-library';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CopyLinkButton } from './copy-link-button';
 
 function renderButton() {

@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { pageCard } from './page-card';
 import { LEDE_MAX_LENGTH } from './share-tokens';
 

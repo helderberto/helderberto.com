@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { experience } from './resume-experience';
 
 const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');

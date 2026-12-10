@@ -1,6 +1,5 @@
 import { act, render, screen, userEvent, waitFor } from '@/lib/testing-library';
 import { Prism } from '@/lib/prismjs';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CodeBlock } from './code-block';
 
 const ANNOUNCEMENT_MS = 2000;

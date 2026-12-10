@@ -1,5 +1,4 @@
 import { act, renderHook } from '@/lib/testing-library';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useNavigateAndFocus } from './use-navigate-and-focus';
 
 const push = vi.hoisted(() => vi.fn());

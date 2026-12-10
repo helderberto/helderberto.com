@@ -1,6 +1,5 @@
 import { render, screen, userEvent } from '@/lib/testing-library';
 import { useTheme } from '@/lib/next-themes';
-import { describe, expect, it, vi } from 'vitest';
 import { AppearanceControl } from './appearance-control';
 import { THEME_LABELS, THEME_OPTIONS } from './theme-options';
 

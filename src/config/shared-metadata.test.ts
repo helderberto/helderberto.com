@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { sharedOpenGraph, sharedTwitter } from './shared-metadata';
 
 describe('shared metadata', () => {

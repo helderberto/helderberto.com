@@ -1,5 +1,4 @@
 import fs from 'fs';
-import { describe, expect, it, vi } from 'vitest';
 import { getAllPosts, getPostBySlug } from './posts';
 
 const frontmatter = (fields: string, body = 'Body') => `---\n${fields}\n---\n${body}`;

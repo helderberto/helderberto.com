@@ -1,6 +1,5 @@
 import { act, renderHook } from '@/lib/testing-library';
 import { renderToString } from 'react-dom/server';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useLocationHash } from './use-location-hash';
 
 function Hash() {

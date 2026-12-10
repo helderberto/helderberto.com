@@ -1,4 +1,3 @@
-import { describe, expect, it, vi } from 'vitest';
 import { formatPostDate } from './format-post-date';
 
 describe('formatPostDate', () => {

@@ -1,5 +1,4 @@
 import { act, renderHook } from '@/lib/testing-library';
-import { describe, expect, it, vi } from 'vitest';
 import { useActiveHeading } from './use-active-heading';
 
 type Callback = (entries: Partial<IntersectionObserverEntry>[]) => void;

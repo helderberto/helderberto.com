@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { CAREER_DOTS, CAREER_LINES } from './career-data';
 import { careerProgress } from './career-motion';
 

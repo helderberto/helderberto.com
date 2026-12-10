@@ -1,5 +1,4 @@
 import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { ShareCard } from './share-card';
 import { SHARE_SIZE, TITLE_MIN_SIZE } from './share-tokens';
 

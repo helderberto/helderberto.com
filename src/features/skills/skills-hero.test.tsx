@@ -1,5 +1,4 @@
 import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { ANY_AGENT, HERO_AGENTS, installOptions } from './install-options';
 import { SKILLS_HEADING, SKILLS_LEDE } from './skills-content';
 import { SkillsHero } from './skills-hero';

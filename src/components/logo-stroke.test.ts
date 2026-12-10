@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { LOGO_LARGE_STROKE, LOGO_STROKES, logoStrokeWidth } from './logo-stroke';
 
 describe('logoStrokeWidth', () => {

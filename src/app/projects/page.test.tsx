@@ -1,7 +1,6 @@
 import * as projects from '@/features/projects';
 import { render, screen } from '@/lib/testing-library';
 import type { Project } from '@/types/project';
-import { describe, expect, it, vi } from 'vitest';
 import ProjectsPage, { metadata } from './page';
 
 const project: Project = {

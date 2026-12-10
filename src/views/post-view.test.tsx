@@ -1,6 +1,5 @@
 import { render, screen } from '@/lib/testing-library';
 import type { Post } from '@/types/post';
-import { assert, describe, expect, it, vi } from 'vitest';
 import { PostView } from './post-view';
 
 vi.mock('next-themes', () => ({

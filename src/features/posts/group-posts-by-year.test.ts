@@ -1,5 +1,4 @@
 import type { Post } from '@/types/post';
-import { describe, expect, it, vi } from 'vitest';
 import { groupPostsByYear } from './group-posts-by-year';
 
 const post = (slug: string, date: string): Post => ({ slug, title: slug, date, excerpt: '' });

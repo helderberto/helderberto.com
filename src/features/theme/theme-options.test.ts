@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { DEFAULT_THEME, THEME_LABELS, THEME_OPTIONS, isThemeOption } from './theme-options';
 
 describe('theme options', () => {

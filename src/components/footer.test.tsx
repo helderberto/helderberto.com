@@ -2,7 +2,6 @@ import { render, screen, within } from '@/lib/testing-library';
 import { siteConfig } from '@/config/site';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it, vi } from 'vitest';
 import { Footer, FOOTER_NOW } from './footer';
 import { NAV_LINKS } from './header';
 

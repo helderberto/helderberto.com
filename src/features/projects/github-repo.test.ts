@@ -1,4 +1,3 @@
-import { describe, expect, it, vi } from 'vitest';
 import { fetchGithubRepo, GITHUB_API_URL } from './github-repo';
 import { GITHUB_OWNER } from './projects-catalog';
 

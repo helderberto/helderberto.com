@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
 
 const ENTER_KEYFRAMES = [{ file: 'src/components/page-transition.module.css', name: 'page-enter' }];
 

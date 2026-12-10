@@ -1,5 +1,4 @@
 import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { Icon } from './icon';
 import { ICON_NAMES } from './icon-shapes';
 

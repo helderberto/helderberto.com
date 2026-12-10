@@ -1,5 +1,4 @@
 import { render, screen, within } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { FlowPanel } from './flow-panel';
 import { flowSteps, type FlowStep } from './flow-steps';
 

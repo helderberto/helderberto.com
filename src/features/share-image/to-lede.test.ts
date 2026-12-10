@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { LEDE_MAX_LENGTH } from './share-tokens';
 import { toLede } from './to-lede';
 

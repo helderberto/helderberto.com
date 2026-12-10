@@ -1,5 +1,4 @@
 import { render, screen, userEvent } from '@/lib/testing-library';
-import { describe, expect, it, vi } from 'vitest';
 import { posts, skills } from './command-palette.test-utils';
 import { PaletteDialog } from './palette-dialog';
 import { shortcutKeys } from './palette-shortcut';

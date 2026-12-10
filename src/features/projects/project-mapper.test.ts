@@ -1,5 +1,4 @@
 import type { GithubRepoDto } from '@/types/project';
-import { describe, expect, it } from 'vitest';
 import { NO_LANGUAGE, toProject } from './project-mapper';
 import type { ProjectMeta } from './projects-catalog';
 

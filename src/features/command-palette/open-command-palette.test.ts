@@ -1,4 +1,3 @@
-import { describe, expect, it, vi } from 'vitest';
 import { OPEN_COMMAND_PALETTE_EVENT, openCommandPalette } from './open-command-palette';
 
 describe('openCommandPalette', () => {

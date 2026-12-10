@@ -1,5 +1,4 @@
 import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it, vi } from 'vitest';
 import { PostCard } from './post-card';
 
 const post = { slug: 'hello', title: 'Hello', date: '2024-01-01', excerpt: '' };

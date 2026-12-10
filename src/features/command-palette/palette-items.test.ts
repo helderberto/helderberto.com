@@ -1,7 +1,6 @@
 import { NAV_LINKS } from '@/components/nav-links';
 import { siteConfig } from '@/config/site';
 import { THEME_LABELS, THEME_OPTIONS, type ThemeOption } from '@/features/theme';
-import { assert, describe, expect, it, vi } from 'vitest';
 import { getPaletteItems, PALETTE_GROUPS, RECENT_POSTS_COUNT } from './palette-items';
 
 const posts = Array.from({ length: 6 }, (_, index) => ({

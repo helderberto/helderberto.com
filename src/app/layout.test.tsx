@@ -1,7 +1,6 @@
 import { fontVariableClassNames } from '@/config/fonts';
 import * as posts from '@/features/posts';
 import { render, screen, userEvent } from '@/lib/testing-library';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import RootLayout, { metadata, viewport } from './layout';
 
 vi.mock('next/font/google', () => {

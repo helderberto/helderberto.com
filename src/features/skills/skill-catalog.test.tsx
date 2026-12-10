@@ -1,6 +1,5 @@
 import { render, screen, userEvent, within } from '@/lib/testing-library';
 import type { Skill } from '@/types/skills';
-import { describe, expect, it } from 'vitest';
 import { FlowSelectionProvider, useFlowSelection } from './flow-selection';
 import { flowSteps } from './flow-steps';
 import { SkillCatalog } from './skill-catalog';

@@ -1,6 +1,5 @@
 import { render, screen, userEvent } from '@/lib/testing-library';
 import type { Project } from '@/types/project';
-import { describe, expect, it } from 'vitest';
 import { ProjectGrid } from './project-grid';
 import { PROJECT_FILTERS } from './projects-catalog';
 

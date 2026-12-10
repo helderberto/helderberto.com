@@ -1,5 +1,4 @@
 import { act, render, screen, userEvent } from '@/lib/testing-library';
-import { describe, expect, it, vi } from 'vitest';
 import { TOC_LABEL, TableOfContents } from './table-of-contents';
 
 const headings = [

@@ -1,7 +1,6 @@
 import { SHARE_CONTENT_TYPE, SHARE_SIZE, toLede } from '@/features/share-image';
 import { resume } from '@/features/resume';
 import type { ReactElement } from 'react';
-import { assert, describe, expect, it, vi } from 'vitest';
 import Image, { alt, contentType, dynamic, size } from './opengraph-image';
 
 const { ImageResponse } = vi.hoisted(() => ({

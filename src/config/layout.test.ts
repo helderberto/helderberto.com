@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { BREAKPOINTS, LAYOUT } from './layout';
 
 const rem = (value: string) => Number.parseFloat(value);

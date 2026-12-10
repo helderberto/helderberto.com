@@ -1,5 +1,4 @@
 import { render, screen, userEvent } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { flowSteps } from './flow-steps';
 import { FlowSelectionProvider, useFlowSelection } from './flow-selection';
 

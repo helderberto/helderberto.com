@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { PROJECTS_HEADING, PROJECTS_LEDE } from './projects-content';
 
 describe('projects content', () => {

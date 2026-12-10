@@ -1,5 +1,4 @@
 import type { Skill } from '@/types/skills';
-import { describe, expect, it } from 'vitest';
 import { toSkillLinks } from './skill-links';
 
 const skill = (name: string, command: string | null): Skill => ({

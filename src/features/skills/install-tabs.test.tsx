@@ -1,5 +1,4 @@
 import { render, screen, userEvent } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { InstallTabs } from './install-tabs';
 import { installOptions } from './install-options';
 

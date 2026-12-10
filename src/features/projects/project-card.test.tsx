@@ -1,6 +1,5 @@
 import { render, screen } from '@/lib/testing-library';
 import type { Project } from '@/types/project';
-import { describe, expect, it } from 'vitest';
 import { formatUpdated } from './format-updated';
 import { ProjectCard } from './project-card';
 

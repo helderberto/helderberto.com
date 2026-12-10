@@ -1,6 +1,5 @@
 import { render, screen, userEvent } from '@/lib/testing-library';
 import fs from 'node:fs';
-import { describe, expect, it, vi } from 'vitest';
 import { Mermaid } from './mermaid';
 
 const titled = 'flowchart LR\n  accTitle: A to B flow\n  A --> B';

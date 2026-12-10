@@ -1,4 +1,3 @@
-import { describe, expect, it, vi } from 'vitest';
 import fallback from './github-fallback.json';
 import { getProject, getProjects } from './get-projects';
 import { PROJECT_CATALOG } from './projects-catalog';

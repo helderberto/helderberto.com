@@ -1,5 +1,4 @@
 import { render } from '@/lib/testing-library';
-import { assert, describe, expect, it } from 'vitest';
 import { JsonLd } from './json-ld';
 
 function readScript(data: Record<string, unknown>) {

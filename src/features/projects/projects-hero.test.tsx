@@ -1,6 +1,5 @@
 import { siteConfig } from '@/config/site';
 import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { PROJECTS_LEDE } from './projects-content';
 import { ProjectsHero } from './projects-hero';
 

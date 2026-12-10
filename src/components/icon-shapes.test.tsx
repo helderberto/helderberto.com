@@ -1,5 +1,4 @@
 import { render } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { ICON_NAMES, ICON_SHAPES } from './icon-shapes';
 
 describe('icon shapes', () => {

@@ -1,5 +1,4 @@
 import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { FlowDiagrams } from './flow-diagrams';
 import { getSkillsDiagrams } from './skills-diagrams';
 

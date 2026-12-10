@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { FEATURES, HERO_HEADLINE, HERO_LEDE } from './home-content';
 
 describe('home content', () => {

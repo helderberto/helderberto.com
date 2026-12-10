@@ -1,5 +1,4 @@
 import type { ReactElement } from 'react';
-import { assert, describe, expect, it, vi } from 'vitest';
 import { renderShareImage } from './render-share-image';
 import { ShareCard } from './share-card';
 import { SHARE_FONT_FILES } from './share-fonts';

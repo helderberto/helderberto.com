@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { GROVE_SESSIONS, SANDWRIGHT_LANES } from './illustrative-data';
 
 describe('illustrative data', () => {

@@ -1,5 +1,4 @@
 import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
 import { HERO_HEADLINE, HERO_LEDE } from './home-content';
 import { Hero } from './hero';
 

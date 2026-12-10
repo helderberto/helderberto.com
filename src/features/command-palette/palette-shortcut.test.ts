@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { isPaletteShortcut, shortcutKeys } from './palette-shortcut';
 
 const press = (init: KeyboardEventInit) => new KeyboardEvent('keydown', { key: 'k', ...init });
