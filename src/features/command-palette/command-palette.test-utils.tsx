@@ -17,7 +17,7 @@ export function renderPalette() {
     user,
     dialog: screen.getByRole<HTMLDialogElement>('dialog', { hidden: true }),
     input: screen.getByRole('combobox', {
-      name: 'Search commands and posts',
+      name: 'Search the site',
       hidden: true,
     }),
   };

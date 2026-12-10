@@ -1,8 +1,9 @@
 'use client';
 
 import { useClientSnapshot } from '@/hooks/use-client-snapshot';
-import { Search } from '@/lib/lucide-react';
-import { useTheme } from '@/lib/next-themes';
+import { Icon } from '@/components/icon';
+import { Logo } from '@/components/logo';
+import { useThemeOption } from '@/features/theme';
 import type { Post } from '@/types/post';
 import type { SkillLink } from '@/types/skills';
 import { useRouter } from 'next/navigation';
@@ -27,7 +28,8 @@ export function CommandPalette({ posts, skills }: CommandPaletteProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const modifierKey = useClientSnapshot(getClientModifierKey, getServerModifierKey);
   const router = useRouter();
-  const { setTheme } = useTheme();
+  const { theme, setTheme } = useThemeOption();
+  const returnFocusRef = useRef<HTMLElement | null>(null);
 
   const items = useMemo(
     () =>
@@ -35,10 +37,11 @@ export function CommandPalette({ posts, skills }: CommandPaletteProps) {
         posts,
         skills,
         query,
+        theme,
         navigate: (href) => router.push(href),
         setTheme,
       }),
-    [posts, skills, query, router, setTheme],
+    [posts, skills, query, theme, router, setTheme],
   );
 
   const openPalette = () => {
@@ -70,10 +73,15 @@ export function CommandPalette({ posts, skills }: CommandPaletteProps) {
       return;
     }
     if (open && !dialog.open) {
+      returnFocusRef.current = document.activeElement as HTMLElement | null;
       dialog.showModal();
     }
     if (!open && dialog.open) {
       dialog.close();
+    }
+    if (!open) {
+      returnFocusRef.current?.focus();
+      returnFocusRef.current = null;
     }
   }, [open]);
 
@@ -134,7 +142,7 @@ export function CommandPalette({ posts, skills }: CommandPaletteProps) {
         onClick={openPalette}
         aria-label="Open command palette"
       >
-        <Search className={styles.triggerIcon} aria-hidden="true" />
+        <Icon name="search" size={1} className={styles.triggerIcon} />
         <span className={styles.triggerLabel}>Search</span>
         <kbd className={styles.kbd}>{modifierKey} K</kbd>
       </button>
@@ -146,7 +154,7 @@ export function CommandPalette({ posts, skills }: CommandPaletteProps) {
         aria-label="Command palette"
       >
         <div className={styles.inputWrapper}>
-          <Search className={styles.searchIcon} aria-hidden="true" />
+          <Icon name="search" size={1.25} className={styles.searchIcon} />
           <input
             id="command-palette-input"
             name="command-palette-query"
@@ -155,8 +163,8 @@ export function CommandPalette({ posts, skills }: CommandPaletteProps) {
             aria-expanded="true"
             aria-controls="command-palette-listbox"
             aria-activedescendant={activeId}
-            aria-label="Search commands and posts"
-            placeholder="Search posts, pages, actions..."
+            aria-label="Search the site"
+            placeholder="Search posts, projects, pages…"
             className={styles.input}
             value={query}
             onChange={(event) => {
@@ -165,6 +173,7 @@ export function CommandPalette({ posts, skills }: CommandPaletteProps) {
             }}
             onKeyDown={handleInputKeyDown}
           />
+          <kbd className={styles.escKey}>esc</kbd>
         </div>
 
         <PaletteList
@@ -175,6 +184,16 @@ export function CommandPalette({ posts, skills }: CommandPaletteProps) {
         />
 
         {items.length === 0 && <p className={styles.empty}>No results for &quot;{query}&quot;</p>}
+
+        <div className={styles.footer}>
+          <span>↑↓ move</span>
+          <span>↵ open</span>
+          <span>⌘K or Ctrl K toggle</span>
+          <span className={styles.brand}>
+            <Logo size={14} />
+            helderberto
+          </span>
+        </div>
       </dialog>
     </>
   );

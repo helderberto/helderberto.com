@@ -1,13 +1,12 @@
-import { FileText, Home } from '@/lib/lucide-react';
-import { render, screen, userEvent } from '@/lib/testing-library';
+import { render, screen, userEvent, within } from '@/lib/testing-library';
 import { describe, expect, it, vi } from 'vitest';
 import type { PaletteItem } from './palette-items';
 import { PaletteList } from './palette-list';
 
 const items: PaletteItem[] = [
-  { id: 'home', group: 'Navigation', label: 'Home', icon: Home, run: vi.fn() },
-  { id: 'a', group: 'Posts', label: 'Post A', icon: FileText, run: vi.fn() },
-  { id: 'b', group: 'Posts', label: 'Post B', icon: FileText, run: vi.fn() },
+  { id: 'home', group: 'Pages', label: 'Home', icon: 'home', run: vi.fn() },
+  { id: 'a', group: 'Posts', label: 'Post A', icon: 'posts', meta: 'Dec 06', run: vi.fn() },
+  { id: 'b', group: 'Posts', label: 'Post B', icon: 'posts', run: vi.fn() },
 ];
 
 function renderList(activeIndex = 0) {
@@ -26,18 +25,24 @@ function renderList(activeIndex = 0) {
 
 describe('PaletteList', () => {
   describe('rendering', () => {
-    it('labels each group once, before its first item', () => {
+    it('renders a labelled group per heading, inside the listbox', () => {
       renderList();
 
-      expect(screen.getAllByRole('presentation').map((group) => group.textContent)).toEqual([
-        'Navigation',
-        'Posts',
-      ]);
-      expect(screen.getAllByRole('option').map((option) => option.textContent)).toEqual([
-        'Home',
-        'Post A',
-        'Post B',
-      ]);
+      const listbox = screen.getByRole('listbox', { name: 'Results' });
+      expect(
+        within(listbox)
+          .getAllByRole('group')
+          .map((group) => group.getAttribute('aria-labelledby')),
+      ).toHaveLength(2);
+      const posts = screen.getByRole('group', { name: 'Posts' });
+      expect(within(posts).getAllByRole('option')).toHaveLength(2);
+      expect(screen.getByRole('group', { name: 'Pages' })).toBeInTheDocument();
+    });
+
+    it('shows the meta text beside its item', () => {
+      renderList();
+
+      expect(screen.getByRole('option', { name: /Post A/ })).toHaveTextContent('Dec 06');
     });
 
     it('marks the active item as selected', () => {
@@ -52,7 +57,7 @@ describe('PaletteList', () => {
       const user = userEvent.setup();
       const { onSelect } = renderList();
 
-      await user.click(screen.getByRole('option', { name: 'Post A' }));
+      await user.click(screen.getByRole('option', { name: /Post A/ }));
 
       expect(onSelect).toHaveBeenCalledWith(items[1]);
     });

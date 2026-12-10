@@ -2,6 +2,10 @@ import { act, screen, type UserEvent } from '@/lib/testing-library';
 import { renderToString } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CommandPalette } from './command-palette';
+import { PALETTE_GROUPS, RECENT_POSTS_COUNT } from './palette-items';
+
+const PAGES_COUNT = 5;
+const ACTIONS_COUNT = 3;
 import {
   openPalette,
   optionLabels,
@@ -18,6 +22,9 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }));
 vi.mock('next-themes', () => ({
   useTheme: () => ({ setTheme, themes: [] }),
 }));
+
+const FIRST_POST = posts[0]?.title ?? '';
+const OPTION_COUNT = RECENT_POSTS_COUNT + PAGES_COUNT + ACTIONS_COUNT;
 
 beforeEach(() => {
   push.mockReset();
@@ -52,13 +59,11 @@ describe('CommandPalette', () => {
 
     it('shows group headings and the five latest posts', async () => {
       await openPalette();
-      expect(screen.getAllByRole('presentation').map((group) => group.textContent)).toEqual([
-        'Navigation',
-        'Posts',
-        'Actions',
-        'Connect',
-      ]);
-      expect(optionLabels()).toHaveLength(15);
+      expect(screen.getAllByRole('group')).toHaveLength(3);
+      expect(screen.getByRole('group', { name: PALETTE_GROUPS.recentPosts })).toBeInTheDocument();
+      expect(screen.getByRole('group', { name: PALETTE_GROUPS.pages })).toBeInTheDocument();
+      expect(screen.getByRole('group', { name: PALETTE_GROUPS.actions })).toBeInTheDocument();
+      expect(optionLabels()).toHaveLength(OPTION_COUNT);
     });
   });
 
@@ -66,7 +71,7 @@ describe('CommandPalette', () => {
     it('opens from the trigger button on the first option', async () => {
       const { dialog } = await openPalette();
       expect(dialog).toHaveAttribute('open');
-      expect(selectedOption()).toHaveTextContent('Home');
+      expect(selectedOption()).toHaveTextContent(FIRST_POST);
     });
 
     it.each(['{Meta>}k{/Meta}', '{Control>}K{/Control}'])('toggles with %s', async (shortcut) => {
@@ -75,6 +80,22 @@ describe('CommandPalette', () => {
       expect(dialog).toHaveAttribute('open');
       await user.keyboard(shortcut);
       expect(dialog).not.toHaveAttribute('open');
+    });
+
+    it('returns focus to the trigger on close', async () => {
+      const { dialog } = await openPalette();
+      act(() => dialog.close());
+      expect(screen.getByRole('button', { name: 'Open command palette' })).toHaveFocus();
+    });
+
+    it('returns focus to the element focused before the shortcut', async () => {
+      const { user, dialog } = renderPalette();
+      const trigger = screen.getByRole('button', { name: 'Open command palette' });
+      trigger.focus();
+      await user.keyboard('{Meta>}k{/Meta}');
+      await user.keyboard('{Meta>}k{/Meta}');
+      expect(dialog).not.toHaveAttribute('open');
+      expect(trigger).toHaveFocus();
     });
 
     it('ignores k without a modifier', async () => {
@@ -112,8 +133,8 @@ describe('CommandPalette', () => {
       act(() => dialog.close());
       await reopen(user);
       expect(input).toHaveValue('');
-      expect(optionLabels()).toHaveLength(15);
-      expect(selectedOption()).toHaveTextContent('Home');
+      expect(optionLabels()).toHaveLength(OPTION_COUNT);
+      expect(selectedOption()).toHaveTextContent(FIRST_POST);
     });
   });
 });
