@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Signature homepage, Latte</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Sora:wght@600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{text-decoration:none;color:inherit}
+.lift{transition:transform .2s cubic-bezier(.2,0,0,1)}.lift:hover{transform:translateY(-2px)}
+.row:hover .arrow{transform:translateX(4px)}.arrow{transition:transform .2s}
+</style>
+</helmet>
+<div style="background: {{t.bg}}; color: {{t.text}}; font-family: Geist, system-ui, sans-serif; min-height: 2900px">
+<nav style="position: relative; max-width: 1200px; margin: 0 auto; padding: 0 32px; height: 68px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px">
+<a href="#" style="display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -0.02em">
+<svg width="22" height="22" viewBox="0 0 64 64" fill="none" stroke="{{a}}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 14 V50"/><path d="M18 36 A14 14 0 0 1 46 36 V50"/><circle cx="18" cy="12" r="5.5" fill="{{t.bg}}"/><circle cx="18" cy="52" r="5.5" fill="{{a}}"/><circle cx="46" cy="52" r="5.5" fill="{{a}}"/></svg>
+<span style="font-family: Sora, Geist, sans-serif">helderberto</span>
+</a>
+<div style="display: flex; gap: 28px; font-size: 14px; color: {{t.sub}}; flex-wrap: wrap; align-items: center">
+<a href="#" style="color: {{t.text}}">Posts</a><a href="#">Projects</a><a href="#">Skills</a><a href="#">About</a><button type="button" aria-label="Open command palette" aria-keyshortcuts="Meta+K Control+K" style="font-family: 'Geist Mono', monospace; font-size: 12px; color: {{t.sub}}; background: none; border: 1px solid {{t.line2}}; border-radius: 6px; padding: 5px 8px; cursor: pointer">⌘K</button>
+<a href="#" style="background: {{t.text}}; color: {{t.bg}}; font-weight: 500; padding: 8px 14px; border-radius: 8px">Resume</a>
+</div>
+</nav>
+<div style="border-top: 1px solid {{t.line}}; border-bottom: 1px solid {{t.line}}">
+<section style="position: relative; max-width: 1200px; margin: 0 auto; border-left: 1px solid {{t.line}}; border-right: 1px solid {{t.line}}; padding: 128px 64px 112px; box-sizing: border-box; background-image: radial-gradient(ellipse 45% 55% at 38% 0%, {{glow}}, transparent 70%), radial-gradient(ellipse 40% 50% at 64% 0%, {{glow2}}, transparent 70%), linear-gradient({{t.grid}} 1px, transparent 1px), linear-gradient(90deg, {{t.grid}} 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px; background-position: 0 0, 0 0, -1px -1px, -1px -1px">
+<span style="position: absolute; top: -7px; left: -7px; width: 13px; height: 13px; color: {{t.dim}}; font-family: 'Geist Mono', monospace; font-size: 13px; line-height: 13px">+</span>
+<span style="position: absolute; top: -7px; right: -7px; width: 13px; height: 13px; color: {{t.dim}}; font-family: 'Geist Mono', monospace; font-size: 13px; line-height: 13px">+</span>
+<span style="position: absolute; bottom: -7px; left: -7px; width: 13px; height: 13px; color: {{t.dim}}; font-family: 'Geist Mono', monospace; font-size: 13px; line-height: 13px">+</span>
+<span style="position: absolute; bottom: -7px; right: -7px; width: 13px; height: 13px; color: {{t.dim}}; font-family: 'Geist Mono', monospace; font-size: 13px; line-height: 13px">+</span>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 32px">
+<a href="#" style="display: inline-flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 13px; color: {{t.sub}}; border: 1px solid {{t.line2}}; background: {{t.bg}}; border-radius: 999px; padding: 6px 14px"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{a}}"></span>New post: Steer your coding agents, don't babysit them →</a>
+<h1 style="margin: 0; font-size: clamp(44px, 6vw, 76px); line-height: 1; letter-spacing: -0.05em; font-weight: 600; max-width: 1040px; text-wrap: balance">Frontend platforms, the tooling around them, and the agents that ship on them.</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: {{t.sub}}; max-width: 620px">Senior Software Engineer at PagerDuty. I build with React, TypeScript, Node.js and coding agents, and write about the workflow and the tools I build.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+<a href="#" style="background: {{t.text}}; color: {{t.bg}}; font-weight: 500; padding: 14px 22px; border-radius: 10px; font-size: 15px">Read the writing</a>
+<button type="button" aria-keyshortcuts="Meta+K Control+K" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid {{t.line2}}; background: {{t.bg}}; color: {{t.text}}; padding: 13px 16px 13px 22px; border-radius: 10px; font: inherit; font-size: 15px; cursor: pointer">Explore everything <kbd style="font-family: 'Geist Mono', monospace; font-size: 12px; color: {{t.sub}}; border: 1px solid {{t.line2}}; border-radius: 6px; padding: 2px 7px">⌘K</kbd></button>
+</div>
+</div>
+</section>
+</div>
+<section style="max-width: 1200px; margin: 0 auto; border-left: 1px solid {{t.line}}; border-right: 1px solid {{t.line}}; box-sizing: border-box">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr))">
+<div style="padding: 48px; border-bottom: 1px solid {{t.line}}; border-right: 1px solid {{t.line}}; display: flex; flex-direction: column; gap: 16px">
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 12px; color: {{t.dim}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.text}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 8l-9 4.5L3 8Z" fill="{{a}}" fill-opacity=".3" stroke="none"/><path d="M12 3.5 21 8l-9 4.5L3 8Z"/><path d="m3 12.5 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>PLATFORM</span>
+<h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.025em">Monorepo and CI</h2>
+<p style="margin: 0; color: {{t.sub}}; font-size: 15px; line-height: 1.6">I created and maintain the frontend monorepo at PagerDuty: npm workspaces, Buildkite and GitHub Actions, and the developer experience on top.</p>
+</div>
+<div style="padding: 48px; border-bottom: 1px solid {{t.line}}; border-right: 1px solid {{t.line}}; display: flex; flex-direction: column; gap: 16px">
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 12px; color: {{t.dim}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.text}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 7.5 12 12 4 7.5Z" fill="{{a}}" fill-opacity=".3" stroke="none"/><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9Z"/><path d="M4 7.5 12 12l8-4.5"/><path d="M12 12v9"/></svg>ARCHITECTURE</span>
+<h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.025em">Standards teams build on</h2>
+<p style="margin: 0; color: {{t.sub}}; font-size: 15px; line-height: 1.6">TypeScript and Vite guidelines, and the incident list moved from Ember and Backbone to React.</p>
+</div>
+<div style="padding: 48px; border-bottom: 1px solid {{t.line}}; display: flex; flex-direction: column; gap: 16px">
+<span style="display: flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 12px; color: {{t.dim}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.text}}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18.5" cy="12" r="2" fill="{{a}}" stroke="none"/><path d="M4 6c5 0 5 6 11 6"/><path d="M4 12h11"/><path d="M4 18c5 0 5-6 11-6"/></svg>AGENTS</span>
+<h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.025em">Agents, from spec to review</h2>
+<p style="margin: 0; color: {{t.sub}}; font-size: 15px; line-height: 1.6">Coding agents in the loop, with sandboxes, skills and checks that decide what lands.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); border-bottom: 1px solid {{t.line}}">
+<div style="padding: 56px 48px; border-right: 1px solid {{t.line}}; display: flex; flex-direction: column; gap: 20px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: {{t.dim}}">FEATURED / SANDWRIGHT</span>
+<h2 style="margin: 0; font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -0.04em">Run coding agents in parallel. Land only what passes.</h2>
+<p style="margin: 0; color: {{t.sub}}; font-size: 16px; line-height: 1.6">Each task gets its own sandbox, worktree and branch. No permission prompts, a time budget, and draft PRs from your issues.</p>
+<a href="#" style="align-self: flex-start; font-size: 15px; border-bottom: 1px solid {{a}}; padding-bottom: 2px">View on GitHub</a>
+</div>
+<div style="padding: 40px; background: {{t.panel}}; display: flex; align-items: center">
+<div style="width: 100%; background: #1e1e2e; border: 1px solid #313244; border-radius: 12px; font-family: 'Geist Mono', monospace; font-size: 13px; line-height: 1.9; color: #cdd6f4; padding: 20px 22px; "><div style="white-space: pre-wrap; min-height: 1.8em"><span style="color: #a6adc8">$</span> <span style="color: #89b4fa">sandwright</span> run <span style="color: #fab387">--issues --parallel</span> 3 <span style="color: #fab387">--budget</span> 2h</div><div style="white-space: pre-wrap; min-height: 1.8em"><span style="color: #a6adc8">  3 sandboxes · 3 worktrees</span></div><div style="white-space: pre-wrap; min-height: 1.8em"><span style="color: #a6e3a1">  ✓ #41 resume headline      merged</span></div><div style="white-space: pre-wrap; min-height: 1.8em"><span style="color: #f9e2af">  ◐ #42 home tagline         running tests</span></div><div style="white-space: pre-wrap; min-height: 1.8em"><span style="color: #cba6f7">  ◐ #43 about page           agent working</span></div></div>
+</div>
+</div>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; border-left: 1px solid {{t.line}}; border-right: 1px solid {{t.line}}; border-bottom: 1px solid {{t.line}}; box-sizing: border-box; padding: 72px 48px 56px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px"><h2 style="margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -0.04em">Fifteen years: full-stack, frontend, platform, agents.</h2><span style="font-family: 'Geist Mono', monospace; font-size: 12px; color: {{t.dim}}">git log --graph --since=2011</span></div>
+<svg viewBox="0 0 1200 290" width="100%" role="img" aria-label="Career as a git graph from 2011 to 2026: full-stack until 2015, then frontend as the main line, a platform branch from 2021 and an agents branch from 2025" style="display: block; font-family: 'Geist Mono', monospace; font-size: 13px">
+<g stroke-width="4" fill="none" stroke-linecap="round"><path d="M40 80 H339" stroke="{{t.peach}}"/><path d="M339 80 H1160" stroke="{{a}}"/><path d="M787 80 C820 80 820 160 860 160 H1160" stroke="{{t.mauve}}"/><path d="M1050 160 C1075 160 1075 230 1105 230 H1160" stroke="{{t.green}}"/></g>
+<g fill="{{t.bg}}" stroke="{{t.peach}}" stroke-width="3.5"><circle cx="40" cy="80" r="7"/><circle cx="189" cy="80" r="7"/></g><g fill="{{t.bg}}" stroke="{{a}}" stroke-width="3.5"><circle cx="339" cy="80" r="7"/><circle cx="413" cy="80" r="7"/><circle cx="563" cy="80" r="7"/><circle cx="637" cy="80" r="7"/><circle cx="787" cy="80" r="7"/><circle cx="861" cy="80" r="7"/></g>
+<circle cx="1010" cy="160" r="7" fill="{{t.bg}}" stroke="{{t.mauve}}" stroke-width="3.5"/><circle cx="1128" cy="230" r="7" fill="{{t.green}}"/><circle cx="1160" cy="80" r="8" fill="{{a}}"/>
+<g fill="{{t.text}}"><text x="40" y="52">Burn</text><text x="189" y="52" text-anchor="middle">Virtualiza</text><text x="339" y="52" text-anchor="middle">Homeyou</text><text x="413" y="116" text-anchor="middle">Applann</text><text x="563" y="52" text-anchor="middle">D3</text><text x="637" y="116" text-anchor="middle">Cheesecake</text><text x="787" y="52" text-anchor="middle">FARFETCH</text><text x="861" y="116" text-anchor="middle">PagerDuty</text><text x="1010" y="196" text-anchor="middle">monorepo + CI</text><text x="860" y="196" text-anchor="middle">BFF · GraphQL</text><text x="1118" y="266" text-anchor="end">Claude Code · agent-skills · sandwright</text></g>
+<g fill="{{t.dim}}"><text x="40" y="286">2011</text><text x="413" y="286" text-anchor="middle">2016</text><text x="787" y="286" text-anchor="middle">2021</text><text x="1160" y="286" text-anchor="end">2026</text></g>
+<g font-weight="500"><text x="1160" y="52" text-anchor="end" fill="{{t.mauve}}">frontend</text><text x="1160" y="146" text-anchor="end" fill="{{t.peach}}">platform</text><text x="1160" y="216" text-anchor="end" fill="{{t.green}}">agents</text></g>
+</svg>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; border-left: 1px solid {{t.line}}; border-right: 1px solid {{t.line}}; box-sizing: border-box; padding: 96px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 48px; border-bottom: 1px solid {{t.line}}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -0.04em">Writing</h2>
+<p style="margin: 0; color: {{t.sub}}; font-size: 16px; line-height: 1.6">Agents, testing, reviews, and the tooling around them.</p>
+</div>
+<div style="display: flex; flex-direction: column">
+<a href="#" class="row" style="display: grid; grid-template-columns: 110px 1fr 24px; gap: 20px; padding: 20px 0; border-bottom: 1px solid {{t.line}}; font-size: 18px; font-weight: 500"><span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: {{t.dim}}; padding-top: 3px">Dec 06</span>Steer Your Coding Agents, Don't Babysit Them<span class="arrow" style="color: {{t.dim}}">→</span></a>
+<a href="#" class="row" style="display: grid; grid-template-columns: 110px 1fr 24px; gap: 20px; padding: 20px 0; border-bottom: 1px solid {{t.line}}; font-size: 18px; font-weight: 500"><span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: {{t.dim}}; padding-top: 3px">Oct 31</span>Debugging in the Agentic Era<span class="arrow" style="color: {{t.dim}}">→</span></a>
+<a href="#" class="row" style="display: grid; grid-template-columns: 110px 1fr 24px; gap: 20px; padding: 20px 0; border-bottom: 1px solid {{t.line}}; font-size: 18px; font-weight: 500"><span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: {{t.dim}}; padding-top: 3px">Oct 24</span>My AI Coding Workflow, v3<span class="arrow" style="color: {{t.dim}}">→</span></a>
+</div>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; border-left: 1px solid {{t.line}}; border-right: 1px solid {{t.line}}; box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); border-bottom: 1px solid {{t.line}}">
+<a href="#" class="lift" style="padding: 40px; border-right: 1px solid {{t.line}}; display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 600; font-size: 18px">agent-skills</span><span style="color: {{t.sub}}; font-size: 14px; line-height: 1.55">Engineering skills for coding agents.</span></a>
+<a href="#" class="lift" style="padding: 40px; border-right: 1px solid {{t.line}}; display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 600; font-size: 18px">maximus</span><span style="color: {{t.sub}}; font-size: 14px; line-height: 1.55">Typed helpers for Node and React, zero dependencies.</span></a>
+<a href="#" class="lift" style="padding: 40px; border-right: 1px solid {{t.line}}; display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 600; font-size: 18px">use-is-mounted-ref</span><span style="color: {{t.sub}}; font-size: 14px; line-height: 1.55">React hooks that abort async work on unmount.</span></a>
+<a href="#" class="lift" style="padding: 40px; display: flex; flex-direction: column; gap: 10px"><span style="font-weight: 600; font-size: 18px">coding-standards</span><span style="color: {{t.sub}}; font-size: 14px; line-height: 1.55">Shared configs and agent rules for my projects.</span></a>
+</section>
+<footer style="max-width: 1200px; margin: 0 auto; padding: 96px 48px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
+<p style="margin: 0; font-size: 120px; line-height: 0.9; letter-spacing: -0.06em; font-weight: 600; background: linear-gradient(100deg, {{t.text}} 25%, {{a}} 70%, {{t.mauve}}); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: Sora, Geist, sans-serif; padding-bottom: .08em">helderberto</p>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-family: 'Geist Mono', monospace; font-size: 13px; color: {{t.dim}}">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 7px; height: 7px; border-radius: 50%; background: {{t.green}}"></span>Now: Braga, Portugal · PagerDuty · building sandwright</span>
+<div style="display: flex; gap: 24px; flex-wrap: wrap"><a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">RSS</a><a href="#" style="color: {{t.text}}">hello@helderberto.com</a></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"flavor":{"editor":"enum","options":["mocha","latte"],"default":"latte"},"accent":{"editor":"enum","options":["coral","mauve","peach","green","sky"],"default":"coral"},"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+renderVals() {
+const themes = {
+mocha: { bg: '#11111b', panel: '#181825', line: '#26263a', line2: '#313244', grid: '#191927', text: '#cdd6f4', sub: '#a6adc8', dim: '#7f849c', ghost: '#1e1e2e', mauve: '#cba6f7', peach: '#fab387', green: '#a6e3a1' },
+latte: { bg: '#eff1f5', panel: '#e6e9ef', line: '#d4d8e1', line2: '#bcc0cc', grid: '#e4e7ee', text: '#4c4f69', sub: '#5c5f77', dim: '#65687e', ghost: '#dce0e8', mauve: '#8839ef', peach: '#fe640b', green: '#40a02b' }
+};
+const accents = {
+mocha: { coral: '#ff5c8a', mauve: '#cba6f7', peach: '#fab387', green: '#a6e3a1', sky: '#89dceb' },
+latte: { coral: '#d20f39', mauve: '#8839ef', peach: '#fe640b', green: '#40a02b', sky: '#04a5e5' }
+};
+const flavor = themes[this.props.flavor] ? this.props.flavor : 'latte';
+const t = themes[flavor];
+const a = accents[flavor][this.props.accent ?? 'coral'] ?? accents[flavor].coral;
+const alpha = flavor === 'mocha' ? '2e' : '24';
+return { t, a, glow: a + alpha, glow2: t.mauve + (flavor === 'mocha' ? '2a' : '22') };
+}
+}
+</script>
+</body>
+</html>
