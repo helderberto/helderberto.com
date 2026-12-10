@@ -32,10 +32,22 @@
   overflow-x: auto;
 }
 
+.stage {
+  position: relative;
+  min-width: 44rem;
+}
+
+.commit {
+  position: absolute;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: -0.75rem 0 0 -0.75rem;
+  border-radius: 50%;
+}
+
 .graph {
   display: block;
   width: 100%;
-  min-width: 44rem;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
 }
@@ -89,6 +101,12 @@
 
 .label {
   fill: var(--text);
+  transition: fill var(--duration-fast) var(--ease-standard);
+}
+
+.label[data-active='true'] {
+  fill: color-mix(in srgb, var(--brand-2) 55%, var(--text));
+  font-weight: var(--weight-semibold);
 }
 
 .year {
@@ -98,4 +116,45 @@
 .branch {
   fill: var(--text);
   font-weight: var(--weight-medium);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .graph[data-reveal] .line {
+    stroke-dasharray: 1;
+  }
+
+  .graph[data-reveal='armed'] .line {
+    stroke-dashoffset: 1;
+  }
+
+  .graph[data-reveal='armed'] .dot {
+    transform: scale(0);
+  }
+
+  .graph[data-reveal='played'] .line {
+    animation: draw calc(var(--span) * var(--duration-draw)) linear backwards;
+    animation-delay: calc(var(--p) * var(--duration-draw));
+  }
+
+  .graph[data-reveal='played'] .dot {
+    animation: pop var(--duration-pop) var(--ease-out) backwards;
+    animation-delay: calc(var(--p) * var(--duration-draw));
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
 }

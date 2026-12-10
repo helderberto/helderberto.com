@@ -30,11 +30,38 @@
 }
 
 .releases {
+  --rail: 1.75rem;
+  position: relative;
+  padding-left: var(--rail);
   list-style: none;
+}
+
+.releases::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.3125rem;
+  width: 0.125rem;
+  background: var(--line-strong);
+  transform-origin: top;
+}
+
+.release::before {
+  content: '';
+  position: absolute;
+  top: 2.125rem;
+  left: calc(-1 * var(--rail));
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--tone) 25%, transparent);
 }
 
 .release {
   --tone: var(--brand);
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(16.25rem, 100%), 1fr));
   gap: var(--space-4) 2.5rem;
@@ -118,4 +145,32 @@
 .sign {
   color: var(--tone);
   font-family: var(--font-mono);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .releases::before {
+      animation: draw-line linear both;
+      animation-timeline: view();
+      animation-range: cover 5% cover 70%;
+    }
+
+    .release::before {
+      animation: pop-dot linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    @keyframes draw-line {
+      from {
+        transform: scaleY(0);
+      }
+    }
+
+    @keyframes pop-dot {
+      from {
+        transform: scale(0);
+      }
+    }
+  }
 }
