@@ -1,6 +1,7 @@
 import { render, screen } from '@/lib/testing-library';
 import { describe, expect, it } from 'vitest';
 import { ANY_AGENT, HERO_AGENTS, installOptions } from './install-options';
+import { SKILLS_HEADING, SKILLS_LEDE } from './skills-content';
 import { SkillsHero } from './skills-hero';
 
 function renderHero() {
@@ -11,9 +12,8 @@ describe('SkillsHero', () => {
   it('leads with the page heading', () => {
     renderHero();
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'From a fuzzy idea to a merged PR',
-    );
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(SKILLS_HEADING);
+    expect(screen.getByText(SKILLS_LEDE)).toBeInTheDocument();
   });
 
   it('states the counts from the catalog', () => {
