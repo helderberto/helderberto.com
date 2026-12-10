@@ -1,12 +1,18 @@
 'use client';
 import type { Post } from '@/types/post';
 import type { SkillLink } from '@/types/skills';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { siteConfig } from '@/config/site';
 import { CommandPalette } from '@/features/command-palette';
+import { AppearanceControl } from '@/features/theme';
+import { Logo, Wordmark } from './logo';
 import styles from './header.module.css';
-import { ThemeToggle } from '@/features/theme';
+
+export const NAV_LINKS = [
+  { href: '/skills', label: 'Skills' },
+  { href: '/about', label: 'About' },
+];
 
 interface HeaderProps {
   posts: Post[];
@@ -19,43 +25,33 @@ export const Header = ({ posts, skills }: HeaderProps) => {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.logo} aria-label="Home">
-          <Image
-            src="/profile.jpg"
-            alt=""
-            width={32}
-            height={32}
-            className={styles.profileImage}
-            loading="eager"
-          />
+        <Link href="/" className={styles.brand}>
+          <Logo />
+          <Wordmark />
         </Link>
 
         <div className={styles.right}>
           <nav className={styles.nav} aria-label="Main navigation">
-            <Link
-              href="/"
-              className={`${styles.link} ${pathname === '/' ? styles.active : ''}`}
-              aria-current={pathname === '/' ? 'page' : undefined}
-            >
-              Home
-            </Link>
-            <Link
-              href="/about"
-              className={`${styles.link} ${pathname === '/about' ? styles.active : ''}`}
-              aria-current={pathname === '/about' ? 'page' : undefined}
-            >
-              About
-            </Link>
-            <Link
-              href="/skills"
-              className={`${styles.link} ${pathname === '/skills' ? styles.active : ''}`}
-              aria-current={pathname === '/skills' ? 'page' : undefined}
-            >
-              Skills
-            </Link>
+            {NAV_LINKS.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className={styles.link}
+                aria-current={pathname === href ? 'page' : undefined}
+              >
+                {label}
+              </Link>
+            ))}
           </nav>
-          <CommandPalette posts={posts} skills={skills} />
-          <ThemeToggle />
+          <div className={styles.palette}>
+            <CommandPalette posts={posts} skills={skills} />
+          </div>
+          <div className={styles.appearance}>
+            <AppearanceControl />
+          </div>
+          <a href={siteConfig.resumeUrl} className={styles.resume}>
+            Resume
+          </a>
         </div>
       </div>
     </header>
