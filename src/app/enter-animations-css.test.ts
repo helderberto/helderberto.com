@@ -2,11 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-const ENTER_KEYFRAMES = [
-  { file: 'src/components/page-transition.module.css', name: 'page-enter' },
-  { file: 'src/features/home/hero.module.css', name: 'hero-enter' },
-  { file: 'src/features/projects/projects-hero.module.css', name: 'enter' },
-];
+const ENTER_KEYFRAMES = [{ file: 'src/components/page-transition.module.css', name: 'page-enter' }];
 
 const keyframesBody = (css: string, name: string) => {
   const start = css.indexOf(`@keyframes ${name} `);

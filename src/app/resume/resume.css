@@ -37,12 +37,8 @@
 
 .rs-sheet {
   width: 100%;
-  max-width: 55rem;
-  margin: 0 auto;
-  padding: clamp(1.75rem, 5vw, 4rem);
+  padding: var(--space-section) var(--gutter);
   background: var(--surface);
-  border: 0.0625rem solid var(--line-strong);
-  border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
   gap: var(--rs-gap-section);

@@ -2,6 +2,7 @@
   z-index: 50;
   background: color-mix(in srgb, var(--bg) 78%, transparent);
   backdrop-filter: blur(var(--blur-header));
+  border-bottom: var(--hairline);
 }
 
 @media (min-width: 48rem) {
@@ -20,7 +21,8 @@
   min-height: 4.25rem;
   max-width: var(--page-max);
   margin: 0 auto;
-  padding: var(--space-2) var(--space-gutter);
+  padding: var(--space-2) var(--gutter);
+  border-inline: 0.0625rem solid transparent;
 }
 
 .brand {

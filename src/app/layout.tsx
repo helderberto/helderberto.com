@@ -7,7 +7,6 @@ import { getSkillsCatalog, toSkillLinks } from '@/features/skills';
 import type { Metadata, Viewport } from 'next';
 import { sharedOpenGraph, sharedTwitter } from '@/config/shared-metadata';
 import './globals.css';
-import styles from './layout.module.css';
 
 export const viewport: Viewport = {
   themeColor: [
@@ -78,9 +77,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           disableTransitionOnChange
         >
           <Header posts={posts} skills={skills} />
-          <main id="main" className={styles.main}>
-            {children}
-          </main>
+          <main id="main">{children}</main>
           <Footer />
         </ThemeProvider>
         {process.env.VERCEL && <DeferredVercelScripts />}
