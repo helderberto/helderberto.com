@@ -1,6 +1,6 @@
 import { DeferredVercelScripts, Footer, Header, JsonLd } from '@/components';
 import { fontVariableClassNames } from '@/config/fonts';
-import { DEFAULT_THEME, ThemeProvider } from '@/features/theme';
+import { DEFAULT_THEME, SYNC_THEME_SCRIPT, ThemeProvider } from '@/features/theme';
 import { siteConfig } from '@/config/site';
 import { getAllPosts } from '@/features/posts';
 import { getSkillsCatalog, toSkillLinks } from '@/features/skills';
@@ -44,6 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={fontVariableClassNames} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: SYNC_THEME_SCRIPT }} />
         {/* Next 16.3 stopped emitting metadata alternates.types in static export */}
         <link rel="alternate" type="application/rss+xml" title="RSS feed" href="/feed.xml" />
       </head>
