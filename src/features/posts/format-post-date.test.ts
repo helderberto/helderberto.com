@@ -4,6 +4,7 @@ import { formatPostDate } from './format-post-date';
 describe('formatPostDate', () => {
   it.each([
     ['short', 'Jan 01, 2024'],
+    ['medium', 'Jan 1, 2024'],
     ['long', 'January 1, 2024'],
     ['monthDay', 'Jan 01'],
   ] as const)('formats the %s style', (style, expected) => {
