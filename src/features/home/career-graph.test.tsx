@@ -1,6 +1,7 @@
-import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it } from 'vitest';
-import { CAREER_AGENTS_LABEL, CAREER_COMPANIES, CAREER_TITLE } from './career-data';
+import { REVEAL_ATTRIBUTE } from '@/hooks/use-reveal-once';
+import { act, render, screen, userEvent } from '@/lib/testing-library';
+import { describe, expect, it, vi } from 'vitest';
+import { CAREER_AGENTS_LABEL, CAREER_COMPANIES, CAREER_DOTS, CAREER_TITLE } from './career-data';
 import { CareerGraph } from './career-graph';
 
 describe('CareerGraph', () => {
@@ -44,5 +45,73 @@ describe('CareerGraph', () => {
     render(<CareerGraph />);
 
     expect(screen.getByRole('region', { name: /career graph/i })).toHaveAttribute('tabindex', '0');
+  });
+
+  describe('commit highlight', () => {
+    it('highlights the label of a hovered commit and clears it on leave', async () => {
+      const user = userEvent.setup();
+      render(<CareerGraph />);
+
+      await user.hover(screen.getByRole('img', { name: 'FARFETCH' }));
+      expect(screen.getByText('FARFETCH')).toHaveAttribute('data-active', 'true');
+      expect(screen.getByText('PagerDuty')).not.toHaveAttribute('data-active');
+
+      await user.unhover(screen.getByRole('img', { name: 'FARFETCH' }));
+      expect(screen.getByText('FARFETCH')).not.toHaveAttribute('data-active');
+    });
+
+    it('highlights the label of a focused commit and clears it on blur', () => {
+      render(<CareerGraph />);
+      const commit = screen.getByRole('img', { name: 'D3' });
+
+      act(() => commit.focus());
+      expect(screen.getByText('D3')).toHaveAttribute('data-active', 'true');
+
+      act(() => commit.blur());
+      expect(screen.getByText('D3')).not.toHaveAttribute('data-active');
+    });
+
+    it('makes every labelled commit focusable', () => {
+      render(<CareerGraph />);
+
+      for (const { label } of CAREER_DOTS.filter((dot) => dot.label)) {
+        expect(screen.getByRole('img', { name: label })).toHaveAttribute('tabindex', '0');
+      }
+    });
+  });
+
+  describe('draw-in', () => {
+    it('arms the graph for its first scroll into view', () => {
+      vi.stubGlobal('matchMedia', () => ({ matches: false }));
+      vi.stubGlobal(
+        'IntersectionObserver',
+        class {
+          observe = vi.fn();
+          disconnect = vi.fn();
+        },
+      );
+      render(<CareerGraph />);
+
+      expect(screen.getByRole('img', { name: /full-stack until 2015/i })).toHaveAttribute(
+        REVEAL_ATTRIBUTE,
+        'armed',
+      );
+    });
+
+    it('shows the final state when motion is reduced', () => {
+      vi.stubGlobal('matchMedia', () => ({ matches: true }));
+      vi.stubGlobal(
+        'IntersectionObserver',
+        class {
+          observe = vi.fn();
+          disconnect = vi.fn();
+        },
+      );
+      render(<CareerGraph />);
+
+      expect(screen.getByRole('img', { name: /full-stack until 2015/i })).not.toHaveAttribute(
+        REVEAL_ATTRIBUTE,
+      );
+    });
   });
 });
