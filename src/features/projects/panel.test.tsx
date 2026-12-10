@@ -20,6 +20,15 @@ describe('SandwrightPanel', () => {
     }
   });
 
+  it('scrolls the command in a keyboard-reachable region', () => {
+    render(<SandwrightPanel />);
+
+    expect(screen.getByRole('region', { name: /sandwright command/i })).toHaveAttribute(
+      'tabindex',
+      '0',
+    );
+  });
+
   it('is labelled illustrative', () => {
     render(<SandwrightPanel />);
 

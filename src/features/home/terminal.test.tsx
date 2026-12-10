@@ -21,6 +21,15 @@ describe('Terminal', () => {
     }
   });
 
+  it('scrolls long lines in a keyboard-reachable region', () => {
+    render(<Terminal />);
+
+    expect(screen.getByRole('region', { name: /sandwright terminal output/i })).toHaveAttribute(
+      'tabindex',
+      '0',
+    );
+  });
+
   it('keeps Mocha colours in both themes', () => {
     render(<Terminal />);
 

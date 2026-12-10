@@ -6,7 +6,14 @@ import styles from './terminal.module.css';
 export function Terminal() {
   return (
     <figure className={`dark ${styles.terminal}`} aria-label={TERMINAL_LABEL}>
-      <pre className={styles.output}>
+      {/* Keyboard users need focus to scroll long lines (WCAG 2.1.1). */}
+      <pre
+        className={styles.output}
+        role="region"
+        aria-label="sandwright terminal output"
+        // eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex
+        tabIndex={0}
+      >
         {TERMINAL_LINES.map(({ segments, running }, index) => {
           const text = segments.map((segment) => segment.text).join('');
           return (

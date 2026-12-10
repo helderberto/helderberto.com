@@ -16,6 +16,11 @@
   margin: 0;
 }
 
+.command {
+  white-space: pre;
+  overflow-x: auto;
+}
+
 .prompt {
   color: var(--brand);
 }

@@ -15,7 +15,8 @@
 .output {
   margin: 0;
   font: inherit;
-  white-space: pre-wrap;
+  white-space: pre;
+  overflow-x: auto;
 }
 
 .line {
@@ -55,6 +56,12 @@
 
 .brand2 {
   color: var(--brand-2);
+}
+
+@media (max-width: 39.9375rem) {
+  .terminal {
+    font-size: 0.75rem;
+  }
 }
 
 @keyframes line-in {

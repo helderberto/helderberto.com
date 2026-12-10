@@ -15,7 +15,8 @@ import {
   CAREER_YEARS,
 } from './career-data';
 import styles from './career-graph.module.css';
-import { careerProgress } from './career-motion';
+import { careerProgress, progress } from './career-motion';
+import { CareerVerticalGraph } from './career-vertical-graph';
 
 interface TextOptions {
   className?: string;
@@ -35,8 +36,6 @@ const texts = (items: typeof CAREER_YEARS, { className, active }: TextOptions = 
       {name}
     </text>
   ));
-
-const progress = (value: number) => ({ '--p': careerProgress(value) }) as React.CSSProperties;
 
 export function CareerGraph() {
   const { width, height } = CAREER_VIEWBOX;
@@ -111,6 +110,7 @@ export function CareerGraph() {
           )}
         </div>
       </div>
+      <CareerVerticalGraph />
     </section>
   );
 }

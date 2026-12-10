@@ -32,6 +32,12 @@
   overflow-x: auto;
 }
 
+@media (max-width: 39.9375rem) {
+  .scroller {
+    display: none;
+  }
+}
+
 .stage {
   position: relative;
   min-width: 44rem;
