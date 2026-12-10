@@ -52,4 +52,61 @@ describe('TableOfContents', () => {
 
     expect(container).toBeEmptyDOMElement();
   });
+
+  describe('marker', () => {
+    function stubActive() {
+      let report: (entries: Partial<IntersectionObserverEntry>[]) => void = () => {};
+      class FakeObserver {
+        constructor(callback: typeof report) {
+          report = callback;
+        }
+        observe() {}
+        disconnect() {}
+      }
+      vi.stubGlobal('IntersectionObserver', FakeObserver);
+      const targets = headings.map(({ id }) => {
+        const target = document.createElement('h2');
+        target.id = id;
+        document.body.append(target);
+        return target;
+      });
+      const activate = (index: number) =>
+        act(() =>
+          report(targets.map((target, at) => ({ target, isIntersecting: at === index }))),
+        );
+      return { activate, cleanup: () => targets.forEach((target) => target.remove()) };
+    }
+
+    it('stays unplaced until a section is active', () => {
+      render(<TableOfContents headings={headings} />);
+
+      expect(screen.getByRole('navigation')).not.toHaveAttribute('data-marker');
+    });
+
+    it('places the marker on the active link', () => {
+      vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockReturnValue(64);
+      vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(32);
+      const { activate, cleanup } = stubActive();
+      render(<TableOfContents headings={headings} />);
+
+      activate(2);
+
+      const nav = screen.getByRole('navigation');
+      expect(nav.style.getPropertyValue('--marker-y')).toBe('64px');
+      expect(nav.style.getPropertyValue('--marker-scale')).toBe('2');
+      expect(nav).toHaveAttribute('data-marker', 'placed');
+      cleanup();
+    });
+
+    it('slides once it has been placed', () => {
+      const { activate, cleanup } = stubActive();
+      render(<TableOfContents headings={headings} />);
+
+      activate(0);
+      activate(1);
+
+      expect(screen.getByRole('navigation')).toHaveAttribute('data-marker', 'moved');
+      cleanup();
+    });
+  });
 });

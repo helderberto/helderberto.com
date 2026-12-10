@@ -36,8 +36,33 @@
 }
 
 .link[aria-current='location'] {
-  border-left-color: var(--brand);
   color: var(--text);
+}
+
+.track {
+  position: relative;
+}
+
+.marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.125rem;
+  height: 1rem;
+  background: linear-gradient(var(--brand), var(--brand-2));
+  opacity: 0;
+  transform: translateY(var(--marker-y, 0)) scaleY(var(--marker-scale, 1));
+  transform-origin: top;
+}
+
+.toc[data-marker] .marker {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toc[data-marker='moved'] .marker {
+    transition: transform var(--duration-slide) var(--ease-out);
+  }
 }
 
 @media (min-width: 64rem) {
