@@ -41,6 +41,11 @@ describe('CodeBlock', () => {
       expect(highlight).toHaveBeenCalledWith(code);
     });
 
+    it('shows a visible Copy label on the button', () => {
+      render(<CodeBlock className="lang-ts">const a = 1;</CodeBlock>);
+      expect(screen.getByRole('button', { name: 'Copy code' })).toHaveTextContent('Copy');
+    });
+
     it('keeps language- blocks unlabeled', () => {
       render(<CodeBlock className="language-css">a {}</CodeBlock>);
       expect(screen.getByRole('code')).toHaveClass('language-css');
@@ -62,6 +67,7 @@ describe('CodeBlock', () => {
       await user.click(copyButton);
       expect(writeText).toHaveBeenCalledWith('const a = 1;');
       expect(status).toHaveTextContent('Copied');
+      expect(copyButton).toHaveTextContent('Copied');
     });
 
     it('clears the announcement after two seconds', async () => {

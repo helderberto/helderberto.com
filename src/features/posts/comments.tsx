@@ -20,7 +20,7 @@ export const Comments = () => {
         reactionsEnabled="1"
         emitMetadata="0"
         inputPosition="bottom"
-        theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
+        theme={resolvedTheme === 'dark' ? 'catppuccin_mocha' : 'catppuccin_latte'}
         lang="en"
         loading="lazy"
       />

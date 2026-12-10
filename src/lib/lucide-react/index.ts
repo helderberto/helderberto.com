@@ -5,6 +5,7 @@ export {
   FileText,
   Github,
   Home,
+  Link as LinkIcon,
   Linkedin,
   Monitor,
   Moon,

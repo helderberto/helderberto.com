@@ -7,13 +7,15 @@
   overflow-x: auto;
   padding: clamp(0.5rem, 3vw, 1.5rem);
   border-radius: var(--radius-xl);
-  background: var(--diagram-surface);
-  border: 0.0625rem solid var(--border);
+  background-color: var(--diagram-surface);
+  background-image: radial-gradient(var(--line) 0.0625rem, transparent 0.0625rem);
+  background-size: 1rem 1rem;
+  border: 0.0625rem solid var(--line-strong);
   text-align: center;
 }
 
 .frame:focus-visible {
-  outline: 0.125rem solid var(--primary);
+  outline: 0.125rem solid var(--brand);
   outline-offset: 0.125rem;
 }
 
@@ -27,7 +29,7 @@
 
 .caption {
   margin-top: 0.5rem;
-  font-size: var(--font-size-sm);
-  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+  color: var(--muted);
   text-align: center;
 }

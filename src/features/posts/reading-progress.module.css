@@ -11,7 +11,7 @@
     z-index: 51;
     width: 100%;
     height: 0.1875rem;
-    background: var(--accent-gradient);
+    background: linear-gradient(90deg, var(--brand), var(--brand-2));
     transform-origin: left;
     animation: grow linear both;
     animation-timeline: scroll(root);
