@@ -27,11 +27,11 @@ describe('Comments', () => {
     });
   });
 
-  it('uses the dark giscus theme in dark mode', () => {
-    expect(renderWithTheme('dark')).toMatchObject({ theme: 'dark' });
+  it('uses Catppuccin Mocha in dark mode', () => {
+    expect(renderWithTheme('dark')).toMatchObject({ theme: 'catppuccin_mocha' });
   });
 
-  it.each(['light', undefined])('falls back to the light theme for %s', (resolvedTheme) => {
-    expect(renderWithTheme(resolvedTheme)).toMatchObject({ theme: 'light' });
+  it.each(['light', undefined])('falls back to Catppuccin Latte for %s', (resolvedTheme) => {
+    expect(renderWithTheme(resolvedTheme)).toMatchObject({ theme: 'catppuccin_latte' });
   });
 });
