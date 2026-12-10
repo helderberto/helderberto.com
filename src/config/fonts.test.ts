@@ -54,4 +54,16 @@ describe('fonts', () => {
       variable: fonts.FONT_VARIABLES.brand,
     });
   });
+
+  it('skips preloading Geist Mono, which only sets short labels', async () => {
+    const { google } = await loadFonts();
+
+    expect(google.Geist_Mono).toHaveBeenCalledWith(expect.objectContaining({ preload: false }));
+  });
+
+  it('keeps Sora preloaded because the nav wordmark shows above the fold on every route', async () => {
+    const { google } = await loadFonts();
+
+    expect(google.Sora).toHaveBeenCalledWith(expect.not.objectContaining({ preload: false }));
+  });
 });
