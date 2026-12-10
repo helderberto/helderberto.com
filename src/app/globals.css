@@ -97,16 +97,16 @@
 
   /* Diagrams: built from the tokens above, so both themes follow */
   --diagram-surface: var(--surface);
-  --diagram-node-bg: color-mix(in srgb, var(--primary) 7%, var(--surface));
-  --diagram-node-border: color-mix(in srgb, var(--primary) 75%, var(--surface));
-  --diagram-text: var(--foreground);
-  --diagram-line: var(--muted-foreground);
+  --diagram-node-bg: color-mix(in srgb, var(--brand) 7%, var(--surface));
+  --diagram-node-border: color-mix(in srgb, var(--brand) 75%, var(--surface));
+  --diagram-text: var(--text);
+  --diagram-line: var(--muted);
   --diagram-group-bg: color-mix(in srgb, var(--raised) 60%, var(--surface));
-  --diagram-group-border: var(--border);
-  --diagram-group-text: var(--muted-foreground);
+  --diagram-group-border: var(--line-strong);
+  --diagram-group-text: var(--muted);
   --diagram-label-bg: var(--surface);
-  --diagram-accent: var(--primary);
-  --diagram-accent-bg: color-mix(in srgb, var(--primary) 18%, var(--surface));
+  --diagram-accent: var(--brand);
+  --diagram-accent-bg: color-mix(in srgb, var(--brand) 18%, var(--surface));
 
   /* Layout */
   --blur-header: 0.75rem;
