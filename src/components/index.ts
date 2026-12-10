@@ -7,3 +7,5 @@ export { PageTransition } from './page-transition';
 export { Icon } from './icon';
 export { Logo, Wordmark } from './logo';
 export type { IconName } from './icon-shapes';
+export { PageFrame } from './page-frame';
+export { PageHero } from './page-hero';

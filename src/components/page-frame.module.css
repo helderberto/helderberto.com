@@ -1,0 +1,33 @@
+.frame {
+  position: relative;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  border-inline: var(--hairline);
+}
+
+.corner {
+  position: absolute;
+  top: -0.4375rem;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 0.8125rem;
+  text-align: center;
+}
+
+.left {
+  left: -0.4375rem;
+}
+
+.right {
+  right: -0.4375rem;
+}
+
+/* Below the frame width the corners would poke past the viewport. */
+@media (max-width: 75rem) {
+  .corner {
+    display: none;
+  }
+}
