@@ -18,6 +18,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "diagrams": "node scripts/render-diagrams.mjs",
+    "check:layout": "node scripts/check-layout.mjs",
     "format:check": "prettier --check .",
     "lint:staged": "eslint --no-warn-ignored",
     "format:staged": "prettier --write --ignore-unknown"
