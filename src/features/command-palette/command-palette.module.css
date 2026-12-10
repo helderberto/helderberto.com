@@ -41,7 +41,7 @@
   border: 0.0625rem solid var(--border);
   border-radius: var(--radius);
   padding: 0.0625rem 0.3125rem;
-  background: var(--muted);
+  background: var(--raised);
   color: var(--muted-foreground);
 }
 
@@ -126,7 +126,7 @@
 }
 
 .option[aria-selected='true'] {
-  background: var(--muted);
+  background: var(--raised);
   color: var(--primary);
 }
 

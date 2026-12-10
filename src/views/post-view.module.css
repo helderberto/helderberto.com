@@ -180,7 +180,7 @@
 }
 
 .markdownContent tbody tr:hover {
-  background: var(--muted);
+  background: var(--raised);
 }
 
 .markdownContent > *:first-child {

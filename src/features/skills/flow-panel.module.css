@@ -78,7 +78,7 @@
 }
 
 .pull:hover {
-  background: var(--muted);
+  background: var(--raised);
   opacity: 1;
 }
 
