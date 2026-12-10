@@ -1,33 +1,44 @@
-import { render, screen, within } from '@/lib/testing-library';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Footer } from './footer';
+import { render, screen } from '@/lib/testing-library';
+import { siteConfig } from '@/config/site';
+import { describe, expect, it } from 'vitest';
+import { Footer, FOOTER_NOW } from './footer';
 
 describe('Footer', () => {
-  afterEach(() => {
-    vi.useRealTimers();
+  it('says what is going on now', () => {
+    render(<Footer />);
+    expect(screen.getByText(FOOTER_NOW)).toBeInTheDocument();
   });
 
-  it('shows the current year in the copyright', () => {
-    vi.useFakeTimers({ now: new Date('2031-06-01T00:00:00Z') });
+  it('shows the large wordmark as decoration', () => {
     render(<Footer />);
-    expect(screen.getByText('© 2031 Helder Burato Berto')).toBeInTheDocument();
+    expect(screen.getByText('helderberto')).toHaveAttribute('aria-hidden', 'true');
   });
 
-  it('links to site pages', () => {
+  it('is the page footer landmark', () => {
     render(<Footer />);
-    const nav = within(screen.getByRole('navigation', { name: 'Footer navigation' }));
-    expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
-    expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
-    expect(nav.getByRole('link', { name: 'Resume' })).toBeInTheDocument();
+    expect(screen.getByRole('contentinfo')).toBeInTheDocument();
   });
 
   it('opens social profiles in a new tab', () => {
     render(<Footer />);
     expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
-      'https://github.com/helderberto',
+      siteConfig.social.github,
+    );
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+      'href',
+      siteConfig.social.linkedin,
     );
     expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('target', '_blank');
-    expect(screen.getByRole('link', { name: 'RSS feed' })).toHaveAttribute('href', '/feed.xml');
+  });
+
+  it('links the feed and the email address', () => {
+    render(<Footer />);
+    expect(screen.getByRole('link', { name: 'RSS' })).toHaveAttribute('href', '/feed.xml');
+    expect(screen.getByRole('link', { name: siteConfig.author.email })).toHaveAttribute(
+      'href',
+      `mailto:${siteConfig.author.email}`,
+    );
   });
 });
