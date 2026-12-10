@@ -4,7 +4,7 @@ export { FlowSelectionProvider } from './flow-selection';
 export { flowSteps } from './flow-steps';
 export { groupSkills } from './group-skills';
 export { InstallList } from './install-list';
-export { installOptions } from './install-options';
+export { ANY_AGENT, installOptions } from './install-options';
 export { onRamps } from './on-ramps';
 export { SkillCatalog } from './skill-catalog';
 export { toSkillLinks } from './skill-links';

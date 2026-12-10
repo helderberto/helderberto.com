@@ -1,6 +1,6 @@
 import { PageHero } from '@/components';
 import { InstallTabs } from './install-tabs';
-import { installOptions } from './install-options';
+import { HERO_AGENTS, installOptions } from './install-options';
 import styles from './skills-hero.module.css';
 
 interface SkillsHeroProps {
@@ -8,7 +8,9 @@ interface SkillsHeroProps {
   agentCount: number;
 }
 
-const heroOptions = installOptions.slice(0, 3);
+const heroOptions = HERO_AGENTS.flatMap((agent) =>
+  installOptions.filter((option) => option.agent === agent),
+);
 
 export function SkillsHero({ skillCount, agentCount }: SkillsHeroProps) {
   return (

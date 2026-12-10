@@ -1,4 +1,4 @@
-import { getSkillsCatalog, getSkillsDiagrams } from '@/features/skills';
+import { ANY_AGENT, getSkillsCatalog, getSkillsDiagrams, installOptions } from '@/features/skills';
 import { render, screen, userEvent, within } from '@/lib/testing-library';
 import { describe, expect, it } from 'vitest';
 import { SkillsView } from './skills-view';
@@ -30,10 +30,12 @@ describe('SkillsView', () => {
     ).toHaveLength(8);
   });
 
-  it('offers the same install command in the hero and the close', () => {
+  it('offers the any-agent install command in the close', () => {
     renderView();
 
-    expect(screen.getAllByRole('button', { name: 'Copy install command' })).toHaveLength(2);
+    const anyAgent = installOptions.find((option) => option.agent === ANY_AGENT);
+    expect(screen.getAllByText(anyAgent?.commands[0] ?? '').length).toBeGreaterThan(0);
+    expect(anyAgent?.commands[0]).toBe('npx skills add helderberto/agent-skills');
   });
 
   it('lights the catalog skills the selected flow step pulls in', async () => {
