@@ -1,5 +1,4 @@
 import { render, screen } from '@/lib/testing-library';
-import { describe, expect, it, vi } from 'vitest';
 import { SiteLink } from './site-link';
 
 describe('SiteLink', () => {
