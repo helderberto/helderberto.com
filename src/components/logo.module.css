@@ -6,7 +6,7 @@
 }
 
 .hollow {
-  fill: var(--bg);
+  fill: var(--logo-hollow, var(--bg));
 }
 
 .solid {
