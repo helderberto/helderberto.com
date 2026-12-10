@@ -42,6 +42,6 @@ describe('HomeView', () => {
   it('lists posts', () => {
     render(<HomeView posts={posts} />);
 
-    expect(screen.getByRole('region', { name: 'Blog Posts' })).toHaveTextContent('Hello World');
+    expect(screen.getByRole('region', { name: 'Writing' })).toHaveTextContent('Hello World');
   });
 });

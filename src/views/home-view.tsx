@@ -1,6 +1,6 @@
 import { PageTransition } from '@/components';
 import { CareerGraph, FeatureCells, FeaturedSandwright, Hero } from '@/features/home';
-import { SearchPosts } from '@/features/posts';
+import { WritingList } from '@/features/posts';
 import type { Post } from '@/types/post';
 import styles from './home-view.module.css';
 
@@ -17,9 +17,7 @@ export function HomeView({ posts }: HomeViewProps) {
           <FeatureCells />
           <FeaturedSandwright />
           <CareerGraph />
-          <section id="writing" aria-label="Blog Posts" className={styles.writing}>
-            <SearchPosts initialPosts={posts} />
-          </section>
+          <WritingList posts={posts} />
         </div>
       </div>
     </PageTransition>
