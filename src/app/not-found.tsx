@@ -1,7 +1,8 @@
-import { EmptyState, PageFrame } from '@/components';
+import { PageFrame, PageHero } from '@/components';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import styles from './not-found.module.css';
+
+export const NOT_FOUND_HEADING = 'This page could not be found.';
 
 export const metadata: Metadata = {
   title: 'Page Not Found',
@@ -10,12 +11,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <PageFrame>
-      <div className={styles.body}>
-        <EmptyState message="This page could not be found" />
-        <p>
-          <Link href="/">Back to home</Link>
-        </p>
-      </div>
+      <PageHero eyebrow="404" title={NOT_FOUND_HEADING} lede={<Link href="/">Back to home</Link>} />
     </PageFrame>
   );
 }
