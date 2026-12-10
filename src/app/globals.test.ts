@@ -99,3 +99,13 @@ describe('menu scroll lock', () => {
     expect(read('src/app/globals.css')).toMatch(/body:has\(#menu\)\s*{\s*overflow:\s*hidden/);
   });
 });
+
+describe('motion tokens', () => {
+  it.each([
+    ['--duration-draw', '1600ms'],
+    ['--duration-pop', '450ms'],
+    ['--duration-slide', '400ms'],
+  ])('%s is %s', (name, value) => {
+    expect(globals.light[name]).toBe(value);
+  });
+});
