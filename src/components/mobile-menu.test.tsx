@@ -1,17 +1,38 @@
 import { siteConfig } from '@/config/site';
-import { render, screen, userEvent, within } from '@/lib/testing-library';
+import { act, render, screen, userEvent, within } from '@/lib/testing-library';
 import { useTheme } from '@/lib/next-themes';
 import { usePathname } from 'next/navigation';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { MENU_ID, MobileMenu } from './mobile-menu';
+import { DESKTOP_QUERY, MENU_ID, MobileMenu } from './mobile-menu';
 import { NAV_LINKS } from './nav-links';
 
 vi.mock('next/navigation', () => ({ usePathname: vi.fn() }));
 vi.mock('next-themes', () => ({ useTheme: vi.fn() }));
 
+type MediaListener = (event: { matches: boolean }) => void;
+
+function stubDesktopQuery() {
+  const listeners: MediaListener[] = [];
+  const queries: string[] = [];
+  vi.stubGlobal(
+    'matchMedia',
+    vi.fn((query: string) => {
+      queries.push(query);
+      return {
+        matches: false,
+        addEventListener: (_type: string, listener: MediaListener) => listeners.push(listener),
+        removeEventListener: (_type: string, listener: MediaListener) =>
+          listeners.splice(listeners.indexOf(listener), 1),
+      };
+    }),
+  );
+  return { listeners, queries };
+}
+
 beforeEach(() => {
+  stubDesktopQuery();
   vi.mocked(usePathname).mockReturnValue('/posts');
   vi.mocked(useTheme).mockReturnValue({ theme: 'system', setTheme: vi.fn(), themes: [] });
 });
@@ -132,6 +153,43 @@ describe('MobileMenu', () => {
       await user.click(menuButton());
 
       expect(menuButton()).toHaveAttribute('aria-expanded', 'false');
+    });
+  });
+
+  describe('crossing to the desktop layout', () => {
+    it('closes when the viewport reaches 40rem and releases focus from the hidden sheet', async () => {
+      const { listeners, queries } = stubDesktopQuery();
+      const user = userEvent.setup();
+      render(<MobileMenu />);
+      await user.click(menuButton());
+      expect(queries).toContain(DESKTOP_QUERY);
+
+      act(() => listeners.forEach((listener) => listener({ matches: true })));
+
+      expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+      expect(menuButton()).toHaveAttribute('aria-expanded', 'false');
+      expect(document.body).toHaveFocus();
+    });
+
+    it('stays open when the viewport shrinks below 40rem', async () => {
+      const { listeners } = stubDesktopQuery();
+      const user = userEvent.setup();
+      render(<MobileMenu />);
+      await user.click(menuButton());
+
+      act(() => listeners.forEach((listener) => listener({ matches: false })));
+
+      expect(sheet()).toBeInTheDocument();
+    });
+
+    it('stops listening once closed', async () => {
+      const { listeners } = stubDesktopQuery();
+      const user = userEvent.setup();
+      render(<MobileMenu />);
+      await user.click(menuButton());
+      await user.click(menuButton());
+
+      expect(listeners).toHaveLength(0);
     });
   });
 

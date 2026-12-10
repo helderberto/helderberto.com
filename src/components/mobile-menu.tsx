@@ -9,6 +9,7 @@ import { NAV_LINKS } from './nav-links';
 import styles from './mobile-menu.module.css';
 
 export const MENU_ID = 'menu';
+export const DESKTOP_QUERY = '(min-width: 40rem)';
 const APPEARANCE_LABEL_ID = 'appearance-label';
 const FOCUSABLE = 'a[href], button, input:checked';
 
@@ -19,6 +20,7 @@ export function MobileMenu() {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLElement>(null);
   const wasOpenRef = useRef(false);
+  const leftForDesktopRef = useRef(false);
 
   if (open && pathname !== openedAt) {
     setOpen(false);
@@ -27,10 +29,28 @@ export function MobileMenu() {
   useEffect(() => {
     if (open) {
       sheetRef.current?.querySelector<HTMLElement>('a')?.focus();
-    } else if (wasOpenRef.current) {
+    } else if (wasOpenRef.current && !leftForDesktopRef.current) {
       buttonRef.current?.focus();
     }
+    leftForDesktopRef.current = false;
     wasOpenRef.current = open;
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    const query = window.matchMedia(DESKTOP_QUERY);
+    const onChange = (event: { matches: boolean }) => {
+      if (event.matches) {
+        // The button is hidden at this width, so drop focus instead of returning it.
+        leftForDesktopRef.current = true;
+        (document.activeElement as HTMLElement | null)?.blur();
+        setOpen(false);
+      }
+    };
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
   }, [open]);
 
   useEffect(() => {
