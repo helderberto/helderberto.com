@@ -1,0 +1,80 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--bg);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.card:hover {
+  transform: translateY(-0.1875rem);
+}
+
+.card:focus-within {
+  outline: 0.125rem solid var(--brand-2);
+  outline-offset: -0.125rem;
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--subtle);
+}
+
+.label {
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(1.875rem, 1.3rem + 2vw, 2.625rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.045em;
+  line-height: var(--leading-snug);
+}
+
+.link {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.description {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

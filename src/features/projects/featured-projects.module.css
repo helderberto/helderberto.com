@@ -1,0 +1,7 @@
+.section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(30rem, 100%), 1fr));
+  gap: 0.0625rem;
+  border-block: var(--hairline);
+  background: var(--line);
+}
