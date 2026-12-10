@@ -34,6 +34,20 @@ describe('Header', () => {
     expect(screen.getByRole('link', { name: 'helderberto' })).toHaveAttribute('href', '/');
   });
 
+  it('links the logo to the main site in production, leaving the resume subdomain', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.resetModules();
+    const { Header: ProductionHeader } = await import('./header');
+    vi.mocked(usePathname).mockReturnValue('/');
+
+    render(<ProductionHeader posts={[]} skills={[]} />);
+
+    expect(screen.getByRole('link', { name: 'helderberto' })).toHaveAttribute(
+      'href',
+      'https://helderberto.com',
+    );
+  });
+
   it('links only to routes that exist', () => {
     renderAt('/');
     const links = mainNav().getAllByRole('link');

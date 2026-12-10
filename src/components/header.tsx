@@ -21,7 +21,7 @@ export const Header = ({ posts, skills }: HeaderProps) => {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.brand}>
+        <Link href={siteConfig.homeUrl} className={styles.brand}>
           <Logo />
           <Wordmark />
         </Link>
