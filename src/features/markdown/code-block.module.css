@@ -33,6 +33,40 @@
   cursor: pointer;
 }
 
+.copyButton {
+  display: inline-grid;
+  place-items: center;
+}
+
+.copyLabel,
+.copyCheck {
+  grid-area: 1 / 1;
+}
+
+.copyCheck {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.copyButton[data-copied='true'] .copyLabel {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.copyButton[data-copied='true'] .copyCheck {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .copyLabel,
+  .copyCheck {
+    transition:
+      opacity var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-out);
+  }
+}
+
 .copyButton:hover {
   background: var(--syntax-line);
 }
