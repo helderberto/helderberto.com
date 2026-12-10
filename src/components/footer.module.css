@@ -1,19 +1,61 @@
 .footer {
+  margin-top: -0.0625rem;
+  border-top: var(--hairline);
+  background: var(--surface);
+}
+
+.inner {
+  position: relative;
   max-width: var(--page-max);
   margin: 0 auto;
   padding: var(--space-section) var(--space-gutter) var(--space-7);
+  border-right: var(--hairline);
+  border-left: var(--hairline);
 }
 
-.line {
-  height: 0.125rem;
-  background: linear-gradient(to right, var(--line-strong) 78%, var(--brand) 90%, var(--brand-2));
+.plus {
+  position: absolute;
+  top: -0.4375rem;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 0.8125rem;
+  text-align: center;
+}
+
+.plusLeft {
+  left: -0.4375rem;
+}
+
+.plusRight {
+  right: -0.4375rem;
+}
+
+.edge {
+  position: absolute;
+  top: -0.0625rem;
+  right: 3rem;
+  width: 24%;
+  height: 0.0625rem;
+  background: linear-gradient(90deg, var(--line), var(--brand) 60%, var(--brand-2));
+}
+
+.edgeDot {
+  position: absolute;
+  top: -0.25rem;
+  right: 2.625rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--brand-2);
 }
 
 .columns {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-6);
-  padding-top: var(--space-4);
 }
 
 @media (min-width: 40rem) {
@@ -49,6 +91,7 @@
   align-items: center;
   align-self: flex-start;
   gap: 0.625rem;
+  --logo-hollow: var(--surface);
   color: var(--text);
   font-size: 1.0625rem;
   text-decoration: none;

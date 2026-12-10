@@ -1,5 +1,7 @@
 import { render, screen, userEvent, within } from '@/lib/testing-library';
 import { siteConfig } from '@/config/site';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { Footer, FOOTER_NOW } from './footer';
 import { NAV_LINKS } from './header';
@@ -20,12 +22,17 @@ describe('Footer', () => {
     expect(screen.getByText(FOOTER_NOW)).toBeInTheDocument();
   });
 
-  it('draws the commit line as decoration', () => {
+  it('hides the corner marks and top edge from assistive tech', () => {
     render(<Footer />);
-    expect(screen.getByRole('contentinfo').firstElementChild).toHaveAttribute(
-      'aria-hidden',
-      'true',
-    );
+    const decorations = screen.getByRole('contentinfo').querySelectorAll('[aria-hidden="true"]');
+    const plusMarks = Array.from(decorations).filter((node) => node.textContent === '+');
+    expect(plusMarks).toHaveLength(2);
+    expect(decorations.length).toBeGreaterThanOrEqual(6);
+  });
+
+  it('fills the logo hollow node with the surface behind it', () => {
+    const css = readFileSync(join(__dirname, 'footer.module.css'), 'utf8');
+    expect(css).toContain('--logo-hollow: var(--surface)');
   });
 
   it('lists the header links and the resume in the Site nav', () => {

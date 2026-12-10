@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { render, screen } from '@/lib/testing-library';
 import { describe, expect, it } from 'vitest';
 import { Logo, Wordmark } from './logo';
@@ -34,5 +36,12 @@ describe('Wordmark', () => {
   it('spells helderberto without a trailing dot', () => {
     render(<Wordmark />);
     expect(screen.getByText('helderberto')).toBeInTheDocument();
+  });
+});
+
+describe('Logo hollow fill', () => {
+  it('defaults to the page background and can be overridden', () => {
+    const css = readFileSync(join(__dirname, 'logo.module.css'), 'utf8');
+    expect(css).toContain('fill: var(--logo-hollow, var(--bg))');
   });
 });
