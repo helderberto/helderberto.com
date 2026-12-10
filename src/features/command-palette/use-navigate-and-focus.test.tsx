@@ -67,4 +67,15 @@ describe('useNavigateAndFocus', () => {
     act(() => arrive('/about'));
     expect(document.activeElement).toBe(document.body);
   });
+
+  it('loads the page on the main site from the resume subdomain', () => {
+    const assign = vi.fn();
+    vi.stubGlobal('location', { host: 'resume.helderberto.com', assign });
+    const { navigate } = setup();
+
+    navigate('/projects');
+
+    expect(assign).toHaveBeenCalledWith('https://helderberto.com/projects');
+    expect(push).not.toHaveBeenCalled();
+  });
 });
