@@ -62,7 +62,7 @@
   padding: 0.0625rem 0.5rem;
   border: 0.0625rem solid var(--border);
   border-radius: 62rem;
-  background: var(--muted);
+  background: var(--raised);
   color: var(--muted-foreground);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);

@@ -1,5 +1,6 @@
 import { Footer, Header, JsonLd } from '@/components';
-import { ThemeProvider } from '@/features/theme';
+import { fontVariableClassNames } from '@/config/fonts';
+import { DEFAULT_THEME, ThemeProvider } from '@/features/theme';
 import { siteConfig } from '@/config/site';
 import { getAllPosts } from '@/features/posts';
 import { getSkillsCatalog, toSkillLinks } from '@/features/skills';
@@ -11,8 +12,8 @@ import styles from './layout.module.css';
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
-    { media: '(prefers-color-scheme: dark)', color: '#0a0d12' },
+    { media: '(prefers-color-scheme: light)', color: '#eff1f5' },
+    { media: '(prefers-color-scheme: dark)', color: '#11111b' },
   ],
 };
 
@@ -57,7 +58,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const skills = toSkillLinks(getSkillsCatalog().skills);
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={fontVariableClassNames} suppressHydrationWarning>
       <head>
         {/* Next 16.3 stopped emitting metadata alternates.types in static export */}
         <link rel="alternate" type="application/rss+xml" title="RSS feed" href="/feed.xml" />
@@ -87,7 +88,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme={DEFAULT_THEME}
           enableSystem
           disableTransitionOnChange
         >

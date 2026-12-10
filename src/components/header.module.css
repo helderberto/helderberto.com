@@ -63,5 +63,5 @@
 
 .link.active {
   color: var(--foreground);
-  background: var(--muted);
+  background: var(--raised);
 }

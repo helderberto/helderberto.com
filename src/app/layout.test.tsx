@@ -1,7 +1,13 @@
+import { fontVariableClassNames } from '@/config/fonts';
 import * as posts from '@/features/posts';
 import { render, screen, userEvent } from '@/lib/testing-library';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import RootLayout, { metadata, viewport } from './layout';
+
+vi.mock('next/font/google', () => {
+  const font = vi.fn(({ variable }: { variable: string }) => ({ variable: `class${variable}` }));
+  return { Geist: font, Geist_Mono: font, Sora: font };
+});
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/',
@@ -49,6 +55,14 @@ describe('RootLayout', () => {
     await renderLayout();
 
     expect(document.documentElement).toHaveAttribute('lang', 'en');
+  });
+
+  it('exposes the font variables on the document', async () => {
+    await renderLayout();
+
+    fontVariableClassNames.split(' ').forEach((className) => {
+      expect(document.documentElement).toHaveClass(className);
+    });
   });
 
   it('offers a skip link to the main content', async () => {
@@ -127,8 +141,8 @@ describe('metadata', () => {
 
   it('sets theme colors for light and dark schemes', () => {
     expect(viewport.themeColor).toEqual([
-      { media: '(prefers-color-scheme: light)', color: '#f8fafc' },
-      { media: '(prefers-color-scheme: dark)', color: '#0a0d12' },
+      { media: '(prefers-color-scheme: light)', color: '#eff1f5' },
+      { media: '(prefers-color-scheme: dark)', color: '#11111b' },
     ]);
   });
 });
