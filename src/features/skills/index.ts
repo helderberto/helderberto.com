@@ -12,3 +12,4 @@ export { getSkillsCatalog } from './skills-catalog';
 export { SkillsClose } from './skills-close';
 export { getSkillsDiagrams } from './skills-diagrams';
 export { SkillsHero } from './skills-hero';
+export { SKILLS_HEADING, SKILLS_LEDE } from './skills-content';

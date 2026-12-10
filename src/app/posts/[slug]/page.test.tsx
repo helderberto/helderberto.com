@@ -103,6 +103,7 @@ describe('generateMetadata', () => {
         type: 'article',
         publishedTime: '2024-02-01',
         url: 'https://helderberto.com/posts/middle',
+        images: [{ url: 'https://helderberto.com/posts/middle/opengraph-image', alt: 'Middle Post' }],
       },
       twitter: { title: 'Middle Post', creator: '@helderburato' },
       alternates: { canonical: 'https://helderberto.com/posts/middle' },

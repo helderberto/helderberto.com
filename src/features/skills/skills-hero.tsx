@@ -1,6 +1,7 @@
 import { PageHero } from '@/components';
 import { InstallTabs } from './install-tabs';
 import { HERO_AGENTS, installOptions } from './install-options';
+import { SKILLS_HEADING, SKILLS_LEDE } from './skills-content';
 import styles from './skills-hero.module.css';
 
 interface SkillsHeroProps {
@@ -16,8 +17,8 @@ export function SkillsHero({ skillCount, agentCount }: SkillsHeroProps) {
   return (
     <PageHero
       eyebrow={`agent-skills · ${skillCount} skills · ${agentCount} agents`}
-      title="From a fuzzy idea to a merged PR, one command at a time."
-      lede="My engineering workflow, written as skills your coding agent loads. Each step is a command; each command pulls in the skills it needs."
+      title={SKILLS_HEADING}
+      lede={SKILLS_LEDE}
       aside={
         <div className={styles.install}>
           <InstallTabs options={heroOptions} />

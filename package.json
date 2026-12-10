@@ -17,6 +17,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "check:share": "node scripts/check-share-images.mjs",
     "diagrams": "node scripts/render-diagrams.mjs",
     "check:layout": "node scripts/check-layout.mjs",
     "format:check": "prettier --check .",
