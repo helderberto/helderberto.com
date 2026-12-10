@@ -2,7 +2,7 @@ import { render, screen, within } from '@/lib/testing-library';
 import { siteConfig } from '@/config/site';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Footer, FOOTER_NOW } from './footer';
 import { NAV_LINKS } from './header';
 
@@ -15,6 +15,23 @@ describe('Footer', () => {
   it('links the wordmark home', () => {
     render(<Footer />);
     expect(screen.getByRole('link', { name: 'helderberto' })).toHaveAttribute('href', '/');
+  });
+
+  it('links the wordmark and Site nav to the main site from the resume subdomain', () => {
+    vi.stubGlobal('location', new URL('https://resume.helderberto.com/'));
+    render(<Footer />);
+
+    expect(screen.getByRole('link', { name: 'helderberto' })).toHaveAttribute(
+      'href',
+      `${siteConfig.url}/`,
+    );
+    const site = within(screen.getByRole('navigation', { name: 'Site' }));
+    for (const { href, label } of NAV_LINKS) {
+      expect(site.getByRole('link', { name: label })).toHaveAttribute(
+        'href',
+        `${siteConfig.url}${href}`,
+      );
+    }
   });
 
   it('says what is going on now', () => {

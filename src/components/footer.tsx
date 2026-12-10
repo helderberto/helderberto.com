@@ -1,8 +1,8 @@
-import Link from 'next/link';
 import { siteConfig } from '@/config/site';
 import { NAV_LINKS } from './header';
 import { FooterSearchButton } from './footer-search-button';
 import { Logo, Wordmark } from './logo';
+import { SiteLink } from './site-link';
 import styles from './footer.module.css';
 
 export const FOOTER_NOW = 'Now: Braga, Portugal · PagerDuty · building sandwright';
@@ -21,10 +21,10 @@ export function Footer() {
         <span className={styles.edgeDot} aria-hidden="true" />
         <div className={styles.columns}>
           <div className={styles.brand}>
-            <Link href="/" className={styles.home}>
+            <SiteLink href="/" className={styles.home}>
               <Logo />
               <Wordmark />
-            </Link>
+            </SiteLink>
             <p className={styles.now}>
               <span className={styles.dot} aria-hidden="true" />
               {FOOTER_NOW}
@@ -34,9 +34,9 @@ export function Footer() {
           <nav className={styles.column} aria-label="Site">
             <span className={styles.heading}>Site</span>
             {NAV_LINKS.map(({ href, label }) => (
-              <Link key={href} href={href} className={styles.link}>
+              <SiteLink key={href} href={href} className={styles.link}>
                 {label}
-              </Link>
+              </SiteLink>
             ))}
             <a href={siteConfig.resumeUrl} className={styles.link}>
               Resume
