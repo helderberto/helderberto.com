@@ -1,4 +1,4 @@
-import { FEATURES, HERO_HEADLINE } from '@/features/home';
+import { CAREER_TITLE, FEATURES, HERO_HEADLINE, SANDWRIGHT } from '@/features/home';
 import { render, screen } from '@/lib/testing-library';
 import { describe, expect, it } from 'vitest';
 import { HomeView } from './home-view';
@@ -21,6 +21,13 @@ describe('HomeView', () => {
     for (const { title } of FEATURES) {
       expect(screen.getByRole('heading', { level: 2, name: title })).toBeInTheDocument();
     }
+  });
+
+  it('shows the career graph and featured sandwright', () => {
+    render(<HomeView posts={[]} />);
+
+    expect(screen.getByRole('heading', { level: 2, name: CAREER_TITLE })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: SANDWRIGHT.title })).toBeInTheDocument();
   });
 
   it('announces the newest post in the hero', () => {

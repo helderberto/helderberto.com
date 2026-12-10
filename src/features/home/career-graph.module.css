@@ -1,0 +1,101 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  border-bottom: var(--hairline);
+  padding: clamp(3rem, 2rem + 3vw, 4.5rem) var(--space-gutter) clamp(2.5rem, 2rem + 2vw, 3.5rem);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.04em;
+}
+
+.command {
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+/* The graph keeps a readable size and scrolls inside this box on narrow screens. */
+.scroller {
+  overflow-x: auto;
+}
+
+.graph {
+  display: block;
+  width: 100%;
+  min-width: 44rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.line {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.hollow {
+  fill: var(--bg);
+  stroke-width: 3.5;
+}
+
+.solid {
+  stroke: none;
+}
+
+.peach {
+  stroke: var(--peach);
+}
+
+.brand {
+  stroke: var(--brand);
+}
+
+.brand2 {
+  stroke: var(--brand-2);
+}
+
+.success {
+  stroke: var(--success);
+}
+
+.solid.peach {
+  fill: var(--peach);
+}
+
+.solid.brand {
+  fill: var(--brand);
+}
+
+.solid.brand2 {
+  fill: var(--brand-2);
+}
+
+.solid.success {
+  fill: var(--success);
+}
+
+.label {
+  fill: var(--text);
+}
+
+.year {
+  fill: var(--subtle);
+}
+
+.branch {
+  fill: var(--text);
+  font-weight: var(--weight-medium);
+}
