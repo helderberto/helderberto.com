@@ -1,12 +1,12 @@
 import { render, screen } from '@/lib/testing-library';
 import { describe, expect, it } from 'vitest';
-import NotFound, { metadata } from './not-found';
+import NotFound, { NOT_FOUND_HEADING, metadata } from './not-found';
 
 describe('NotFound', () => {
-  it('explains the page is missing', () => {
+  it('explains the page is missing in its main heading', () => {
     render(<NotFound />);
 
-    expect(screen.getByText('This page could not be found')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(NOT_FOUND_HEADING);
   });
 
   it('links back home', () => {
