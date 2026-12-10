@@ -1,2 +1,10 @@
+export { aboutHeadline, aboutLede } from './about-copy';
 export { getAboutContent } from './about-content';
+export { getAboutFacts } from './about-facts';
+export { releases } from './career';
+export { Changelog } from './changelog';
+export { demoteHeadings } from './demote-headings';
+export { Facts } from './facts';
 export type { AboutContent } from './about-content';
+export type { AboutFact } from './about-facts';
+export type { Release, ReleaseTone } from './career';

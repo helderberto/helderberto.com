@@ -1,0 +1,121 @@
+.changelog {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3vw, 2.5rem);
+  padding: clamp(3.5rem, 7vw, 6rem) var(--space-gutter);
+  border-bottom: var(--hairline);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.title {
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.kicker {
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.releases {
+  list-style: none;
+}
+
+.release {
+  --tone: var(--brand);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16.25rem, 100%), 1fr));
+  gap: var(--space-4) 2.5rem;
+  padding: 1.75rem 0;
+  border-top: var(--hairline);
+}
+
+.success {
+  --tone: var(--success);
+}
+
+.brand-2 {
+  --tone: var(--brand-2);
+}
+
+.brand {
+  --tone: var(--brand);
+}
+
+.peach {
+  --tone: var(--peach);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.version {
+  color: color-mix(in srgb, var(--tone) 40%, var(--text));
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+}
+
+.name {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+}
+
+.range {
+  color: var(--subtle);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.companies {
+  font-size: 0.9375rem;
+  font-weight: var(--weight-medium);
+}
+
+.changes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .changes {
+    grid-column: span 2;
+  }
+}
+
+.change {
+  display: grid;
+  grid-template-columns: var(--space-4) 1fr;
+  gap: var(--space-2);
+  color: var(--muted);
+  line-height: var(--leading-body);
+}
+
+.sign {
+  color: var(--tone);
+  font-family: var(--font-mono);
+}
