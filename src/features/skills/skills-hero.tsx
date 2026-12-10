@@ -1,39 +1,35 @@
-import { CopyCommand } from './copy-command';
+import { InstallTabs } from './install-tabs';
+import { installOptions } from './install-options';
 import styles from './skills-hero.module.css';
-import { TerminalSession } from './terminal-session';
 
 interface SkillsHeroProps {
   skillCount: number;
   agentCount: number;
-  installCommand: string;
 }
 
-export function SkillsHero({ skillCount, agentCount, installCommand }: SkillsHeroProps) {
+const heroOptions = installOptions.slice(0, 3);
+
+export function SkillsHero({ skillCount, agentCount }: SkillsHeroProps) {
   return (
     <section aria-labelledby="skills-title" className={styles.hero}>
       <div className={styles.intro}>
+        <p className={styles.eyebrow}>
+          agent-skills · {skillCount} skills · {agentCount} agents
+        </p>
         <h1 id="skills-title" className={styles.title}>
-          Agent skills: my SDLC toolbelt for AI coding agents
+          From a fuzzy idea to a merged PR, one command at a time.
         </h1>
         <p className={styles.lead}>
-          The workflows, quality gates, and habits I want my coding agent to follow, from a fuzzy
-          idea to a merged PR. Plain Markdown, so Claude Code, Codex, Cursor, Copilot, and any agent
-          that reads instruction files can use them.
+          My engineering workflow, written as skills your coding agent loads. Each step is a
+          command; each command pulls in the skills it needs.
         </p>
-        <p className={styles.fact}>
-          <strong>
-            {skillCount} skills, {agentCount} subagents
-          </strong>
-          , zero runtime dependencies.
-        </p>
-        <div className={styles.actions}>
-          <CopyCommand command={installCommand} label="install command" />
-          <a href="#flow" className={styles.cta}>
-            Walk the flow
-          </a>
-        </div>
       </div>
-      <TerminalSession />
+      <div className={styles.install}>
+        <InstallTabs options={heroOptions} />
+        <a href="#install" className={styles.more}>
+          More agents
+        </a>
+      </div>
     </section>
   );
 }

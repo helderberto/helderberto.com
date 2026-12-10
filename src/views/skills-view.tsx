@@ -33,11 +33,7 @@ export function SkillsView({ catalog, diagrams }: SkillsViewProps) {
   return (
     <PageTransition>
       <FlowSelectionProvider>
-        <SkillsHero
-          skillCount={catalog.skills.length}
-          agentCount={catalog.agents.length}
-          installCommand={installCommand}
-        />
+        <SkillsHero skillCount={catalog.skills.length} agentCount={catalog.agents.length} />
 
         <section id="flow" aria-labelledby="flow-title" className={styles.section}>
           <h2 id="flow-title" className={styles.heading}>

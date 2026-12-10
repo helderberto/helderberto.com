@@ -6,13 +6,10 @@ describe('SkillsPage', () => {
   it('renders the skills page from the catalog', () => {
     render(<SkillsPage />);
 
-    expect(
-      screen.getByRole('heading', {
-        level: 1,
-        name: 'Agent skills: my SDLC toolbelt for AI coding agents',
-      }),
-    ).toBeInTheDocument();
-    expect(screen.getByText('43 skills, 4 subagents')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'From a fuzzy idea to a merged PR',
+    );
+    expect(screen.getByText('agent-skills · 43 skills · 4 agents')).toBeInTheDocument();
   });
 
   it('sets the title and canonical url', () => {
