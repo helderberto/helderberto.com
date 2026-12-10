@@ -34,7 +34,7 @@
   line-height: 1;
 }
 
-@media (max-width: 30rem) {
+@media (max-width: 39.9375rem) {
   .triggerLabel {
     position: absolute;
     width: 0.0625rem;
@@ -61,7 +61,6 @@
     background: var(--bg);
   }
 
-  .triggerLabel,
   .kbd {
     display: none;
   }
