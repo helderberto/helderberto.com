@@ -1,7 +1,6 @@
 'use client';
 
 import { Prism } from '@/lib/prismjs';
-import { Check, Copy } from '@/lib/lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import styles from './code-block.module.css';
 
@@ -49,7 +48,7 @@ export function CodeBlock({ children, className }: CodeBlockProps) {
       <div className={styles.toolbar}>
         {label && <span className={styles.codeLabel}>{label}</span>}
         <button type="button" className={styles.copyButton} aria-label="Copy code" onClick={copy}>
-          {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+          {copied ? 'Copied' : 'Copy'}
         </button>
         <span role="status" className="sr-only">
           {copied ? 'Copied' : ''}

@@ -1,64 +1,59 @@
 .codeBlockContainer {
-  position: relative;
   width: 100%;
+  overflow: hidden;
+  border: 0.0625rem solid var(--syntax-line);
+  border-radius: var(--radius-md);
+  background: var(--syntax-surface);
 }
 
 .toolbar {
-  position: absolute;
-  top: 0.375rem;
-  right: 0.375rem;
-  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: 0.0625rem solid var(--syntax-line);
 }
 
 .codeLabel {
   font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
+  font-size: var(--text-xs);
   color: var(--syntax-comment);
 }
 
 .copyButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0;
-  border: none;
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--syntax-comment);
+  margin-left: auto;
+  padding: 0.3125rem 0.5625rem;
+  border: 0.0625rem solid var(--syntax-button);
+  border-radius: 0.4375rem;
+  background: none;
+  color: var(--syntax-base);
+  font: inherit;
+  font-size: var(--text-xs);
   cursor: pointer;
 }
 
 .copyButton:hover {
-  color: var(--syntax-base);
-  background: var(--code-border);
+  background: var(--syntax-line);
 }
 
-.copyButton svg {
-  width: 1rem;
-  height: 1rem;
+.copyButton:focus-visible {
+  outline: 0.125rem solid var(--syntax-keyword);
+  outline-offset: 0.125rem;
 }
 
 .pre {
-  position: relative;
   overflow-x: auto;
   max-width: 100%;
-  padding: 2.5rem 1.5rem 1.25rem;
+  padding: 1rem 1.125rem;
   margin: 0;
   font-size: 0;
-  border-radius: var(--radius-lg);
-  background: var(--code-bg);
-  border: 0.0625rem solid var(--code-border);
 }
 
 .pre code {
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
-  line-height: 1.45;
+  line-height: 1.8;
   font-weight: var(--font-weight-normal);
   background: none;
   padding: 0;
@@ -70,17 +65,13 @@
 
 .inlineCode {
   font-family: var(--font-mono);
-  font-size: 0.875em;
-  font-weight: var(--font-weight-medium);
-  background: var(--inline-code-bg);
-  color: var(--inline-code-color);
-  padding: 0.15em 0.4em;
-  border-radius: var(--radius);
+  font-size: 0.88em;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.0625rem 0.375rem;
+  border-radius: var(--radius-sm);
   white-space: nowrap;
-  vertical-align: baseline;
-  border: 0.0625rem solid var(--inline-code-border);
-  position: relative;
-  top: -0.05em;
+  border: 0.0625rem solid var(--line-strong);
 }
 
 /* Custom scrollbar */

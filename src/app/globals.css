@@ -82,15 +82,18 @@
   --duration-fast: 200ms;
   --duration-enter: 700ms;
 
-  /* Syntax highlighting — Catppuccin Latte (light) */
-  --syntax-base: #3c3f57;
-  --syntax-comment: #5c5f77;
-  --syntax-tag: #d20f39;
-  --syntax-number: #fe640b;
-  --syntax-string: #40a02b;
-  --syntax-operator: #ea76cb;
-  --syntax-function: #df8e1d;
-  --syntax-keyword: #8839ef;
+  /* Code blocks stay Catppuccin Mocha in both themes */
+  --syntax-surface: #1e1e2e;
+  --syntax-line: #313244;
+  --syntax-button: #45475a;
+  --syntax-base: #cdd6f4;
+  --syntax-comment: #a6adc8;
+  --syntax-tag: #f38ba8;
+  --syntax-number: #fab387;
+  --syntax-string: #a6e3a1;
+  --syntax-operator: #f5c2e7;
+  --syntax-function: #f9e2af;
+  --syntax-keyword: #cba6f7;
 
   /* Diagrams: built from the tokens above, so both themes follow */
   --diagram-surface: var(--surface);
@@ -195,16 +198,6 @@
   --peach: #fab387;
   --primary-rgb: 255, 92, 138;
   --glow-rgb-2: 203, 166, 247;
-
-  /* Syntax highlighting — Catppuccin Mocha (dark) */
-  --syntax-base: #cdd6f4;
-  --syntax-comment: #a6adc8;
-  --syntax-tag: #f38ba8;
-  --syntax-number: #fab387;
-  --syntax-string: #a6e3a1;
-  --syntax-operator: #f5c2e7;
-  --syntax-function: #f9e2af;
-  --syntax-keyword: #cba6f7;
 }
 
 /* Base */
