@@ -4,12 +4,17 @@ import styles from './flow-panel.module.css';
 
 interface FlowPanelProps {
   step: FlowStep;
+  position: number;
+  total: number;
 }
 
-export function FlowPanel({ step }: FlowPanelProps) {
+export function FlowPanel({ step, position, total }: FlowPanelProps) {
   return (
     <div className={styles.panel}>
       <div className={styles.details}>
+        <p className={styles.label}>
+          Step {position} of {total} · {step.phase}
+        </p>
         <h3 className={styles.title}>
           <code>/hb:{step.name}</code>
         </h3>
@@ -36,6 +41,7 @@ export function FlowPanel({ step }: FlowPanelProps) {
             ) : (
               'No other skills'
             )}
+            <span className={styles.hint}>The skills it uses light up in the catalog below.</span>
           </dd>
           <dt>Ends with</dt>
           <dd className={styles.next}>

@@ -8,7 +8,10 @@
 }
 
 .heading {
-  font-size: var(--heading-h2);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
   margin-bottom: var(--spacing-responsive-xs);
 }
 

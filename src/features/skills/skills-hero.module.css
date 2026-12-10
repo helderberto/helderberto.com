@@ -1,85 +1,56 @@
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: var(--spacing-responsive-xl);
+  grid-template-columns: repeat(auto-fit, minmax(min(27.5rem, 100%), 1fr));
+  gap: var(--space-7);
   align-items: center;
-  padding: var(--spacing-responsive-lg) 0 var(--spacing-responsive-xl);
+  padding: clamp(4rem, 3rem + 5vw, 7rem) 0;
 }
 
 .intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
   min-width: 0;
 }
 
-@media (max-width: 64rem) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--subtle);
 }
 
 .title {
-  max-width: 44rem;
-  font-size: clamp(2rem, 5vw, 3rem);
-  line-height: var(--line-height-heading-large);
-  letter-spacing: -0.035em;
-  margin-bottom: var(--spacing-responsive-md);
+  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  font-weight: var(--weight-semibold);
+  text-wrap: balance;
 }
 
 .lead {
-  max-width: 40rem;
-  font-size: var(--text-responsive-lg);
-  line-height: var(--line-height-reading);
-  color: var(--muted-foreground);
-  margin-bottom: var(--spacing-responsive-sm);
+  max-width: 33.75rem;
+  font-size: var(--text-lg);
+  line-height: var(--leading-body);
+  color: var(--muted);
 }
 
-.fact {
-  margin-bottom: var(--spacing-responsive-md);
-  font-size: var(--text-responsive-lg);
-}
-
-.fact strong {
-  color: var(--primary);
-}
-
-.actions {
+.install {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spacing-responsive-sm);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
-.actions > :first-child {
-  flex: 1 1 22rem;
+.install > :first-child {
+  align-self: stretch;
 }
 
-/* Beside the terminal, the command gets its own row so it stays on one line. */
-@media (min-width: 64.0625rem) {
-  .actions > :first-child {
-    flex-basis: 100%;
-  }
-}
-
-.cta {
+.more {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
-  padding: 0 1.25rem;
-  border-radius: var(--radius-lg);
-  background: var(--primary);
-  color: var(--background);
-  font-weight: var(--font-weight-semibold);
-  text-decoration: none;
-  transition: background-color 0.15s ease;
-}
-
-.cta:hover {
-  background: color-mix(in srgb, var(--primary) 85%, var(--foreground));
-  opacity: 1;
-}
-
-@media (max-width: 40rem) {
-  .cta {
-    justify-content: center;
-    width: 100%;
-  }
+  font-size: var(--text-sm);
 }
