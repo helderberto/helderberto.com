@@ -42,7 +42,7 @@ export const resume = {
     },
     {
       group: 'Tooling',
-      items: ['Vite', 'Node.js', 'GraphQL', 'Docker', 'CI/CD (GitHub Actions, Buildkite)'],
+      items: ['Vite', 'Node.js', 'pnpm', 'GraphQL', 'Docker', 'CI/CD (GitHub Actions, Buildkite)'],
     },
     {
       group: 'Observability',
