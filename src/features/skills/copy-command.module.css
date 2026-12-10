@@ -14,7 +14,7 @@
   min-width: 0;
   overflow-wrap: break-word;
   font-size: var(--font-size-sm);
-  color: var(--syntax-base);
+  color: var(--text);
 }
 
 .code::before {

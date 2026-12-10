@@ -33,7 +33,7 @@
   border: 0.0625rem solid var(--code-border);
   border-radius: var(--radius);
   background: var(--code-bg);
-  color: var(--syntax-base);
+  color: var(--text);
   font-size: var(--font-size-sm);
   line-height: 1.6;
   white-space: pre-wrap;

@@ -2,7 +2,7 @@
 import { siteConfig } from '@/config/site';
 import { AppearanceControl } from '@/features/theme';
 import { Menu, X } from '@/lib/lucide-react';
-import Link from 'next/link';
+import { SiteLink } from './site-link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { NAV_LINKS } from './nav-links';
@@ -118,7 +118,11 @@ export function MobileMenu() {
                 const current = pathname === href;
                 return (
                   <li key={href}>
-                    <Link href={href} aria-current={current ? 'page' : undefined} onClick={close}>
+                    <SiteLink
+                      href={href}
+                      aria-current={current ? 'page' : undefined}
+                      onClick={close}
+                    >
                       {label}
                       {current ? (
                         <span className={styles.dot} aria-hidden="true" />
@@ -127,7 +131,7 @@ export function MobileMenu() {
                           →
                         </span>
                       )}
-                    </Link>
+                    </SiteLink>
                   </li>
                 );
               })}

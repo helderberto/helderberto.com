@@ -1,6 +1,6 @@
 import type { Post } from '@/types/post';
 import type { SkillLink } from '@/types/skills';
-import Link from 'next/link';
+import { SiteLink } from './site-link';
 import { siteConfig } from '@/config/site';
 import { CommandPalette } from '@/features/command-palette';
 import { AppearanceControl } from '@/features/theme';
@@ -21,10 +21,10 @@ export const Header = ({ posts, skills }: HeaderProps) => {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.brand}>
+        <SiteLink href="/" className={styles.brand}>
           <Logo />
           <Wordmark />
-        </Link>
+        </SiteLink>
 
         <div className={styles.right}>
           <MainNav links={NAV_LINKS} />

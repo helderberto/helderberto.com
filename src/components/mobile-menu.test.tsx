@@ -97,6 +97,21 @@ describe('MobileMenu', () => {
 
       expect(within(sheet()).getByRole('link', { name: 'Posts' })).toHaveFocus();
     });
+
+    it('links the pages to the main site from the resume subdomain', async () => {
+      vi.stubGlobal('location', new URL('https://resume.helderberto.com/'));
+      const user = userEvent.setup();
+      render(<MobileMenu />);
+
+      await user.click(menuButton());
+
+      NAV_LINKS.forEach(({ href, label }) => {
+        expect(within(sheet()).getByRole('link', { name: label })).toHaveAttribute(
+          'href',
+          `${siteConfig.url}${href}`,
+        );
+      });
+    });
   });
 
   describe('closing', () => {

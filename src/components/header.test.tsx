@@ -34,6 +34,21 @@ describe('Header', () => {
     expect(screen.getByRole('link', { name: 'helderberto' })).toHaveAttribute('href', '/');
   });
 
+  it('links the logo and nav to the main site from the resume subdomain', () => {
+    vi.stubGlobal('location', new URL('https://resume.helderberto.com/'));
+    renderAt('/');
+
+    expect(screen.getByRole('link', { name: 'helderberto' })).toHaveAttribute(
+      'href',
+      `${siteConfig.url}/`,
+    );
+    expect(
+      mainNav()
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(NAV_LINKS.map(({ href }) => `${siteConfig.url}${href}`));
+  });
+
   it('links only to routes that exist', () => {
     renderAt('/');
     const links = mainNav().getAllByRole('link');

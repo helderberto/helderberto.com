@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { SiteLink } from './site-link';
 import { usePathname } from 'next/navigation';
 import styles from './header.module.css';
 
@@ -14,14 +14,14 @@ export function MainNav({ links }: MainNavProps) {
   return (
     <nav className={styles.nav} aria-label="Main navigation">
       {links.map(({ href, label }) => (
-        <Link
+        <SiteLink
           key={href}
           href={href}
           className={styles.link}
           aria-current={pathname === href ? 'page' : undefined}
         >
           {label}
-        </Link>
+        </SiteLink>
       ))}
     </nav>
   );
