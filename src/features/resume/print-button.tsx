@@ -18,7 +18,7 @@ export function PrintButton() {
   };
 
   return (
-    <button type="button" className="rs-button" onClick={handlePrint}>
+    <button type="button" className="rs-button rs-no-print" onClick={handlePrint}>
       Print / Save as PDF
     </button>
   );

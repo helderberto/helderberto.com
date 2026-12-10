@@ -1,5 +1,4 @@
 import { PageTransition } from '@/components';
-import { siteConfig } from '@/config/site';
 import { detailedExperience, earlierExperience, PrintButton, resume } from '@/features/resume';
 import styles from './resume-view.module.css';
 
@@ -7,16 +6,12 @@ export function ResumeView() {
   return (
     <PageTransition>
       <div className="rs-root">
-        <div className="rs-toolbar rs-no-print">
-          <a href={siteConfig.homeUrl} className="rs-button rs-button--ghost">
-            ← helderberto.com
-          </a>
-          <PrintButton />
-        </div>
-
         <article className="rs-sheet" lang="en">
           <header className={styles.masthead}>
-            <h1 className={styles.name}>{resume.name}</h1>
+            <div className={styles.titleRow}>
+              <h1 className={styles.name}>{resume.name}</h1>
+              <PrintButton />
+            </div>
             <p className={styles.headline}>{resume.headline}</p>
             <address className={styles.contact}>
               <span>{resume.location}</span>
@@ -34,14 +29,17 @@ export function ResumeView() {
             </address>
           </header>
 
-          <h2 className={styles.summaryTitle}>Summary</h2>
-          <p className={styles.summary}>{resume.summary}</p>
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>Summary</h2>
+            <p className={styles.summary}>{resume.summary}</p>
+          </section>
 
           <section className={styles.section}>
             <h2 className={styles.sectionTitle}>Skills</h2>
             {resume.skills.map((skill) => (
               <p key={skill.group} className={styles.skillRow}>
-                <strong>{skill.group}:</strong> {skill.items.join(', ')}
+                <strong>{skill.group}</strong>
+                <span>{skill.items.join(', ')}</span>
               </p>
             ))}
           </section>
@@ -87,40 +85,42 @@ export function ResumeView() {
 
             <div className={styles.earlier}>
               {earlierExperience.map((job) => (
-                <p key={`${job.company}-${job.period}`} className={styles.earlierRow}>
+                <p key={`${job.company}-${job.period}`}>
                   <strong>{job.role}</strong>, {job.company} · {job.location} · {job.period}
                 </p>
               ))}
             </div>
           </section>
 
-          <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Education</h2>
-            {resume.education.map((item) => (
-              <p key={item.school} className={styles.inlineRow}>
-                {item.program}, {item.school}, {item.location} ({item.period})
-              </p>
-            ))}
-          </section>
+          <div className={styles.trio}>
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>Education</h2>
+              {resume.education.map((item) => (
+                <p key={item.school} className={styles.inlineRow}>
+                  {item.program}, {item.school}, {item.location} ({item.period})
+                </p>
+              ))}
+            </section>
 
-          <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Certifications</h2>
-            {resume.certifications.map((certification) => (
-              <p key={certification.href} className={styles.inlineRow}>
-                <a href={certification.href}>{certification.name}</a> — {certification.issuer},{' '}
-                {certification.issued}
-              </p>
-            ))}
-          </section>
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>Certifications</h2>
+              {resume.certifications.map((certification) => (
+                <p key={certification.href} className={styles.inlineRow}>
+                  <a href={certification.href}>{certification.name}</a> — {certification.issuer},{' '}
+                  {certification.issued}
+                </p>
+              ))}
+            </section>
 
-          <section className={styles.section}>
-            <h2 className={styles.sectionTitle}>Languages</h2>
-            <p className={styles.inlineRow}>
-              {resume.languages
-                .map((language) => `${language.name} (${language.level})`)
-                .join(' · ')}
-            </p>
-          </section>
+            <section className={styles.section}>
+              <h2 className={styles.sectionTitle}>Languages</h2>
+              <p className={styles.inlineRow}>
+                {resume.languages
+                  .map((language) => `${language.name} (${language.level})`)
+                  .join(' · ')}
+              </p>
+            </section>
+          </div>
         </article>
       </div>
     </PageTransition>
