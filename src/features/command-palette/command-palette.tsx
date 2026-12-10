@@ -78,6 +78,20 @@ export function CommandPalette({ posts, skills }: CommandPaletteProps) {
   }, [open]);
 
   useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) {
+      return;
+    }
+    const closeOnBackdrop = (event: MouseEvent) => {
+      if (event.target === dialog) {
+        setOpen(false);
+      }
+    };
+    dialog.addEventListener('click', closeOnBackdrop);
+    return () => dialog.removeEventListener('click', closeOnBackdrop);
+  }, []);
+
+  useEffect(() => {
     const active = items[activeIndex];
     if (active) {
       document.getElementById(active.id)?.scrollIntoView({ block: 'nearest' });
@@ -129,11 +143,6 @@ export function CommandPalette({ posts, skills }: CommandPaletteProps) {
         ref={dialogRef}
         className={styles.dialog}
         onClose={() => setOpen(false)}
-        onClick={(event) => {
-          if (event.target === dialogRef.current) {
-            setOpen(false);
-          }
-        }}
         aria-label="Command palette"
       >
         <div className={styles.inputWrapper}>
