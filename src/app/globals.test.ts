@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { LAYOUT } from '@/config/layout';
 
 type Theme = 'light' | 'dark';
 type Tokens = Record<string, string>;
@@ -57,5 +58,38 @@ describe('legacy tokens', () => {
     ['--border', 'var(--line)'],
   ])('%s maps to %s', (name, value) => {
     expect(globals.light[name]).toBe(value);
+  });
+});
+
+describe('layout tokens', () => {
+  it.each([
+    ['--page-max', LAYOUT.pageMax],
+    ['--measure', LAYOUT.measure],
+    ['--gutter', LAYOUT.gutter],
+    ['--space-section', LAYOUT.spaceSection],
+    ['--hero-padding-block', LAYOUT.heroPaddingBlock],
+    ['--header-h', LAYOUT.headerHeight],
+    ['--tap', LAYOUT.tap],
+  ])('%s matches the layout config', (name, value) => {
+    expect(globals.light[name]).toBe(value);
+  });
+
+  it('keeps the legacy gutter name on the new token', () => {
+    expect(globals.light['--space-gutter']).toBe('var(--gutter)');
+  });
+});
+
+describe.each(THEMES)('%s menu tokens', (theme) => {
+  it.each(['--sheen', '--shade', '--scrim'])('defines %s', (name) => {
+    expect(globals[theme][name]).toMatch(/^rgb\(/);
+  });
+});
+
+describe('menu token values', () => {
+  it('uses the approved mobile board values', () => {
+    expect(globals.dark['--scrim']).toBe('rgb(17 17 27 / 0.72)');
+    expect(globals.light['--scrim']).toBe('rgb(239 241 245 / 0.72)');
+    expect(globals.dark['--sheen']).toBe('rgb(255 255 255 / 0.55)');
+    expect(globals.light['--shade']).toBe('rgb(76 79 105 / 0.25)');
   });
 });
