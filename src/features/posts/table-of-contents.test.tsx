@@ -132,7 +132,7 @@ describe('TableOfContents', () => {
       activate(2);
 
       const nav = screen.getByRole('navigation');
-      expect(nav.style.getPropertyValue('--marker-y')).toBe('64px');
+      expect(nav.style.getPropertyValue('--marker-y')).toBe('4rem');
       expect(nav.style.getPropertyValue('--marker-scale')).toBe('2');
       expect(nav).toHaveAttribute('data-marker', 'placed');
       cleanup();
