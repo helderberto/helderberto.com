@@ -1,7 +1,8 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { FlowPanel } from './flow-panel';
+import { useFlowSelection } from './flow-selection';
 import type { FlowStep } from './flow-steps';
 import { OnRampList } from './on-ramp-list';
 import type { OnRamp } from './on-ramps';
@@ -39,24 +40,26 @@ function targetIndex(key: string, { current, last }: Position) {
 // selected tab, so a step can be linked to.
 export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
   const hash = useLocationHash();
-  const [seenHash, setSeenHash] = useState('');
-  const [selected, setSelected] = useState(0);
+  const { step: current, select: selectName } = useFlowSelection();
+  const selected = Math.max(
+    0,
+    steps.findIndex((step) => step.name === current.name),
+  );
   const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
 
-  if (hash !== seenHash) {
-    setSeenHash(hash);
-    const linked = steps.findIndex((step) => `#${flowTabId(step.name)}` === hash);
-    if (linked !== -1) {
-      setSelected(linked);
+  useEffect(() => {
+    const linked = steps.find((step) => `#${flowTabId(step.name)}` === hash);
+    if (linked) {
+      selectName(linked.name);
     }
-  }
+  }, [hash, steps, selectName]);
 
   function show(index: number) {
     const step = steps[index];
     if (!step) {
       return;
     }
-    setSelected(index);
+    selectName(step.name);
     history.replaceState(null, '', `#${flowTabId(step.name)}`);
   }
 
@@ -65,6 +68,10 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
   function select(index: number) {
     show(index);
     tabsRef.current[index]?.focus();
+  }
+
+  function step(offset: number) {
+    show((selected + offset + steps.length) % steps.length);
   }
 
   function onKeyDown(event: React.KeyboardEvent) {
@@ -85,30 +92,50 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
 
   return (
     <div className={styles.explorer}>
-      <div role="tablist" aria-label="Main flow" className={styles.rail}>
-        {steps.map((step, index) => (
-          <button
-            key={step.name}
-            ref={(node) => {
-              tabsRef.current[index] = node;
-            }}
-            type="button"
-            role="tab"
-            id={flowTabId(step.name)}
-            aria-selected={index === selected}
-            aria-controls={panelId(step.name)}
-            tabIndex={index === selected ? 0 : -1}
-            className={styles.tab}
-            onClick={() => select(index)}
-            onKeyDown={onKeyDown}
-          >
-            <span className={styles.number} aria-hidden="true">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <span className={styles.name}>{step.name}</span>
-            <span className={styles.phase}>{step.phase}</span>
-          </button>
-        ))}
+      <div className={styles.stepper}>
+        <button
+          type="button"
+          aria-label="Previous step"
+          className={styles.arrow}
+          onClick={() => step(-1)}
+        >
+          <span aria-hidden="true">←</span>
+        </button>
+        <button
+          type="button"
+          aria-label="Next step"
+          className={styles.arrow}
+          onClick={() => step(1)}
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div className={styles.track}>
+        <div className={styles.line} aria-hidden="true">
+          <div className={styles.pulse} />
+        </div>
+        <div role="tablist" aria-label="Main flow" className={styles.rail}>
+          {steps.map((step, index) => (
+            <button
+              key={step.name}
+              ref={(node) => {
+                tabsRef.current[index] = node;
+              }}
+              type="button"
+              role="tab"
+              id={flowTabId(step.name)}
+              aria-selected={index === selected}
+              aria-controls={panelId(step.name)}
+              tabIndex={index === selected ? 0 : -1}
+              className={styles.tab}
+              onClick={() => select(index)}
+              onKeyDown={onKeyDown}
+            >
+              <span className={styles.dot} aria-hidden="true" data-done={index < selected} />
+              <span className={styles.name}>{step.name}</span>
+            </button>
+          ))}
+        </div>
       </div>
       <div className={styles.panels}>
         {steps.map((step, index) => (
@@ -124,7 +151,7 @@ export function FlowExplorer({ steps, onRamps }: FlowExplorerProps) {
             hidden={index !== selected}
             className={styles.panel}
           >
-            <FlowPanel step={step} />
+            <FlowPanel step={step} position={index + 1} total={steps.length} />
           </div>
         ))}
       </div>

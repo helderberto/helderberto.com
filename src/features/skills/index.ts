@@ -1,5 +1,6 @@
 export { FlowDiagrams } from './flow-diagrams';
 export { FlowExplorer } from './flow-explorer';
+export { FlowSelectionProvider } from './flow-selection';
 export { flowSteps } from './flow-steps';
 export { groupSkills } from './group-skills';
 export { InstallList } from './install-list';

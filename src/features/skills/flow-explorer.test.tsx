@@ -1,12 +1,17 @@
 import { act, render, screen, userEvent, within } from '@/lib/testing-library';
 import { assert, beforeEach, describe, expect, it } from 'vitest';
 import { FlowExplorer } from './flow-explorer';
+import { FlowSelectionProvider } from './flow-selection';
 import { flowSteps } from './flow-steps';
 import { onRamps } from './on-ramps';
 
 function setupExplorer() {
   const user = userEvent.setup();
-  render(<FlowExplorer steps={flowSteps} onRamps={onRamps} />);
+  render(
+    <FlowSelectionProvider>
+      <FlowExplorer steps={flowSteps} onRamps={onRamps} />
+    </FlowSelectionProvider>,
+  );
   return user;
 }
 
@@ -154,6 +159,26 @@ describe('FlowExplorer', () => {
 
       await user.keyboard('{Home}');
       expect(screen.getByRole('tab', { name: /triage/ })).toHaveFocus();
+      expect(shownPanelTitle()).toBe('/hb:triage');
+    });
+
+    it('steps forward and back with the next and previous buttons', async () => {
+      const user = setupExplorer();
+
+      await user.click(screen.getByRole('button', { name: 'Next step' }));
+      expect(shownPanelTitle()).toBe('/hb:grill');
+
+      await user.click(screen.getByRole('button', { name: 'Previous step' }));
+      expect(shownPanelTitle()).toBe('/hb:triage');
+    });
+
+    it('wraps the previous and next buttons around the ends', async () => {
+      const user = setupExplorer();
+
+      await user.click(screen.getByRole('button', { name: 'Previous step' }));
+      expect(shownPanelTitle()).toBe('/hb:retro');
+
+      await user.click(screen.getByRole('button', { name: 'Next step' }));
       expect(shownPanelTitle()).toBe('/hb:triage');
     });
 

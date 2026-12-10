@@ -1,4 +1,7 @@
+'use client';
+
 import type { SkillAgent, SkillTier } from '@/types/skills';
+import { useFlowSelection } from './flow-selection';
 import type { SkillGroup } from './group-skills';
 import { InlineCode } from './inline-code';
 import styles from './skill-catalog.module.css';
@@ -21,6 +24,9 @@ const slug = (name: string) =>
     .replace(/-$/, '');
 
 export function SkillCatalog({ groups, agents }: SkillCatalogProps) {
+  const { step } = useFlowSelection();
+  const lit = new Set(step.pulls);
+
   return (
     <>
       <dl className={styles.legend}>
@@ -36,6 +42,10 @@ export function SkillCatalog({ groups, agents }: SkillCatalogProps) {
           <dt className={styles.badge}>{tierLabels.model}</dt>
           <dd>only the agent pulls it in, no command</dd>
         </div>
+        <div>
+          <dt className={styles.lit}>Lit</dt>
+          <dd>used by the selected step</dd>
+        </div>
       </dl>
       {groups.map((group) => (
         <section
@@ -48,10 +58,18 @@ export function SkillCatalog({ groups, agents }: SkillCatalogProps) {
           </h3>
           <ul className={styles.grid}>
             {group.skills.map((skill) => (
-              <li key={skill.name} id={skill.name} className={styles.card}>
+              <li
+                key={skill.name}
+                id={skill.name}
+                className={styles.card}
+                data-lit={lit.has(skill.name)}
+              >
                 <div className={styles.top}>
                   <a href={skill.url} className={styles.name}>
                     {skill.name}
+                    {lit.has(skill.name) ? (
+                      <span className="sr-only">, used by the selected step</span>
+                    ) : null}
                   </a>
                   <span className={styles.badge}>
                     <span className="sr-only">Tier: </span>

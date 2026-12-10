@@ -1,7 +1,20 @@
-import { render, screen, within } from '@/lib/testing-library';
+import { render, screen, userEvent, within } from '@/lib/testing-library';
 import type { Skill } from '@/types/skills';
 import { describe, expect, it } from 'vitest';
+import { FlowSelectionProvider, useFlowSelection } from './flow-selection';
+import { flowSteps } from './flow-steps';
 import { SkillCatalog } from './skill-catalog';
+
+const build = flowSteps.find((step) => step.name === 'build');
+
+function SelectBuild() {
+  const { select } = useFlowSelection();
+  return (
+    <button type="button" onClick={() => select('build')}>
+      Select build
+    </button>
+  );
+}
 
 const tdd: Skill = {
   name: 'tdd',
@@ -21,19 +34,22 @@ const commit: Skill = {
 
 function renderCatalog() {
   render(
-    <SkillCatalog
-      groups={[
-        { name: 'Build & test', skills: [tdd] },
-        { name: 'Git & release', skills: [commit] },
-      ]}
-      agents={[
-        {
-          name: 'test-auditor',
-          description: 'Audit test effectiveness.',
-          url: 'https://example.com/agents/test-auditor.md',
-        },
-      ]}
-    />,
+    <FlowSelectionProvider>
+      <SelectBuild />
+      <SkillCatalog
+        groups={[
+          { name: 'Build & test', skills: [tdd] },
+          { name: 'Git & release', skills: [commit] },
+        ]}
+        agents={[
+          {
+            name: 'test-auditor',
+            description: 'Audit test effectiveness.',
+            url: 'https://example.com/agents/test-auditor.md',
+          },
+        ]}
+      />
+    </FlowSelectionProvider>,
   );
 }
 
@@ -68,6 +84,21 @@ describe('SkillCatalog', () => {
     expect(
       within(screen.getByRole('region', { name: 'Git & release' })).getByText('Auto'),
     ).toBeInTheDocument();
+  });
+
+  it('lights the skills the selected step pulls in', async () => {
+    const user = userEvent.setup();
+    renderCatalog();
+    expect(build?.pulls).toContain('tdd');
+
+    expect(screen.getByRole('link', { name: 'tdd' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Select build' }));
+
+    expect(
+      screen.getByRole('link', { name: 'tdd, used by the selected step' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'test-auditor' })).toBeInTheDocument();
   });
 
   it('explains the three tiers', () => {
