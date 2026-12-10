@@ -10,6 +10,7 @@ import styles from './command-palette.module.css';
 import { getPaletteItems, type PaletteItem } from './palette-items';
 import { PaletteList } from './palette-list';
 import { useNavigateAndFocus } from './use-navigate-and-focus';
+import { usePaletteShortcut } from './use-palette-shortcut';
 
 interface PaletteDialogProps {
   posts: Post[];
@@ -24,6 +25,7 @@ export function PaletteDialog({ posts, skills, open, onOpenChange }: PaletteDial
   const [activeIndex, setActiveIndex] = useState(0);
   const [wasOpen, setWasOpen] = useState(open);
   const navigate = useNavigateAndFocus();
+  const shortcut = usePaletteShortcut();
   const { theme, setTheme } = useThemeOption();
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
@@ -157,7 +159,7 @@ export function PaletteDialog({ posts, skills, open, onOpenChange }: PaletteDial
       <div className={styles.footer}>
         <span>↑↓ move</span>
         <span>↵ open</span>
-        <span>⌘K or Ctrl K toggle</span>
+        <span>{shortcut.hint} toggle</span>
         <span className={styles.brand}>
           <Logo size={14} />
           helderberto

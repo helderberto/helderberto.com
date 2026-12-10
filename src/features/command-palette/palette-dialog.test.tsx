@@ -2,6 +2,7 @@ import { render, screen, userEvent } from '@/lib/testing-library';
 import { describe, expect, it, vi } from 'vitest';
 import { posts, skills } from './command-palette.test-utils';
 import { PaletteDialog } from './palette-dialog';
+import { shortcutKeys } from './palette-shortcut';
 
 const route = vi.hoisted(() => ({ pathname: '/' }));
 
@@ -27,6 +28,15 @@ describe('PaletteDialog', () => {
   it('shows modally when it mounts open', () => {
     renderDialog(true);
     expect(getDialog()).toHaveAttribute('open');
+  });
+
+  it.each([
+    ['MacIntel', true],
+    ['Win32', false],
+  ])('shows the %s toggle shortcut in its footer', (platform, apple) => {
+    vi.stubGlobal('navigator', { platform });
+    renderDialog(true);
+    expect(getDialog()).toHaveTextContent(`${shortcutKeys(apple).hint} toggle`);
   });
 
   it('stays closed when it mounts closed', () => {

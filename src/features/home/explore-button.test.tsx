@@ -1,14 +1,18 @@
-import { OPEN_COMMAND_PALETTE_EVENT } from '@/features/command-palette';
+import { OPEN_COMMAND_PALETTE_EVENT, shortcutKeys } from '@/features/command-palette';
 import { render, screen, userEvent } from '@/lib/testing-library';
 import { describe, expect, it, vi } from 'vitest';
 import { ExploreButton } from './explore-button';
 
 describe('ExploreButton', () => {
-  it('names the action and announces the shortcut', () => {
+  it.each([
+    ['MacIntel', true],
+    ['Win32', false],
+  ])('announces the %s shortcut', (platform, apple) => {
+    vi.stubGlobal('navigator', { platform });
     render(<ExploreButton />);
 
     const button = screen.getByRole('button', { name: /explore everything/i });
-    expect(button).toHaveAttribute('aria-keyshortcuts', 'Meta+K Control+K');
+    expect(button).toHaveAttribute('aria-keyshortcuts', shortcutKeys(apple).aria);
   });
 
   it('shows the Cmd K hint on Apple devices', () => {

@@ -1,6 +1,5 @@
 'use client';
 
-import { useClientSnapshot } from '@/hooks/use-client-snapshot';
 import { Icon } from '@/components/icon';
 import type { Post } from '@/types/post';
 import type { SkillLink } from '@/types/skills';
@@ -8,14 +7,12 @@ import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
 import styles from './command-palette.module.css';
 import { OPEN_COMMAND_PALETTE_EVENT, openCommandPalette } from './open-command-palette';
-import { isApplePlatform, isPaletteShortcut, shortcutKeys } from './palette-shortcut';
+import { isPaletteShortcut } from './palette-shortcut';
+import { usePaletteShortcut } from './use-palette-shortcut';
 
 const PaletteDialog = dynamic(() => import('./palette-dialog').then((mod) => mod.PaletteDialog), {
   ssr: false,
 });
-
-// Node exposes navigator too, so detect the OS only in the browser.
-const getServerApple = () => true;
 
 interface CommandPaletteProps {
   posts: Post[];
@@ -25,8 +22,8 @@ interface CommandPaletteProps {
 export function CommandPalette({ posts, skills }: CommandPaletteProps) {
   const [requested, setRequested] = useState(false);
   const [open, setOpen] = useState(false);
-  const apple = useClientSnapshot(isApplePlatform, getServerApple);
-  const keys = shortcutKeys(apple);
+  const keys = usePaletteShortcut();
+  const { apple } = keys;
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {

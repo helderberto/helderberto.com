@@ -1,16 +1,20 @@
-import { OPEN_COMMAND_PALETTE_EVENT } from '@/features/command-palette';
+import { OPEN_COMMAND_PALETTE_EVENT, shortcutKeys } from '@/features/command-palette';
 import { render, screen, userEvent } from '@/lib/testing-library';
 import { describe, expect, it, vi } from 'vitest';
 import { FooterSearchButton } from './footer-search-button';
 
 describe('FooterSearchButton', () => {
-  it('announces the shortcut', () => {
+  it.each([
+    ['MacIntel', true],
+    ['Win32', false],
+  ])('shows and announces the %s shortcut', (platform, apple) => {
+    vi.stubGlobal('navigator', { platform });
     render(<FooterSearchButton />);
 
-    expect(screen.getByRole('button', { name: /search everything/i })).toHaveAttribute(
-      'aria-keyshortcuts',
-      'Meta+K Control+K',
-    );
+    const keys = shortcutKeys(apple);
+    const button = screen.getByRole('button', { name: /search everything/i });
+    expect(button).toHaveAttribute('aria-keyshortcuts', keys.aria);
+    expect(button).toHaveTextContent(keys.hint);
   });
 
   it('asks the command palette to open on click', async () => {
