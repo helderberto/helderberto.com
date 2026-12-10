@@ -47,7 +47,7 @@ Before that, I founded and ran a software company as CTO. Today I also interview
 
 **Styling:** CSS Modules, CSS-in-JS, Styled Components
 
-**Tooling:** Git, Docker, npm workspaces, GitHub Actions, Buildkite
+**Tooling:** Git, Docker, npm workspaces, pnpm, GitHub Actions, Buildkite
 
 **AI:** Claude Code, Cursor, GitHub Copilot, spec-driven development
 
