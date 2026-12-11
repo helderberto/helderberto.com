@@ -1,7 +1,7 @@
 ---
-title: 'Agents Write the Code. Rules Enforce the Standards.'
+title: 'When Agents Write the Code, Lint Rules Enforce the Standards'
 date: '2026-12-11'
-excerpt: 'Turn repeated review comments into lint rules: agents follow them on their own, and humans stop being the bottleneck in review.'
+excerpt: 'Turn the review comments you keep repeating into lint rules, so agents follow them on their own and reviewers stop being the bottleneck.'
 ---
 
 A review comment I keep writing: "Props should use a named interface, not an inline `Readonly<{ ... }>` type." I have written some version of it many times.
