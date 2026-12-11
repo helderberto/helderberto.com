@@ -25,6 +25,7 @@ I also write Node.js scripts for tooling and automation.
 I build with coding agents from spec to review, and I treat the workflow around them as engineering work. These are the tools I build for it:
 
 - [sandwright](https://github.com/helderberto/sandwright): runs coding agents in parallel, each in its own sandbox and branch, and lands what passes your tests
+- [blinkplate](https://github.com/helderberto/blinkplate): visual regression checks for pull requests, so agent-written UI changes can't merge broken or unreviewed
 - [agent-skills](https://github.com/helderberto/agent-skills): engineering skills for coding agents
 - [coding-standards](https://github.com/helderberto/coding-standards): shared configs and agent rules for my projects, plus a CLI that creates new projects following them
 - [maximus](https://github.com/helderberto/maximus): typed helpers for Node and React, zero dependencies

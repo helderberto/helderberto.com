@@ -25,6 +25,13 @@ export const PROJECT_CATALOG: ProjectMeta[] = [
     topic: 'agents',
   },
   {
+    name: 'blinkplate',
+    description:
+      'Visual regression checks for pull requests. Screenshots the baseline and the new version in your own CI, and blocks broken or unapproved changes.',
+    topic: 'agents',
+    npm: 'blinkplate',
+  },
+  {
     name: 'agent-skills',
     description: 'Battle-tested software engineering skills for AI coding agents.',
     topic: 'agents',
