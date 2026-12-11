@@ -28,6 +28,13 @@
     "pushed_at": "2026-12-08T13:02:11Z"
   },
   {
+    "name": "coding-standards",
+    "html_url": "https://github.com/helderberto/coding-standards",
+    "stargazers_count": 0,
+    "language": "TypeScript",
+    "pushed_at": "2026-12-11T15:18:45Z"
+  },
+  {
     "name": "maximus",
     "html_url": "https://github.com/helderberto/maximus",
     "stargazers_count": 16,
@@ -47,13 +54,6 @@
     "stargazers_count": 24,
     "language": "TypeScript",
     "pushed_at": "2026-12-08T20:44:42Z"
-  },
-  {
-    "name": "ai-a11y",
-    "html_url": "https://github.com/helderberto/ai-a11y",
-    "stargazers_count": 1,
-    "language": "TypeScript",
-    "pushed_at": "2026-10-30T18:04:38Z"
   },
   {
     "name": "react-effectless",

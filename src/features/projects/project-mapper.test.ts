@@ -1,5 +1,5 @@
 import type { GithubRepoDto } from '@/types/project';
-import { NO_LANGUAGE, toProject } from './project-mapper';
+import { MIN_DOWNLOADS, NO_LANGUAGE, toProject } from './project-mapper';
 import type { ProjectMeta } from './projects-catalog';
 
 const meta: ProjectMeta = { name: 'maximus', description: 'Typed helpers.', topic: 'tooling' };
@@ -21,7 +21,16 @@ describe('toProject', () => {
       language: 'TypeScript',
       stars: 16,
       updated: dto.pushed_at,
+      downloads: null,
     });
+  });
+
+  it('keeps monthly downloads from the threshold up', () => {
+    expect(toProject({ meta, dto, downloads: MIN_DOWNLOADS }).downloads).toBe(MIN_DOWNLOADS);
+  });
+
+  it('hides monthly downloads below the threshold', () => {
+    expect(toProject({ meta, dto, downloads: MIN_DOWNLOADS - 1 }).downloads).toBeNull();
   });
 
   it('labels a repo without a language', () => {

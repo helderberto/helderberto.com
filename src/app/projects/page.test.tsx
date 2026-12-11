@@ -11,6 +11,7 @@ const project: Project = {
   language: 'TypeScript',
   stars: 16,
   updated: '2026-12-03T17:13:57Z',
+  downloads: null,
 };
 
 describe('ProjectsPage', () => {
