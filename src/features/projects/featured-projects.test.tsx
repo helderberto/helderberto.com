@@ -15,6 +15,7 @@ const make = ({
   language,
   stars,
   updated: '2026-12-03T17:13:57Z',
+  downloads: null,
 });
 
 const projects = [

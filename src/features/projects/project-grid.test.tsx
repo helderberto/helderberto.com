@@ -11,6 +11,7 @@ const make = (name: string, topic: Project['topic']): Project => ({
   language: 'TypeScript',
   stars: 1,
   updated: '2026-12-03T17:13:57Z',
+  downloads: null,
 });
 
 const projects = [make('alpha', 'agents'), make('beta', 'react'), make('gamma', 'react')];

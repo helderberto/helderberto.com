@@ -1,4 +1,5 @@
 import type { Project } from '@/types/project';
+import { formatDownloads } from './format-downloads';
 import { formatUpdated } from './format-updated';
 import { languageColor } from './language-color';
 import styles from './project-card.module.css';
@@ -9,7 +10,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const { name, description, url, language, stars, updated } = project;
+  const { name, description, url, language, stars, updated, downloads } = project;
 
   return (
     <article className={styles.card}>
@@ -33,6 +34,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <StarIcon />
           {stars}
         </span>
+        {downloads !== null && (
+          <span className={styles.downloads}>
+            <span className="sr-only">Downloads per month:</span>
+            {formatDownloads(downloads)}
+          </span>
+        )}
         <span className={styles.updated}>
           <span className="sr-only">Updated:</span>
           <time dateTime={updated}>{formatUpdated(updated)}</time>

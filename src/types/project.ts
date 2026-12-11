@@ -17,4 +17,5 @@ export interface Project {
   language: string;
   stars: number;
   updated: string;
+  downloads: number | null;
 }

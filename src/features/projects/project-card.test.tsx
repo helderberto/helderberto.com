@@ -11,6 +11,7 @@ const project: Project = {
   language: 'TypeScript',
   stars: 16,
   updated: '2026-12-03T17:13:57Z',
+  downloads: null,
 };
 
 describe('ProjectCard', () => {
@@ -30,6 +31,19 @@ describe('ProjectCard', () => {
       'datetime',
       project.updated,
     );
+  });
+
+  it('shows monthly downloads when present', () => {
+    render(<ProjectCard project={{ ...project, downloads: 1_312_143 }} />);
+
+    expect(screen.getByText('Downloads per month:')).toBeInTheDocument();
+    expect(screen.getByText('1.3M/mo')).toBeInTheDocument();
+  });
+
+  it('shows no downloads when absent', () => {
+    render(<ProjectCard project={project} />);
+
+    expect(screen.queryByText('Downloads per month:')).not.toBeInTheDocument();
   });
 
   it('labels the numbers for screen readers', () => {

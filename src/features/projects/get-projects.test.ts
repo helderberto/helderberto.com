@@ -14,6 +14,14 @@ describe('getProjects', () => {
     );
   });
 
+  it('adds monthly downloads only to projects published on npm', async () => {
+    const projects = await getProjects();
+
+    expect(projects.map(({ name, downloads }) => [name, downloads])).toEqual(
+      PROJECT_CATALOG.map(({ name, npm }) => [name, npm ? 1234 : null]),
+    );
+  });
+
   it('falls back to the committed data when the network fails', async () => {
     server.use(http.get(GITHUB_REPO_URL, () => HttpResponse.error()));
 
