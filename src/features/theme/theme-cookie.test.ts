@@ -1,3 +1,4 @@
+import { runInThisContext } from 'node:vm';
 import { SYNC_THEME_SCRIPT, themeCookie } from './theme-cookie';
 
 const clearCookie = () => {
@@ -32,7 +33,7 @@ describe('SYNC_THEME_SCRIPT', () => {
     document.cookie = 'other=1; path=/';
     document.cookie = 'theme=dark; path=/';
 
-    new Function(SYNC_THEME_SCRIPT)();
+    runInThisContext(SYNC_THEME_SCRIPT);
 
     expect(localStorage.getItem('theme')).toBe('dark');
   });
@@ -40,7 +41,7 @@ describe('SYNC_THEME_SCRIPT', () => {
   it('keeps local storage without a shared choice', () => {
     localStorage.setItem('theme', 'light');
 
-    new Function(SYNC_THEME_SCRIPT)();
+    runInThisContext(SYNC_THEME_SCRIPT);
 
     expect(localStorage.getItem('theme')).toBe('light');
   });
@@ -48,7 +49,7 @@ describe('SYNC_THEME_SCRIPT', () => {
   it('ignores values that are not a theme option', () => {
     document.cookie = 'theme=purple; path=/';
 
-    new Function(SYNC_THEME_SCRIPT)();
+    runInThisContext(SYNC_THEME_SCRIPT);
 
     expect(localStorage.getItem('theme')).toBeNull();
   });
