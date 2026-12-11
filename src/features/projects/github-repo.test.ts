@@ -1,74 +1,64 @@
-import { fetchGithubRepo, GITHUB_API_URL } from './github-repo';
-import { GITHUB_OWNER } from './projects-catalog';
+import { http, HttpResponse } from 'msw';
+import { buildGithubRepo, GITHUB_REPO_URL, server } from '@/mocks';
+import { fetchGithubRepo } from './github-repo';
 
-const dto = {
-  name: 'grove',
-  html_url: 'https://github.com/helderberto/grove',
-  stargazers_count: 3,
-  language: 'Go',
-  pushed_at: '2026-12-10T09:48:48Z',
-  extra: 'ignored',
-};
+const dto = buildGithubRepo({ name: 'grove', stargazers_count: 3, language: 'Go' });
 
-function stubFetch(response: Partial<Response>) {
-  const fetchMock = vi.fn().mockResolvedValue(response);
-  vi.stubGlobal('fetch', fetchMock);
-  return fetchMock;
+function respondWith(resolver: Parameters<typeof http.get>[1]) {
+  server.use(http.get(GITHUB_REPO_URL, resolver));
 }
 
 describe('fetchGithubRepo', () => {
-  it('reads the repo from the GitHub API', async () => {
-    const fetchMock = stubFetch({ ok: true, json: async () => dto });
-
-    const repo = await fetchGithubRepo('grove');
-
-    expect(fetchMock).toHaveBeenCalledWith(
-      `${GITHUB_API_URL}/repos/${GITHUB_OWNER}/grove`,
-      expect.objectContaining({
-        headers: expect.objectContaining({ Accept: 'application/vnd.github+json' }),
-      }),
+  it('reads the repo from the GitHub API, keeping only the fields the site uses', async () => {
+    respondWith(({ params }) =>
+      params.owner === 'helderberto' && params.name === 'grove'
+        ? HttpResponse.json({ ...dto, extra: 'ignored' })
+        : new HttpResponse(null, { status: 404 }),
     );
-    expect(repo).toEqual({
-      name: 'grove',
-      html_url: dto.html_url,
-      stargazers_count: 3,
-      language: 'Go',
-      pushed_at: dto.pushed_at,
-    });
+
+    expect(await fetchGithubRepo('grove')).toEqual(dto);
   });
 
-  it('sends no token header by default', async () => {
-    const fetchMock = stubFetch({ ok: true, json: async () => dto });
+  it('sends no token by default', async () => {
+    respondWith(({ request }) =>
+      request.headers.has('Authorization')
+        ? new HttpResponse(null, { status: 401 })
+        : HttpResponse.json(dto),
+    );
 
-    await fetchGithubRepo('grove');
-
-    expect(fetchMock.mock.calls[0]?.[1].headers).not.toHaveProperty('Authorization');
+    await expect(fetchGithubRepo('grove')).resolves.toEqual(dto);
   });
 
   it('sends GITHUB_TOKEN when set', async () => {
     vi.stubEnv('GITHUB_TOKEN', 'secret');
-    const fetchMock = stubFetch({ ok: true, json: async () => dto });
+    respondWith(({ request }) =>
+      request.headers.get('Authorization') === 'Bearer secret'
+        ? HttpResponse.json(dto)
+        : new HttpResponse(null, { status: 401 }),
+    );
 
-    await fetchGithubRepo('grove');
+    await expect(fetchGithubRepo('grove')).resolves.toEqual(dto);
+  });
 
-    expect(fetchMock.mock.calls[0]?.[1].headers).toHaveProperty('Authorization', 'Bearer secret');
+  it('asks for the GitHub media type', async () => {
+    await expect(fetchGithubRepo('grove')).resolves.toMatchObject({ name: 'grove' });
   });
 
   it('rejects on an HTTP error such as a rate limit', async () => {
-    stubFetch({ ok: false, status: 403 });
+    respondWith(() => new HttpResponse(null, { status: 403 }));
 
     await expect(fetchGithubRepo('grove')).rejects.toThrow('403');
   });
 
   it('rejects when the body has no star count', async () => {
-    stubFetch({ ok: true, json: async () => ({ name: 'grove' }) });
+    respondWith(() => HttpResponse.json({ name: 'grove' }));
 
     await expect(fetchGithubRepo('grove')).rejects.toThrow('grove');
   });
 
   it('rejects when the network fails', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('offline')));
+    respondWith(() => HttpResponse.error());
 
-    await expect(fetchGithubRepo('grove')).rejects.toThrow('offline');
+    await expect(fetchGithubRepo('grove')).rejects.toThrow();
   });
 });

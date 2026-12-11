@@ -7,7 +7,7 @@ Personal blog. Next.js 16 App Router, React 19, TypeScript, CSS Modules. Deploye
 Run before every commit. All must pass with no warnings in the output.
 
 ```bash
-npm run format:check && npm run lint && npm run typecheck && npm run test:coverage && npm run build && npm run check:share
+pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm build && pnpm check:share
 ```
 
 Coverage below 80% on lines, functions, branches or statements fails `test:coverage`. CI (`.github/workflows/ci.yml`) runs the same steps on every PR and push to `main`. Vercel deploys previews itself.
@@ -45,6 +45,7 @@ Vitest, React Testing Library and jsdom, with v8 coverage. `vitest.config.mts` e
 - Spy on your own code with `vi.spyOn`, e.g. `vi.spyOn(posts, 'getPostBySlug')` after `import * as posts from '@/features/posts'`, or `vi.spyOn(fs, 'readFileSync')`.
 - Use `vi.mock` only for third-party packages, and only when needed: `next/navigation`, `next-themes`, `@giscus/react`, `next/og`, `next/font/google`, `@vercel/*`.
 - Never `vi.mock` a project module.
+- Mock HTTP with MSW: base handlers in `src/mocks/handlers/` answer the happy path, and a test overrides one with `server.use()`. Never stub `fetch`.
 - Stub browser globals with `vi.stubGlobal`: `navigator`, `matchMedia`, `open`, `print`, and anything else on `window`.
 - Don't use `Object.defineProperty` or `vi.spyOn` on `window` or `navigator`.
 - Mocks, globals and env vars reset after each test (`mockReset`, `restoreMocks`, `unstubGlobals`, `unstubEnvs`). Don't reset them by hand.
@@ -67,7 +68,7 @@ Vitest, React Testing Library and jsdom, with v8 coverage. `vitest.config.mts` e
 ## Next.js
 
 - Use the docs bundled with the installed version in `node_modules/next/dist/docs/` as the source of truth, not memory.
-- `output: 'export'`: no server features. Route handlers need `force-static`. Dynamic routes need `generateStaticParams`. Use `npm start`, which serves `out/`, not `next start`.
+- `output: 'export'`: no server features. Route handlers need `force-static`. Dynamic routes need `generateStaticParams`. Use `pnpm start`, which serves `out/`, not `next start`.
 - Host rewrites and headers go in `vercel.json`, not `next.config.mjs`.
 - `next-env.d.ts` is generated and gitignored. Never commit it.
 - Node 24 defines `navigator`, so `typeof navigator` checks run during the build too. Read browser-only values with `useSyncExternalStore` and a fixed server snapshot.
@@ -92,7 +93,7 @@ Vitest, React Testing Library and jsdom, with v8 coverage. `vitest.config.mts` e
 
 Posts render ` ```mermaid ` fences as static, theme-aware SVG with no client JS (`src/features/markdown/mermaid.tsx`). Diagram colors are the `--diagram-*` tokens in `globals.css`: restyle there, no re-render needed.
 
-- After adding or editing a diagram, run `npm run diagrams`. It renders each block to `diagrams/<hash>.svg` in a headless browser, measuring labels with Inter (about as wide as the system fonts readers get; labels are centered and box padding absorbs the difference), and deletes unused files. Commit the SVGs: the build inlines them, and `src/features/markdown/diagrams.test.ts` fails when one is missing or stale. First run on a machine: `npx playwright install chromium`.
+- After adding or editing a diagram, run `pnpm diagrams`. It renders each block to `diagrams/<hash>.svg` in a headless browser, measuring labels with Inter (about as wide as the system fonts readers get; labels are centered and box padding absorbs the difference), and deletes unused files. Commit the SVGs: the build inlines them, and `src/features/markdown/diagrams.test.ts` fails when one is missing or stale. First run on a machine: `pnpm exec playwright install chromium`.
 - Use a diagram only for branches, loops or groups. A straight sequence stays a list or a sentence.
 - Keep a diagram about 400px wide or less so it fits a phone without scrolling: at most about 6 boxes per row or column, with short labels.
 - Group long flows into `subgraph`s with `direction TB`, laid out `LR`. Link the subgraphs to each other, not the nodes inside them: an edge into a subgraph's node makes Mermaid ignore its direction.

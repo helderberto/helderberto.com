@@ -1,3 +1,5 @@
+import { server } from '@/mocks';
+
 class IntersectionObserverStub {
   observe() {}
   unobserve() {}
@@ -25,3 +27,15 @@ const matchMediaStub = (query: string) => ({
 if (typeof globalThis.matchMedia !== 'function') {
   Object.assign(globalThis, { matchMedia: matchMediaStub });
 }
+
+beforeAll(() => {
+  server.listen({ onUnhandledFrame: 'error' });
+});
+
+afterEach(() => {
+  server.resetHandlers();
+});
+
+afterAll(() => {
+  server.close();
+});
