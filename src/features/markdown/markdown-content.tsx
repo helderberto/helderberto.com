@@ -7,16 +7,22 @@ interface MarkdownContentProps {
   content: string;
 }
 
+interface UnwrappedProps {
+  children: React.ReactNode;
+}
+
 // CodeBlock renders its own pre, so drop the one markdown-to-jsx adds.
-function Unwrapped({ children }: Readonly<{ children: React.ReactNode }>) {
+function Unwrapped({ children }: Readonly<UnwrappedProps>) {
   return children;
 }
 
+interface CodeProps {
+  className?: string;
+  children: React.ReactNode;
+}
+
 // Fenced ```mermaid blocks become diagrams; everything else stays code.
-function Code({
-  className,
-  children,
-}: Readonly<{ className?: string; children: React.ReactNode }>) {
+function Code({ className, children }: Readonly<CodeProps>) {
   if (/(?:^|\s)lang-mermaid(?:\s|$)/.test(className ?? '')) {
     return <Mermaid chart={String(children)} />;
   }

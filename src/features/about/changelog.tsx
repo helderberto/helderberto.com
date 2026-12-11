@@ -1,7 +1,11 @@
 import type { Release } from './career';
 import styles from './changelog.module.css';
 
-export function Changelog({ releases }: Readonly<{ releases: Release[] }>) {
+interface ChangelogProps {
+  releases: Release[];
+}
+
+export function Changelog({ releases }: Readonly<ChangelogProps>) {
   return (
     <section className={styles.changelog} aria-labelledby="changelog-title">
       <div className={styles.head}>
