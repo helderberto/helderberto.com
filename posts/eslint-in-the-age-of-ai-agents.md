@@ -1,7 +1,7 @@
 ---
-title: 'ESLint Matters More Now That Agents Write the Code'
+title: 'Agents Write the Code. Rules Enforce the Standards.'
 date: '2026-12-11'
-excerpt: 'Every review comment that keeps coming back should become a lint rule. Agents then follow your standards on their own, and the feedback arrives in seconds instead of days.'
+excerpt: 'Turn repeated review comments into lint rules: agents follow them on their own, and humans stop being the bottleneck in review.'
 ---
 
 A review comment I keep writing: "Props should use a named interface, not an inline `Readonly<{ ... }>` type." I have written some version of it many times.
