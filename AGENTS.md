@@ -45,6 +45,7 @@ Vitest, React Testing Library and jsdom, with v8 coverage. `vitest.config.mts` e
 - Spy on your own code with `vi.spyOn`, e.g. `vi.spyOn(posts, 'getPostBySlug')` after `import * as posts from '@/features/posts'`, or `vi.spyOn(fs, 'readFileSync')`.
 - Use `vi.mock` only for third-party packages, and only when needed: `next/navigation`, `next-themes`, `@giscus/react`, `next/og`, `next/font/google`, `@vercel/*`.
 - Never `vi.mock` a project module.
+- Mock HTTP with MSW: base handlers in `src/mocks/handlers/` answer the happy path, and a test overrides one with `server.use()`. Never stub `fetch`.
 - Stub browser globals with `vi.stubGlobal`: `navigator`, `matchMedia`, `open`, `print`, and anything else on `window`.
 - Don't use `Object.defineProperty` or `vi.spyOn` on `window` or `navigator`.
 - Mocks, globals and env vars reset after each test (`mockReset`, `restoreMocks`, `unstubGlobals`, `unstubEnvs`). Don't reset them by hand.
