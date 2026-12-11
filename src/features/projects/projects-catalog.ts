@@ -55,11 +55,6 @@ export const PROJECT_CATALOG: ProjectMeta[] = [
     topic: 'react',
   },
   {
-    name: 'ai-a11y',
-    description: 'AI chat answers that screen readers can follow, sentence by sentence.',
-    topic: 'agents',
-  },
-  {
     name: 'react-effectless',
     description: 'ESLint plugin and hooks that detect and fix useEffect anti-patterns.',
     topic: 'react',
