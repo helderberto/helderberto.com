@@ -130,4 +130,6 @@ The idea doesn't care about the language. In Go, I extended my [golangci-lint](h
 
 You don't need a big rollout. Next time you write the same review comment twice, open your lint config instead of the text box. Write the rule, measure it on real code, suppress the old violations, and ship it.
 
+Every rule in this post is open in [helderberto/coding-standards](https://github.com/helderberto/coding-standards), with the measurements and the decisions behind each one. Borrow what fits.
+
 Each rule is one less thing you explain, to a person or to an agent. After enough of them, review goes back to what only a person can do: judging whether the change is the right one.
