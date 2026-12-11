@@ -26,7 +26,7 @@ I build with coding agents from spec to review, and I treat the workflow around 
 
 - [sandwright](https://github.com/helderberto/sandwright): runs coding agents in parallel, each in its own sandbox and branch, and lands what passes your tests
 - [agent-skills](https://github.com/helderberto/agent-skills): engineering skills for coding agents
-- [coding-standards](https://github.com/helderberto/coding-standards): shared configs and agent rules for my projects
+- [coding-standards](https://github.com/helderberto/coding-standards): shared configs and agent rules for my projects, plus a CLI that creates new projects following them
 - [maximus](https://github.com/helderberto/maximus): typed helpers for Node and React, zero dependencies
 
 I write about this workflow in my [posts](/).

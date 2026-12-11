@@ -34,6 +34,12 @@ export const PROJECT_CATALOG: ProjectMeta[] = [
     topic: 'react',
   },
   {
+    name: 'coding-standards',
+    description:
+      'My lint, format, test and build configs as npm packages and a Go module, plus a CLI that creates projects following them.',
+    topic: 'tooling',
+  },
+  {
     name: 'maximus',
     description: 'The typed helpers every Node and React project rewrites. Zero dependencies.',
     topic: 'tooling',
