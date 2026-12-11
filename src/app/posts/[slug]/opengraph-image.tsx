@@ -13,7 +13,11 @@ export const alt = siteConfig.name;
 export const size = SHARE_SIZE;
 export const contentType = SHARE_CONTENT_TYPE;
 
-export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
+interface ImageProps {
+params: Promise<{ slug: string }>
+}
+
+export default async function Image({ params }: ImageProps) {
   const { slug } = await params;
 
   return renderShareImage(postCard(await getPostBySlug(slug)));

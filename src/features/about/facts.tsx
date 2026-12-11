@@ -1,7 +1,11 @@
 import type { AboutFact } from './about-facts';
 import styles from './facts.module.css';
 
-export function Facts({ facts }: Readonly<{ facts: AboutFact[] }>) {
+interface FactsProps {
+  facts: AboutFact[];
+}
+
+export function Facts({ facts }: Readonly<FactsProps>) {
   return (
     <ul className={styles.facts} aria-label="Facts">
       {facts.map((fact) => (

@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, use, useState } from 'react';
+import { createContext, use, useCallback, useMemo, useState } from 'react';
 import { flowSteps, type FlowStep } from './flow-steps';
 
 interface FlowSelection {
@@ -10,21 +10,26 @@ interface FlowSelection {
 
 const FlowSelectionContext = createContext<FlowSelection | null>(null);
 
-export function FlowSelectionProvider({ children }: { children: React.ReactNode }) {
+interface FlowSelectionProviderProps {
+  children: React.ReactNode;
+}
+
+export function FlowSelectionProvider({ children }: FlowSelectionProviderProps) {
   const [name, setName] = useState(flowSteps[0]?.name);
   const step = flowSteps.find((candidate) => candidate.name === name) ?? flowSteps[0];
 
-  function select(next: string) {
+  const select = useCallback((next: string) => {
     if (flowSteps.some((candidate) => candidate.name === next)) {
       setName(next);
     }
-  }
+  }, []);
+  const value = useMemo(() => (step ? { step, select } : null), [step, select]);
 
-  if (!step) {
+  if (!value) {
     return null;
   }
 
-  return <FlowSelectionContext value={{ step, select }}>{children}</FlowSelectionContext>;
+  return <FlowSelectionContext value={value}>{children}</FlowSelectionContext>;
 }
 
 export function useFlowSelection() {

@@ -13,7 +13,9 @@ interface PostHeaderProps {
   readingTime?: string;
 }
 
-export function PostHeader({ title, date, excerpt, tags = [], readingTime }: PostHeaderProps) {
+const NO_TAGS: string[] = [];
+
+export function PostHeader({ title, date, excerpt, tags = NO_TAGS, readingTime }: PostHeaderProps) {
   return (
     <PageHero
       titleId="post-title"

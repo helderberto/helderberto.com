@@ -37,7 +37,11 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
 };
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
+interface RootLayoutProps {
+  children: React.ReactNode;
+}
+
+export default async function RootLayout({ children }: RootLayoutProps) {
   const posts = await getAllPosts();
   const skills = toSkillLinks(getSkillsCatalog().skills);
 
