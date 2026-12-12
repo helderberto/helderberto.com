@@ -220,9 +220,9 @@ sandwright dashboard --lan  # also on my Wi-Fi, for my phone or tablet
 
 It shows every run, live: its status, branch, commits, pull request and log. It can notify me when a run needs attention.
 
-With `--lan`, it prints a link with a fresh token that works on any device on the same Wi-Fi. So I check the night's work from my phone over breakfast, or keep it open on a tablet while a batch runs.
+With `--lan`, each device pairs once: `sandwright dashboard pair` shows a six-digit code and a QR code, and the phone stays paired for 30 days. So I check the night's work from my phone over breakfast, or keep it open on a tablet while a batch runs.
 
-The dashboard only reads: nobody can start, stop or merge a run from it. Anyone on the network with the link can still see run names and logs, so I use `--lan` only at home, and never share the link.
+A paired phone can continue, retry, resolve or stop a run, and nothing more: discarding a run, starting a batch and changing config stay on my machine. The dashboard serves plain HTTP, so I use `--lan` only at home.
 
 `sandwright mcp` is an MCP server over my runs, so I can ask Claude Code "what failed overnight, and why?", then `retry`, `continue` or `discard` that one run.
 
